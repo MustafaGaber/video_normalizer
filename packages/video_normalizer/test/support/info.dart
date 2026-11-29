@@ -3,7 +3,9 @@ import 'package:video_normalizer_platform_interface/video_normalizer_platform_in
 /// A synthetic [VideoInfo] that meets the Compatibility preset in every
 /// respect, with [overrides] applied on top. Overrides may be null, which is
 /// how tests model "the platform could not determine this".
-VideoInfo makeInfo([Map<String, Object?> overrides = const <String, Object?>{}]) {
+VideoInfo makeInfo([
+  Map<String, Object?> overrides = const <String, Object?>{},
+]) {
   final Map<String, Object?> m = <String, Object?>{
     'container': VideoContainer.mp4,
     'majorBrand': 'isom',
@@ -80,26 +82,27 @@ VideoInfo makeInfo([Map<String, Object?> overrides = const <String, Object?>{}])
 
 /// A 4K 60 fps HEVC phone recording: the typical input that needs
 /// transcoding.
-VideoInfo phoneRecording([Map<String, Object?> overrides = const <String, Object?>{}]) =>
-    makeInfo(<String, Object?>{
-      'container': VideoContainer.mov,
-      'majorBrand': 'qt  ',
-      'isFastStart': false,
-      'fileSize': 60000000,
-      'videoCodec': VideoCodec.hevc,
-      'videoCodecRaw': 'video/hevc',
-      'videoProfile': 'main10',
-      'videoLevel': 51,
-      'width': 3840,
-      'height': 2160,
-      'frameRate': 60.0,
-      'averageFrameRate': 60.0,
-      'videoBitrate': 45000000,
-      'bitDepth': 10,
-      'colorPrimaries': 'bt2020',
-      'colorTransfer': 'hlg',
-      'hdrFormat': HdrFormat.hlg,
-      'hasLocationMetadata': true,
-      'hasDeviceMetadata': true,
-      ...overrides,
-    });
+VideoInfo phoneRecording([
+  Map<String, Object?> overrides = const <String, Object?>{},
+]) => makeInfo(<String, Object?>{
+  'container': VideoContainer.mov,
+  'majorBrand': 'qt  ',
+  'isFastStart': false,
+  'fileSize': 60000000,
+  'videoCodec': VideoCodec.hevc,
+  'videoCodecRaw': 'video/hevc',
+  'videoProfile': 'main10',
+  'videoLevel': 51,
+  'width': 3840,
+  'height': 2160,
+  'frameRate': 60.0,
+  'averageFrameRate': 60.0,
+  'videoBitrate': 45000000,
+  'bitDepth': 10,
+  'colorPrimaries': 'bt2020',
+  'colorTransfer': 'hlg',
+  'hdrFormat': HdrFormat.hlg,
+  'hasLocationMetadata': true,
+  'hasDeviceMetadata': true,
+  ...overrides,
+});

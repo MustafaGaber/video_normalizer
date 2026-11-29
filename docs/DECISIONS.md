@@ -1,0 +1,481 @@
+# Decisions
+
+Every choice made where the project brief left room, or where reality on
+2026-11-29 differs from what the brief assumed. Each entry names the
+alternative that was rejected and why. Entries are never rewritten; a changed
+decision gets a new entry that supersedes the old one.
+
+Format: **Decision** / **Rejected** / **Why**. Evidence, where there is any, is
+a file under `docs/logs/`.
+
+---
+
+## Project set-up
+
+### D-001 — The existing `clipshrink` template was replaced; nothing was lost
+
+**Decision.** The working directory already contained an untouched
+`flutter create --template=plugin` skeleton named `clipshrink`. It was committed
+as-is (git tag `baseline-template`) and then replaced by the federated layout.
+The repository root is the working directory; the brief's `video_normalizer/`
+root is this directory.
+
+**Rejected.** Building in a `video_normalizer/` subdirectory next to the
+template (two unrelated plugin roots in one folder), or adapting the
+single-package template (the brief fixes a federated layout).
+
+**Why.** The skeleton contained no user code (every file was template output
+created minutes earlier), and the baseline commit makes the replacement fully
+reversible: `git checkout baseline-template`.
+
+### D-002 — Package name `video_normalizer`
+
+**Decision.** `video_normalizer`, `video_normalizer_platform_interface`,
+`video_normalizer_android`, `video_normalizer_ios`, `video_normalizer_web`.
+
+**Why.** All five names returned HTTP 404 from `https://pub.dev/api/packages/<name>`
+on 2026-11-29, i.e. they are free. No alternatives were needed.
+
+### D-003 — Android namespace `com.kidgenix.video_normalizer`
+
+**Decision.** The organisation `com.kidgenix` is carried over from the
+pre-existing template (`flutter create --org com.kidgenix`).
+
+**Rejected.** Inventing an organisation such as `dev.video_normalizer`.
+
+**Why.** It is the only organisation identifier the project owner has
+expressed.
+
+### D-004 — Minimum SDK: Dart 3.14, Flutter 3.50
+
+**Decision.** Every package declares `sdk: ^3.14.0` and `flutter: ">=3.50.0"`.
+
+**Rejected.** A lower floor (for example Flutter 3.38) to reach more apps.
+
+**Why.** Flutter 3.50.1 / Dart 3.14.0 is the only toolchain on this machine, so
+it is the only one anything has been built or tested with. Declaring support
+for versions that were never run would be a claim without evidence. Lowering
+the floor is a deliberate future step that needs a second SDK in CI; see D-006
+for what that would also unlock.
+
+### D-005 — Where the example apps live
+
+**Decision.**
+
+| Directory | Role |
+|---|---|
+| `packages/video_normalizer/example` | Canonical example (pub.dev shows it) **and** the AGP 9 + built-in Kotlin consumer |
+| `example_agp9/` | A README pointing at the directory above |
+| `example_agp9_kgp/` | The unmodified `flutter create` Android project (AGP 9 + KGP) |
+| `example_agp8/` | AGP 8.13.2 + KGP; kept as a reproducer (see D-006) |
+
+The fixture apps contain no Dart code of their own: `lib/main.dart` re-exports
+the canonical example, so there is one example to maintain.
+
+**Rejected.** Two full copies of the example (duplicated Dart code), or one app
+whose Gradle files are swapped by a script (a dirty working tree after every
+switch, and no way to diff the two configurations).
+
+**Why.** The brief allows "one example with switchable Gradle variants"; thin
+shells sharing one Dart package give the same coverage with every
+configuration visible in the tree at once.
+
+### D-006 — AGP 8.x cannot be built with Flutter 3.50.1: status Blocked
+
+**Decision.** The AGP 8.x consumer build that the brief requires is recorded as
+**Blocked**, with evidence, and is not counted as passing. In its place the two
+consumer configurations that exist on current-stable Flutter are both built:
+AGP 9 + Kotlin Gradle Plugin (the Flutter template's default) and AGP 9 +
+built-in Kotlin. The AGP < 9 branch of the plugin's Gradle script is kept; its
+status is *Implemented, Not tested*.
+
+**Evidence.**
+
+* `docs/logs/M0/build_agp8.13.2_without_bypass_validation_error.log` —
+  Flutter's Gradle plugin refuses the configuration:
+  `Error: Your project's Gradle version (8.13.0) is lower than Flutter's
+  minimum supported version of 9.3.1.` The thresholds are in Flutter's own
+  source (`DependencyVersionChecker.kt`): Gradle 9.3.1, AGP 9.1.1, KGP 2.4.10.
+* `docs/logs/M0/build_agp8.13.2_with_bypass_stacktrace.log` — with the
+  documented bypass (`--android-skip-build-dependency-validation`, i.e.
+  `-PskipDependencyChecks=true`) the build fails while applying
+  `dev.flutter.flutter-gradle-plugin`, before any plugin project is configured:
+
+  ```
+  java.lang.NoSuchMethodError: 'com.android.build.api.dsl.ApplicationDefaultConfig
+      com.android.build.api.dsl.ApplicationExtension.getDefaultConfig()'
+      at com.flutter.gradle.FlutterPlugin$Companion.configureAbiWithoutSplits(FlutterPlugin.kt:435)
+  ```
+
+**Rejected.**
+
+1. *Reporting an AGP 8 pass on the strength of the AGP 9 + KGP build.* The
+   brief says a passing AGP 9 build is not evidence for AGP 8, and that is
+   correct: the AGP API generation differs.
+2. *Installing an older Flutter SDK to build AGP 8.* It would need about 3 GB
+   on a machine with roughly 10 GB free per drive, a lower SDK floor (D-004),
+   and an example that avoids Flutter 3.50-only APIs (`package:material_ui`).
+   That is a second supported-toolchain matrix, not a build flag.
+3. *Deleting `example_agp8/`.* It is the reproducer for this finding and the
+   starting point if the floor is ever lowered.
+
+**Why.** The failure is inside Flutter, not inside this package, and it is not
+something a plugin can work around. A consumer of `video_normalizer` 0.1.0 runs
+Flutter >= 3.50 (D-004), and Flutter 3.50 cannot build an AGP 8.x project at
+all, so an "AGP 8.x consumer of this package" cannot currently exist. What the
+requirement protects — that the plugin works whether Kotlin comes from the
+Kotlin Gradle Plugin or from AGP itself — is verified by the two AGP 9
+configurations.
+
+**To lift the block:** lower the SDK floor, add an older Flutter SDK to CI, and
+run `example_agp8` there. It is listed under remaining work in `STATUS.md`.
+
+---
+
+## Architecture
+
+### D-007 — One Pigeon definition for Android and iOS, callback-style async
+
+**Decision.** `video_normalizer_platform_interface/pigeons/messages.dart`
+generates the Dart side (into the platform interface), the Kotlin side (into
+`video_normalizer_android`) and the Swift side (into `video_normalizer_ios`).
+Asynchronous host methods use `@asyncCallback`.
+
+**Rejected.** A separate Pigeon file per platform package (the flutter/packages
+convention); `@async`.
+
+**Why.** The brief asks for "the same Pigeon contract" on iOS. Generating both
+from one file makes that true by construction rather than by review.
+Pigeon 30 turns `@async` into Kotlin `suspend` functions, which need
+`kotlinx-coroutines`; the brief forbids coroutines "unless used", and callbacks
+keep the dependency list at Media3 only.
+
+### D-008 — The decision engine and the settings resolver live in Dart
+
+**Decision.** Skip/remux/transcode, dimensions, frame rate, bitrate, the audio
+plan and the target-size plan are computed once, in pure Dart. A platform
+receives a fully specified job and executes it.
+
+**Rejected.** Implementing the rules natively on each platform.
+
+**Why.** Three implementations of the same rules would drift, and none of them
+could be covered by `flutter test`. The brief's own unit-test list (bitrate
+table, resolution and frame-rate rules, decision engine on synthetic
+`VideoInfo`) presupposes Dart. What must be native stays native: analysis, the
+live-encoder check, processing and validation.
+
+### D-009 — FIFO scheduling is native on Android and iOS
+
+**Decision.** The "one job at a time, at most two" limit and the FIFO queue are
+enforced by the process-wide native `JobRegistry`. On the web, which has a
+single engine, the web package enforces it in Dart.
+
+**Rejected.** One queue in the Dart facade for all platforms.
+
+**Why.** The limit exists because codec instances and memory are scarce on
+low-end devices, and those are per process. A Dart-side queue is per isolate,
+so two Flutter engines (add-to-app, background isolates) could each start a
+transcode. The brief also places native task state in a process-wide registry.
+
+### D-010 — Validation runs natively, inside the job
+
+**Decision.** A job is "process, validate, then rename to the final name". The
+platform reopens its own output with its own reader before reporting success.
+
+**Rejected.** Validating from Dart after the job returned.
+
+**Why.** If the Flutter engine that started a job has gone away, nobody would
+validate, and an unvalidated file would sit under its final name. Doing it in
+the job means a non-conforming file never exists under a name a caller sees.
+
+### D-011 — Error class names
+
+**Decision.** The classes the brief names are kept exactly (`InvalidInput`,
+`HdrConversionUnsupported`, `EncoderConfigurationUnsupported`,
+`InsufficientStorage`, `TargetSizeUnreachable`, `OutputValidationFailed`,
+`BrowserCapabilityError`). The rest follow the same style, one class per code.
+Three names are prefixed because the bare word would be unhelpful or clash:
+`NormalizationCancelled` (`cancelled`), `NormalizationTimeout` (`timeout`),
+`InternalError` (`internal`).
+
+**Why.** One sealed class per stable code makes an exhaustive `switch`
+possible. The codes themselves are exactly the brief's 22.
+
+---
+
+## Output specification
+
+### D-012 — "Compliant" includes fast-start; non-fast-start sources are remuxed
+
+**Decision.** A source that meets every stream criterion but has its `moov` box
+after the media data is **remuxed**, not skipped. This is controlled by
+`VideoNormalizationConfiguration.ensureFastStart`, default `true`.
+
+**Rejected.** (a) Skipping such sources, because the brief's compliance list
+does not mention atom order. (b) Transcoding them, because the brief says
+"otherwise → transcode".
+
+**Why.** The output specification says every output is fast-start. Skipping
+would return a file that violates it; transcoding would re-encode a perfectly
+good stream, lose quality and take minutes, to move an index. Remux is exactly
+the operation that fixes a container-level deficiency and nothing else. The
+result reports `action: remuxed` with the reason `notFastStart`, and the option
+can be switched off. The acceptance fixture `h264_720p30_aac_compliant.mp4` is
+generated fast-start and is skipped.
+
+### D-013 — Container-level and stream-level reasons
+
+**Decision.** `NormalizationReason` marks each reason as stream-level (forces a
+transcode) or container-level (a remux is enough). Only two reasons are
+container-level: metadata to strip, and atom order (D-012). A QuickTime
+container or an extra track is stream-level: such sources are **transcoded**,
+as the brief's precedence says, even though a remux could technically fix some
+of them.
+
+**Rejected.** Remuxing every source whose only problem is the container (for
+example H.264 + AAC in `.mov`).
+
+**Why.** The precedence is a fixed decision of the brief ("compliant + metadata
+to strip → remux; otherwise → transcode"), and no technical blocker forces a
+deviation. Widening the remux path is a possible later optimisation; it is
+listed under remaining work.
+
+### D-014 — Default `MetadataPolicy` is `stripLocation`
+
+**Decision.** Location and recording-device metadata are removed by default.
+
+**Rejected.** `preserve` as the default.
+
+**Why.** The use case is teachers uploading phone recordings for students. GPS
+coordinates of a teacher's home serve no playback purpose and should not be
+distributed by default. The cost is small: a compliant source that carries such
+metadata is remuxed instead of skipped. "Device metadata" means make, model and
+OS/software version keys; the muxer tag written by ffmpeg and others (`©too`)
+is not a device identifier and is ignored, so ordinary compliant files are
+still skipped.
+
+### D-015 — Unknown metadata presence counts as present
+
+**Decision.** When a platform cannot tell whether location metadata is present,
+the decision engine assumes it may be, and remuxes.
+
+**Why.** A privacy feature should fail closed. Every other "unknown" also
+prevents a skip (D-016).
+
+### D-016 — A source is skipped only when every criterion was positively confirmed
+
+**Decision.** Each property that analysis could not read produces its own
+`…Unknown` reason and forces a transcode.
+
+**Rejected.** Treating unknown as "probably fine".
+
+**Why.** The brief requires that unreported fields are never guessed. Skipping
+on the strength of a guess would hand back an unverified file.
+
+### D-017 — Frame-rate rule generalised to integer factors
+
+**Decision.** Above the maximum frame rate, a constant-frame-rate source is
+decimated by the smallest integer factor that brings it to the maximum or
+below, provided the result is at least 80 % of the maximum (24 fps for a 30 fps
+limit): 60 → 30, 59.94 → 29.97, 50 → 25, 48 → 24, 90 → 30, 120 → 30. Otherwise
+(for example 40 fps, or any variable-frame-rate source) frames are dropped by
+timestamp so the rate does not exceed the maximum. Timestamps of kept frames
+are never changed.
+
+**Rejected.** The literal rule "reduce to 30, or to exactly half when the
+source is 60/59.94", which sends 50 fps to an uneven 30 fps and leaves 120 fps
+undefined.
+
+**Why.** The brief's stated reason for halving is "to keep motion even". An
+integer factor does that for every source rate, and the two cases the brief
+names behave exactly as written.
+
+### D-018 — Bitrate clamp order: floor first, source cap last
+
+**Decision.** `bitrate = bpp × w × h × fps`, raised to the 300 kbps floor,
+limited to what the H.264 level allows, then capped at the source video bitrate
+when known.
+
+**Rejected.** Applying the floor last, which would encode a 150 kbps source at
+300 kbps.
+
+**Why.** The brief says "never above source bitrate". With the cap applied
+last, "never" holds without exception; the floor only prevents the formula from
+choosing too little for small pictures.
+
+### D-019 — What "compliant audio" means, and the re-encode target
+
+**Decision.** Audio is passed through when it is AAC-LC, mono or stereo, at
+most 48 kHz. Anything else is re-encoded to AAC-LC at 48 kHz — or 44.1 kHz when
+the source is 44.1 kHz — mono for mono sources, stereo otherwise (more than two
+channels are mixed down). High Quality uses 96 kbps for mono, which the brief
+does not specify.
+
+**Rejected.** Re-encoding AAC-LC at 22.05 or 32 kHz to reach 48 kHz.
+
+**Why.** The brief says audio is re-encoded "only when it is not already
+compliant" and defines compliant as "AAC-LC audio or no audio". AAC-LC at
+standard rates from 8 to 48 kHz is in Android's mandatory decoder set and plays
+on iOS; re-encoding it would only lose quality. The 48/44.1 kHz rule is applied
+where audio is re-encoded anyway.
+
+### D-020 — `HdrFallback.passThrough` means "encode without tone mapping"
+
+**Decision.** `HdrFallback.fail` (default) raises `HdrConversionUnsupported`
+when no tone-mapping path exists. `HdrFallback.passThrough` continues by
+interpreting the HDR samples as SDR; the picture looks washed out and the
+result carries the warning `hdr_not_tone_mapped`.
+
+**Rejected.** Interpreting pass-through as "keep HDR in the output".
+
+**Why.** The output is 8-bit H.264 Main or High, which cannot carry HDR. The
+only meaningful fallback is to skip the conversion, and that must be an
+explicit, visible choice.
+
+### D-021 — Portrait video is encoded upright; rotation metadata is a reported fallback
+
+**Decision.** On Android, `Transformer.Builder.setPortraitEncodingEnabled(true)`
+makes a 720×1280 output 720×1280 in pixels with rotation 0. If the encoder
+rejects the portrait size but accepts the swapped one, the video is encoded in
+landscape with rotation metadata and the result carries
+`rotation_metadata_used`.
+
+**Rejected.** Media3's default (encode portrait as landscape + rotation
+metadata) as the only path.
+
+**Why.** The brief asks for "rotation = 0 with upright pixels", and the output
+table also accepts the `tkhd` matrix. Upright pixels are the most compatible
+with naive players; the fallback keeps devices with landscape-only encoders
+working instead of failing, and says so.
+
+### D-022 — Media3's encoder fallback is disabled; the only adjustment is a reported level change
+
+**Decision.** `DefaultEncoderFactory.setEnableFallback(false)`. Before
+encoding, the requested profile and level are checked against `MediaCodecList`;
+if the level is not supported, the highest supported level below it is used and
+`encoder_level_lowered` is reported. Anything else that does not fit raises
+`encoder_configuration_unsupported`.
+
+**Rejected.** Media3's built-in fallback, which may change resolution, bitrate,
+profile or even the codec and only notifies a listener.
+
+**Why.** The brief forbids silently substituting a different output
+configuration.
+
+### D-023 — Progress rate limiting by coalescing; terminal events exempt
+
+**Decision.** At most four events per second per request. Updates that arrive
+faster are coalesced: the newest is delivered when the next 250 ms slot opens.
+`completed`, `cancelled` and `failed` are delivered immediately and replace any
+pending update.
+
+**Rejected.** Dropping throttled updates (the last value could be lost) or
+exempting every stage change (several per 100 ms at start-up).
+
+**Why.** Listeners always end up with the newest state, the limit holds for
+intermediate stages, and the one event that must never be lost is never
+delayed.
+
+---
+
+## Files
+
+### D-024 — A skipped source is its own output
+
+**Decision.** For `action: skipped`, `result.output` refers to the source
+(`isSourceFile == true`), nothing is copied, and `release()` deletes nothing.
+For a content URI there is no path; `FileVideoOutput.sourceInput` carries the
+original input.
+
+**Rejected.** Copying the source into the temp directory to have a uniform
+"output file".
+
+**Why.** Copying a compliant multi-hundred-megabyte file to tell the caller it
+needs no work wastes storage and time, both scarce on the target devices.
+
+### D-025 — Destination semantics
+
+**Decision.** A destination equal to the source is rejected with
+`invalid_input`. Work is written to `<destination>.part`; an existing file at
+the destination is replaced only by an atomic rename after validation.
+`release()` never deletes a file at a caller-supplied destination.
+
+**Why.** "Never overwrite the user's source file" is absolute. Replacing an
+existing destination only after success means a failed run leaves the previous
+file intact.
+
+---
+
+## Tooling and testing
+
+### D-026 — Test harness: a local fixture server instead of `adb push`
+
+**Decision.** Integration tests download fixtures from, and upload outputs to,
+`tool/fixture_server.py` on the development machine (`10.0.2.2` from the
+emulator, `localhost` from Chrome). `flutter drive` runs the tests; the
+host-side driver validates every returned file with ffprobe.
+
+**Rejected.** `adb push` into app storage (scoped-storage rules differ per API
+level and do not exist on the web), or bundling fixtures as app assets (they
+would bloat the release APK used for the size and 16 KB checks, and loading an
+asset reads it into memory).
+
+**Why.** One harness serves Android and the web, needs no storage permission,
+and puts the outputs on the host where ffprobe is.
+
+### D-027 — "Java 17 toolchain" means Java 17 source and target levels
+
+**Decision.** `compileOptions` and the Kotlin `jvmTarget` are set to 17. No
+Gradle toolchain is declared.
+
+**Rejected.** `kotlin { jvmToolchain(17) }`.
+
+**Why.** A Gradle toolchain makes the *consumer's* build require an installed
+JDK 17 or toolchain auto-provisioning, which needs a settings plugin — and the
+brief forbids requiring edits to the consumer's `settings.gradle`. Bytecode
+level 17 gives the same guarantee without that.
+
+### D-028 — Kotlin compiler options are set by task type
+
+**Decision.** `tasks.withType<KotlinJvmCompile>().configureEach { … }` instead
+of the `kotlin { }` accessor.
+
+**Why.** The `kotlin` extension accessor only exists in the script if Kotlin
+support was registered before the script was compiled. That is true under
+built-in Kotlin, and under KGP only when something applied it earlier. The task
+type is on the classpath in every supported configuration.
+
+### D-029 — `compileSdk` 36, `minSdk` 24
+
+**Decision.** `compileSdk = 36`, `minSdk = 24`.
+
+**Rejected.** `compileSdk = 37` (platforms 37.0–37.2 are published).
+
+**Why.** `minSdk` 24 is Flutter 3.50.1's default (`FlutterExtension.kt`) and is
+above Media3 1.11.1's minimum of 23 (read from the AAR manifests).
+`compileSdk` 36 is Flutter 3.50.1's default and Media3 1.11.1's
+`minCompileSdk`; a library that compiles against a newer SDK than the consuming
+app makes that app's build fail Flutter's compile-SDK check. "Latest stable"
+is therefore read as the latest that every supported consumer has.
+
+### D-030 — Locale-independent formatting everywhere
+
+**Decision.** All number and date formatting in Kotlin and Swift names an
+explicit locale (`Locale.ROOT` / `en_US_POSIX`). The example apps pin the
+Gradle and Kotlin daemon locales in `gradle.properties`.
+
+**Why.** This machine's regional format is `ar-EG`. During the audit that
+produced an unparseable AVD config (`hw.ramSize=٢G`) and a Kotlin daemon that
+could never be reached because its run file is named with Arabic-Indic digits
+(`docs/logs/M0/`, `ENVIRONMENT.md`); the first Android build took 1287 s
+instead of 48 s because of it. The same class of bug in the plugin would
+corrupt file names or channel data on users' phones.
+
+### D-031 — AVD location and API levels
+
+**Decision.** One AVD, `vn_api34` (API 34, x86_64, 2 GB RAM), stored in
+`D:\android_avd`. No API 26 AVD.
+
+**Why.** Disk: about 10 GB free on C: and 12 GB on D: at the start. The brief
+makes the API 26 AVD conditional on disk space. 2 GB RAM mirrors the low-end
+target device.

@@ -5,35 +5,43 @@ import 'support/info.dart';
 
 void main() {
   const EncoderSettingsResolver resolver = EncoderSettingsResolver();
-  final VideoNormalizationConfiguration compatibility = VideoNormalizationConfiguration.compatibility;
-  final VideoNormalizationConfiguration balanced = VideoNormalizationConfiguration.balanced;
-  final VideoNormalizationConfiguration highQuality = VideoNormalizationConfiguration.highQuality;
+  final VideoNormalizationConfiguration compatibility =
+      VideoNormalizationConfiguration.compatibility;
+  final VideoNormalizationConfiguration balanced =
+      VideoNormalizationConfiguration.balanced;
+  final VideoNormalizationConfiguration highQuality =
+      VideoNormalizationConfiguration.highQuality;
 
   group('bitrate table (docs/PRESETS.md)', () {
     // output size -> expected Mbps for [compatibility, balanced, highQuality]
-    final Map<({int w, int h}), List<double>> table = <({int w, int h}), List<double>>{
-      (w: 1280, h: 720): <double>[2.2, 2.8, 3.9],
-      (w: 854, h: 480): <double>[1.0, 1.2, 1.7],
-      (w: 640, h: 360): <double>[0.55, 0.7, 1.0],
-    };
-    final List<VideoNormalizationConfiguration> presets = <VideoNormalizationConfiguration>[
-      compatibility,
-      balanced,
-      highQuality,
+    final Map<({int w, int h}), List<double>> table =
+        <({int w, int h}), List<double>>{
+          (w: 1280, h: 720): <double>[2.2, 2.8, 3.9],
+          (w: 854, h: 480): <double>[1.0, 1.2, 1.7],
+          (w: 640, h: 360): <double>[0.55, 0.7, 1.0],
+        };
+    final List<VideoNormalizationConfiguration> presets =
+        <VideoNormalizationConfiguration>[compatibility, balanced, highQuality];
+    const List<String> names = <String>[
+      'compatibility',
+      'balanced',
+      'highQuality',
     ];
-    const List<String> names = <String>['compatibility', 'balanced', 'highQuality'];
 
     table.forEach((({int w, int h}) size, List<double> expected) {
       for (int i = 0; i < presets.length; i++) {
-        test('${size.w}x${size.h}@30 ${names[i]} is about ${expected[i]} Mbps', () {
-          final int bitrate = EncoderSettingsResolver.videoBitrate(
-            width: size.w,
-            height: size.h,
-            frameRate: 30,
-            configuration: presets[i],
-          );
-          expect(bitrate / 1e6, closeTo(expected[i], 0.05));
-        });
+        test(
+          '${size.w}x${size.h}@30 ${names[i]} is about ${expected[i]} Mbps',
+          () {
+            final int bitrate = EncoderSettingsResolver.videoBitrate(
+              width: size.w,
+              height: size.h,
+              frameRate: 30,
+              configuration: presets[i],
+            );
+            expect(bitrate / 1e6, closeTo(expected[i], 0.05));
+          },
+        );
       }
     });
 
@@ -139,7 +147,9 @@ void main() {
     });
 
     test('is limited by the H.264 level', () {
-      final VideoNormalizationConfiguration generous = compatibility.copyWith(bitsPerPixel: 1);
+      final VideoNormalizationConfiguration generous = compatibility.copyWith(
+        bitsPerPixel: 1,
+      );
       // Main Level 3.1 allows 14 Mbps.
       expect(
         EncoderSettingsResolver.videoBitrate(
@@ -154,13 +164,17 @@ void main() {
   });
 
   group('resolution rule', () {
-    ({int width, int height}) fit(int w, int h, {int long = 1280, int short = 720}) =>
-        EncoderSettingsResolver.fitDimensions(
-          width: w,
-          height: h,
-          maxLongEdge: long,
-          maxShortEdge: short,
-        );
+    ({int width, int height}) fit(
+      int w,
+      int h, {
+      int long = 1280,
+      int short = 720,
+    }) => EncoderSettingsResolver.fitDimensions(
+      width: w,
+      height: h,
+      maxLongEdge: long,
+      maxShortEdge: short,
+    );
 
     test('1080p landscape becomes 720p', () {
       expect(fit(1920, 1080), (width: 1280, height: 720));
@@ -210,9 +224,18 @@ void main() {
     });
 
     test('high quality limits', () {
-      expect(fit(3840, 2160, long: 1920, short: 1080), (width: 1920, height: 1080));
-      expect(fit(2160, 3840, long: 1920, short: 1080), (width: 1080, height: 1920));
-      expect(fit(1920, 1080, long: 1920, short: 1080), (width: 1920, height: 1080));
+      expect(fit(3840, 2160, long: 1920, short: 1080), (
+        width: 1920,
+        height: 1080,
+      ));
+      expect(fit(2160, 3840, long: 1920, short: 1080), (
+        width: 1080,
+        height: 1920,
+      ));
+      expect(fit(1920, 1080, long: 1920, short: 1080), (
+        width: 1920,
+        height: 1080,
+      ));
     });
 
     test('the result always fits and never exceeds the source', () {
@@ -233,15 +256,27 @@ void main() {
         expect(short, lessThanOrEqualTo(720), reason: '$w x $h');
         expect(out.width, lessThanOrEqualTo(w), reason: '$w x $h');
         expect(out.height, lessThanOrEqualTo(h), reason: '$w x $h');
-        expect(out.width.isEven && out.height.isEven, isTrue, reason: '$w x $h');
-        expect(w >= h, out.width >= out.height, reason: 'orientation of $w x $h');
+        expect(
+          out.width.isEven && out.height.isEven,
+          isTrue,
+          reason: '$w x $h',
+        );
+        expect(
+          w >= h,
+          out.width >= out.height,
+          reason: 'orientation of $w x $h',
+        );
       }
     });
 
     test('rotation metadata is applied before fitting', () {
       // A phone held upright records 1920x1080 with a 90 degree rotation.
       final ResolvedEncoderSettings settings = resolver.resolve(
-        info: makeInfo(<String, Object?>{'width': 1920, 'height': 1080, 'rotationDegrees': 90}),
+        info: makeInfo(<String, Object?>{
+          'width': 1920,
+          'height': 1080,
+          'rotationDegrees': 90,
+        }),
         configuration: compatibility,
       );
       expect((settings.width, settings.height), (720, 1280));
@@ -307,8 +342,14 @@ void main() {
       expect((plan(50).decimationFactor, plan(50).outputFrameRate), (2, 25.0));
       expect((plan(48).decimationFactor, plan(48).outputFrameRate), (2, 24.0));
       expect((plan(90).decimationFactor, plan(90).outputFrameRate), (3, 30.0));
-      expect((plan(120).decimationFactor, plan(120).outputFrameRate), (4, 30.0));
-      expect((plan(240).decimationFactor, plan(240).outputFrameRate), (8, 30.0));
+      expect(
+        (plan(120).decimationFactor, plan(120).outputFrameRate),
+        (4, 30.0),
+      );
+      expect(
+        (plan(240).decimationFactor, plan(240).outputFrameRate),
+        (8, 30.0),
+      );
     });
 
     test('when halving would be too slow, frames are dropped by timestamp', () {
@@ -324,7 +365,11 @@ void main() {
       final FrameRatePlan p = plan(60, average: 45);
       expect(p.mode, FrameRateMode.cap);
       expect(p.cap, 30);
-      expect(p.outputFrameRate, isNull, reason: 'the resulting rate cannot be predicted');
+      expect(
+        p.outputFrameRate,
+        isNull,
+        reason: 'the resulting rate cannot be predicted',
+      );
     });
 
     test('variable frame rate within the maximum is kept untouched', () {
@@ -338,7 +383,10 @@ void main() {
 
     test('an unknown rate is capped by timestamp and predicted as unknown', () {
       final FrameRatePlan p = EncoderSettingsResolver.planFrameRate(
-        info: makeInfo(<String, Object?>{'frameRate': null, 'averageFrameRate': null}),
+        info: makeInfo(<String, Object?>{
+          'frameRate': null,
+          'averageFrameRate': null,
+        }),
         maxFrameRate: 30,
       );
       expect(p.mode, FrameRateMode.cap);
@@ -349,7 +397,10 @@ void main() {
 
     test('the average rate is used when no nominal rate is declared', () {
       final FrameRatePlan p = EncoderSettingsResolver.planFrameRate(
-        info: makeInfo(<String, Object?>{'frameRate': null, 'averageFrameRate': 60.0}),
+        info: makeInfo(<String, Object?>{
+          'frameRate': null,
+          'averageFrameRate': 60.0,
+        }),
         maxFrameRate: 30,
       );
       expect(p.mode, FrameRateMode.decimate);
@@ -357,9 +408,15 @@ void main() {
     });
 
     test('a custom maximum is honoured', () {
-      expect((plan(50, max: 25).decimationFactor, plan(50, max: 25).outputFrameRate), (2, 25.0));
+      expect(
+        (plan(50, max: 25).decimationFactor, plan(50, max: 25).outputFrameRate),
+        (2, 25.0),
+      );
       // 60 / 3 = 20 >= 0.8 * 25
-      expect((plan(60, max: 25).decimationFactor, plan(60, max: 25).outputFrameRate), (3, 20.0));
+      expect(
+        (plan(60, max: 25).decimationFactor, plan(60, max: 25).outputFrameRate),
+        (3, 20.0),
+      );
       expect(plan(60, max: 60).mode, FrameRateMode.keep);
     });
 
@@ -375,20 +432,28 @@ void main() {
   });
 
   group('audio plan', () {
-    AudioPlan audio(Map<String, Object?> overrides, {VideoNormalizationConfiguration? config}) =>
-        EncoderSettingsResolver.planAudio(
-          info: makeInfo(overrides),
-          configuration: config ?? compatibility,
-        );
+    AudioPlan audio(
+      Map<String, Object?> overrides, {
+      VideoNormalizationConfiguration? config,
+    }) => EncoderSettingsResolver.planAudio(
+      info: makeInfo(overrides),
+      configuration: config ?? compatibility,
+    );
 
     test('no audio stays no audio', () {
-      expect(audio(<String, Object?>{'hasAudio': false}), const AudioPlan.none());
+      expect(
+        audio(<String, Object?>{'hasAudio': false}),
+        const AudioPlan.none(),
+      );
     });
 
     test('AAC-LC stereo 48 kHz is passed through', () {
       final AudioPlan plan = audio(<String, Object?>{});
       expect(plan.mode, AudioMode.passthrough);
-      expect((plan.sampleRate, plan.channels, plan.bitrate), (48000, 2, 128000));
+      expect(
+        (plan.sampleRate, plan.channels, plan.bitrate),
+        (48000, 2, 128000),
+      );
     });
 
     test('AAC-LC mono 44.1 kHz is passed through', () {
@@ -402,7 +467,10 @@ void main() {
     });
 
     test('AAC-LC at a lower standard rate is passed through', () {
-      expect(audio(<String, Object?>{'audioSampleRate': 22050}).mode, AudioMode.passthrough);
+      expect(
+        audio(<String, Object?>{'audioSampleRate': 22050}).mode,
+        AudioMode.passthrough,
+      );
     });
 
     test('PCM stereo is encoded at 48 kHz, 128 kbps', () {
@@ -410,7 +478,15 @@ void main() {
         'audioCodec': AudioCodec.pcm,
         'audioProfile': null,
       });
-      expect(plan, const AudioPlan(mode: AudioMode.encode, sampleRate: 48000, channels: 2, bitrate: 128000));
+      expect(
+        plan,
+        const AudioPlan(
+          mode: AudioMode.encode,
+          sampleRate: 48000,
+          channels: 2,
+          bitrate: 128000,
+        ),
+      );
     });
 
     test('a 44.1 kHz source keeps 44.1 kHz when re-encoded', () {
@@ -439,17 +515,29 @@ void main() {
         'audioProfile': null,
         'audioChannels': 1,
       });
-      expect((plan.mode, plan.channels, plan.bitrate), (AudioMode.encode, 1, 96000));
+      expect(
+        (plan.mode, plan.channels, plan.bitrate),
+        (AudioMode.encode, 1, 96000),
+      );
     });
 
     test('more than two channels are mixed down to stereo', () {
       final AudioPlan plan = audio(<String, Object?>{'audioChannels': 6});
-      expect((plan.mode, plan.channels, plan.bitrate), (AudioMode.encode, 2, 128000));
+      expect(
+        (plan.mode, plan.channels, plan.bitrate),
+        (AudioMode.encode, 2, 128000),
+      );
     });
 
     test('HE-AAC is not AAC-LC and is re-encoded', () {
-      expect(audio(<String, Object?>{'audioProfile': 'he'}).mode, AudioMode.encode);
-      expect(audio(<String, Object?>{'audioProfile': 'he_v2'}).mode, AudioMode.encode);
+      expect(
+        audio(<String, Object?>{'audioProfile': 'he'}).mode,
+        AudioMode.encode,
+      );
+      expect(
+        audio(<String, Object?>{'audioProfile': 'he_v2'}).mode,
+        AudioMode.encode,
+      );
     });
 
     test('AAC above 48 kHz is re-encoded at 48 kHz', () {
@@ -458,7 +546,10 @@ void main() {
     });
 
     test('an unknown AAC profile is not assumed to be LC', () {
-      expect(audio(<String, Object?>{'audioProfile': null}).mode, AudioMode.encode);
+      expect(
+        audio(<String, Object?>{'audioProfile': null}).mode,
+        AudioMode.encode,
+      );
     });
 
     test('high quality encodes stereo at 160 kbps', () {
@@ -477,7 +568,10 @@ void main() {
         'audioChannels': null,
         'audioSampleRate': null,
       });
-      expect((plan.mode, plan.channels, plan.sampleRate), (AudioMode.encode, 2, 48000));
+      expect(
+        (plan.mode, plan.channels, plan.sampleRate),
+        (AudioMode.encode, 2, 48000),
+      );
     });
   });
 
@@ -514,53 +608,77 @@ void main() {
       expect(at50.videoBitrate, (0.08 * 1280 * 720 * 25).round());
     });
 
-    test('high quality uses High profile, Level 4, encoder-default B-frames', () {
-      final ResolvedEncoderSettings settings = resolver.resolve(
-        info: phoneRecording(),
-        configuration: highQuality,
-      );
-      expect((settings.width, settings.height), (1920, 1080));
-      expect(settings.profile, H264Profile.high);
-      expect(settings.level, H264Level.level4);
-      expect(settings.maxBFrames, isNull);
-      expect(settings.videoBitrate, 8709120);
-    });
+    test(
+      'high quality uses High profile, Level 4, encoder-default B-frames',
+      () {
+        final ResolvedEncoderSettings settings = resolver.resolve(
+          info: phoneRecording(),
+          configuration: highQuality,
+        );
+        expect((settings.width, settings.height), (1920, 1080));
+        expect(settings.profile, H264Profile.high);
+        expect(settings.level, H264Level.level4);
+        expect(settings.maxBFrames, isNull);
+        expect(settings.videoBitrate, 8709120);
+      },
+    );
 
     test('an SDR source is not marked for tone mapping', () {
-      expect(resolver.resolve(info: makeInfo(), configuration: compatibility).sourceIsHdr, isFalse);
+      expect(
+        resolver
+            .resolve(info: makeInfo(), configuration: compatibility)
+            .sourceIsHdr,
+        isFalse,
+      );
     });
 
     test('every preset output fits its own H.264 level', () {
-      for (final VideoNormalizationConfiguration config in <VideoNormalizationConfiguration>[
-        compatibility,
-        balanced,
-        highQuality,
-      ]) {
-        for (final (int w, int h) in <(int, int)>[(3840, 2160), (2160, 3840), (1440, 1080), (2560, 1080)]) {
+      for (final VideoNormalizationConfiguration config
+          in <VideoNormalizationConfiguration>[
+            compatibility,
+            balanced,
+            highQuality,
+          ]) {
+        for (final (int w, int h) in <(int, int)>[
+          (3840, 2160),
+          (2160, 3840),
+          (1440, 1080),
+          (2560, 1080),
+        ]) {
           final ResolvedEncoderSettings s = resolver.resolve(
             info: phoneRecording(<String, Object?>{'width': w, 'height': h}),
             configuration: config,
           );
           expect(
-            s.level.supports(width: s.width, height: s.height, frameRate: s.nominalOutputFrameRate),
+            s.level.supports(
+              width: s.width,
+              height: s.height,
+              frameRate: s.nominalOutputFrameRate,
+            ),
             isTrue,
             reason: '$config for $w x $h',
           );
-          expect(s.videoBitrate, lessThanOrEqualTo(s.level.maxBitrateFor(s.profile)));
+          expect(
+            s.videoBitrate,
+            lessThanOrEqualTo(s.level.maxBitrateFor(s.profile)),
+          );
         }
       }
     });
 
-    test('the size estimate is the bitrates times the duration plus overhead', () {
-      final ResolvedEncoderSettings settings = resolver.resolve(
-        info: phoneRecording(),
-        configuration: compatibility,
-      );
-      const Duration tenSeconds = Duration(seconds: 10);
-      final int estimate = settings.estimateOutputBytes(tenSeconds);
-      final double media = (2211840 + 128000) * 10 / 8;
-      expect(estimate, greaterThan(media.round()));
-      expect(estimate, lessThan((media * 1.05).round()));
-    });
+    test(
+      'the size estimate is the bitrates times the duration plus overhead',
+      () {
+        final ResolvedEncoderSettings settings = resolver.resolve(
+          info: phoneRecording(),
+          configuration: compatibility,
+        );
+        const Duration tenSeconds = Duration(seconds: 10);
+        final int estimate = settings.estimateOutputBytes(tenSeconds);
+        final double media = (2211840 + 128000) * 10 / 8;
+        expect(estimate, greaterThan(media.round()));
+        expect(estimate, lessThan((media * 1.05).round()));
+      },
+    );
   });
 }

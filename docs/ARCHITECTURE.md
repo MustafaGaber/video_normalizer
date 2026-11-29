@@ -203,12 +203,12 @@ Rules implemented by `EncoderSettingsResolver`:
 * **Frame rate** — above 30 fps the source is decimated by the smallest integer
   that brings it to 30 fps or below while staying at 24 fps or above
   (60 → 30, 59.94 → 29.97, 50 → 25, 120 → 30); otherwise frames are dropped by
-  timestamp towards 30 fps. Timestamps are never rewritten (D-016).
+  timestamp towards 30 fps. Timestamps are never rewritten (D-017).
 * **Bitrate** — `bpp × width × height × fps`, raised to the 300 kbps floor,
-  then capped at the source video bitrate when that is known (D-017).
+  then capped at the source video bitrate when that is known (D-018).
 * **Audio** — passed through when already AAC-LC, mono or stereo, at most
   48 kHz; otherwise re-encoded at 48 kHz, or 44.1 kHz when the source is
-  44.1 kHz (D-018).
+  44.1 kHz (D-019).
 
 Details and worked examples: [`PRESETS.md`](PRESETS.md).
 

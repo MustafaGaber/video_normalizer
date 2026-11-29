@@ -190,12 +190,18 @@ class TargetSizePlanner {
     Duration duration,
     int targetSizeBytes,
   ) {
-    // Invert the bitrate formula at the floor, including the safety margin.
+    // Invert the bitrate formula at the floor, including the safety margin,
+    // then nudge the result up until the forward formula agrees, so that the
+    // size reported here is guaranteed to be accepted when asked for.
     final double videoBits = floor / safetyMargin * seconds;
     final double audioBits = _audioBitrate(settings) * seconds;
-    final int smallest =
+    int smallest =
         ((videoBits + audioBits) / 8).ceil() +
         settings.containerOverheadBytes(duration);
+    while (_availableVideoBitrate(settings, seconds, duration, smallest) <
+        floor) {
+      smallest += 1;
+    }
     return TargetSizeUnreachable(
       'A target of $targetSizeBytes bytes cannot be reached at an acceptable '
       'quality. The smallest achievable size is about $smallest bytes '

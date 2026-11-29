@@ -73,7 +73,7 @@ environment variables, no existing AVD, and no existing cache was touched.
   reason the example apps pin the Gradle daemon locale in `gradle.properties`
   (`-Duser.language=en -Duser.country=US`), and all number formatting in the
   package's Kotlin and Swift code must name an explicit locale
-  (see `DECISIONS.md`, D-019).
+  (see `DECISIONS.md`, D-030).
 * **JDK selection.** Flutter did not detect Android Studio (it is installed
   outside the default location), so it would fall back to the JDK on `PATH`
   (Java 24). Every Gradle build recorded in this repository is run with

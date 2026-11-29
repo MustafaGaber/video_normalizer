@@ -5,8 +5,10 @@ import 'support/info.dart';
 
 void main() {
   const DecisionEngine engine = DecisionEngine();
-  final VideoNormalizationConfiguration compatibility = VideoNormalizationConfiguration.compatibility;
-  final VideoNormalizationConfiguration highQuality = VideoNormalizationConfiguration.highQuality;
+  final VideoNormalizationConfiguration compatibility =
+      VideoNormalizationConfiguration.compatibility;
+  final VideoNormalizationConfiguration highQuality =
+      VideoNormalizationConfiguration.highQuality;
 
   VideoNormalizationDecision decide(
     Map<String, Object?> overrides, {
@@ -23,8 +25,15 @@ void main() {
   );
 
   /// Expects a transcode whose reasons include [reason].
-  void expectTranscode(VideoNormalizationDecision decision, NormalizationReason reason) {
-    expect(decision.action, VideoNormalizationAction.transcoded, reason: '$decision');
+  void expectTranscode(
+    VideoNormalizationDecision decision,
+    NormalizationReason reason,
+  ) {
+    expect(
+      decision.action,
+      VideoNormalizationAction.transcoded,
+      reason: '$decision',
+    );
     expect(decision.reasons, contains(reason));
     expect(decision.isCompliant, isFalse);
   }
@@ -58,12 +67,15 @@ void main() {
       );
     });
 
-    test('rotation metadata is allowed: 1280x720 rotated by 90 is 720x1280', () {
-      expect(
-        decide(<String, Object?>{'rotationDegrees': 90}).action,
-        VideoNormalizationAction.skipped,
-      );
-    });
+    test(
+      'rotation metadata is allowed: 1280x720 rotated by 90 is 720x1280',
+      () {
+        expect(
+          decide(<String, Object?>{'rotationDegrees': 90}).action,
+          VideoNormalizationAction.skipped,
+        );
+      },
+    );
 
     test('no audio is compliant', () {
       expect(
@@ -82,7 +94,8 @@ void main() {
     test('29.97 fps and container rounding around 30 fps are compliant', () {
       for (final double rate in <double>[29.97, 30.0, 30.01, 30.1]) {
         expect(
-          decide(<String, Object?>{'frameRate': rate, 'averageFrameRate': rate}).action,
+          decide(<String, Object?>{'frameRate': rate, 'averageFrameRate': rate})
+              .action,
           VideoNormalizationAction.skipped,
           reason: '$rate fps',
         );
@@ -91,7 +104,8 @@ void main() {
 
     test('mono and 44.1 kHz AAC-LC are compliant', () {
       expect(
-        decide(<String, Object?>{'audioChannels': 1, 'audioSampleRate': 44100}).action,
+        decide(<String, Object?>{'audioChannels': 1, 'audioSampleRate': 44100})
+            .action,
         VideoNormalizationAction.skipped,
       );
     });
@@ -115,7 +129,10 @@ void main() {
         <String, Object?>{'videoCodec': VideoCodec.hevc},
       ]) {
         final VideoNormalizationDecision a = decide(overrides);
-        final VideoNormalizationDecision b = decide(overrides, skipPolicy: SkipPolicy.analyzeOnly);
+        final VideoNormalizationDecision b = decide(
+          overrides,
+          skipPolicy: SkipPolicy.analyzeOnly,
+        );
         expect(b.action, a.action);
         expect(b.reasons, a.reasons);
       }
@@ -128,7 +145,9 @@ void main() {
         'hasLocationMetadata': true,
       });
       expect(decision.action, VideoNormalizationAction.remuxed);
-      expect(decision.reasons, <NormalizationReason>[NormalizationReason.metadataToStrip]);
+      expect(decision.reasons, <NormalizationReason>[
+        NormalizationReason.metadataToStrip,
+      ]);
     });
 
     test('device identifiers alone also trigger a remux', () {
@@ -157,22 +176,31 @@ void main() {
     });
 
     test('a compliant source whose moov is at the end is remuxed', () {
-      final VideoNormalizationDecision decision = decide(<String, Object?>{'isFastStart': false});
+      final VideoNormalizationDecision decision = decide(<String, Object?>{
+        'isFastStart': false,
+      });
       expect(decision.action, VideoNormalizationAction.remuxed);
-      expect(decision.reasons, <NormalizationReason>[NormalizationReason.notFastStart]);
+      expect(decision.reasons, <NormalizationReason>[
+        NormalizationReason.notFastStart,
+      ]);
     });
 
     test('unknown atom order is treated as not fast-start', () {
-      final VideoNormalizationDecision decision = decide(<String, Object?>{'isFastStart': null});
+      final VideoNormalizationDecision decision = decide(<String, Object?>{
+        'isFastStart': null,
+      });
       expect(decision.action, VideoNormalizationAction.remuxed);
-      expect(decision.reasons, <NormalizationReason>[NormalizationReason.fastStartUnknown]);
+      expect(decision.reasons, <NormalizationReason>[
+        NormalizationReason.fastStartUnknown,
+      ]);
     });
 
     test('with ensureFastStart off the same source is skipped', () {
       expect(
-        decide(<String, Object?>{
-          'isFastStart': false,
-        }, configuration: compatibility.copyWith(ensureFastStart: false)).action,
+        decide(
+          <String, Object?>{'isFastStart': false},
+          configuration: compatibility.copyWith(ensureFastStart: false),
+        ).action,
         VideoNormalizationAction.skipped,
       );
     });
@@ -205,7 +233,10 @@ void main() {
       expectTranscode(decision, NormalizationReason.containerNotMp4);
       expect(decision.reasons, contains(NormalizationReason.videoCodecNotH264));
       // Atom order is meaningless outside MP4 and must not be reported.
-      expect(decision.reasons, isNot(contains(NormalizationReason.fastStartUnknown)));
+      expect(
+        decision.reasons,
+        isNot(contains(NormalizationReason.fastStartUnknown)),
+      );
     });
 
     test('H.264 in a QuickTime container is transcoded', () {
@@ -230,9 +261,16 @@ void main() {
     });
 
     test('profiles this package cannot produce are never compliant', () {
-      for (final String profile in <String>['high10', 'high422', 'high444', 'extended']) {
+      for (final String profile in <String>[
+        'high10',
+        'high422',
+        'high444',
+        'extended',
+      ]) {
         expectTranscode(
-          decide(<String, Object?>{'videoProfile': profile}, configuration: highQuality),
+          decide(<String, Object?>{
+            'videoProfile': profile,
+          }, configuration: highQuality),
           NormalizationReason.videoProfileNotAllowed,
         );
       }
@@ -251,7 +289,11 @@ void main() {
 
     test('1080p under a 720p preset', () {
       expectTranscode(
-        decide(<String, Object?>{'width': 1920, 'height': 1080, 'videoLevel': 31}),
+        decide(<String, Object?>{
+          'width': 1920,
+          'height': 1080,
+          'videoLevel': 31,
+        }),
         NormalizationReason.resolutionTooLarge,
       );
     });
@@ -285,7 +327,10 @@ void main() {
         HdrFormat.hdr10Plus,
         HdrFormat.dolbyVision,
       ]) {
-        expectTranscode(decide(<String, Object?>{'hdrFormat': format}), NormalizationReason.hdr);
+        expectTranscode(
+          decide(<String, Object?>{'hdrFormat': format}),
+          NormalizationReason.hdr,
+        );
       }
     });
 
@@ -302,7 +347,9 @@ void main() {
         skipPolicy: SkipPolicy.alwaysTranscode,
       );
       expect(decision.action, VideoNormalizationAction.transcoded);
-      expect(decision.reasons, <NormalizationReason>[NormalizationReason.forcedByPolicy]);
+      expect(decision.reasons, <NormalizationReason>[
+        NormalizationReason.forcedByPolicy,
+      ]);
     });
 
     test('a file without a video track', () {
@@ -367,18 +414,19 @@ void main() {
   });
 
   group('unknown properties are never assumed to be fine', () {
-    final Map<String, NormalizationReason> cases = <String, NormalizationReason>{
-      'videoProfile': NormalizationReason.videoProfileUnknown,
-      'videoLevel': NormalizationReason.videoLevelUnknown,
-      'width': NormalizationReason.resolutionUnknown,
-      'height': NormalizationReason.resolutionUnknown,
-      'rotationDegrees': NormalizationReason.resolutionUnknown,
-      'hasAudio': NormalizationReason.audioPropertiesUnknown,
-      'audioCodec': NormalizationReason.audioPropertiesUnknown,
-      'audioProfile': NormalizationReason.audioPropertiesUnknown,
-      'audioChannels': NormalizationReason.audioPropertiesUnknown,
-      'audioSampleRate': NormalizationReason.audioPropertiesUnknown,
-    };
+    final Map<String, NormalizationReason> cases =
+        <String, NormalizationReason>{
+          'videoProfile': NormalizationReason.videoProfileUnknown,
+          'videoLevel': NormalizationReason.videoLevelUnknown,
+          'width': NormalizationReason.resolutionUnknown,
+          'height': NormalizationReason.resolutionUnknown,
+          'rotationDegrees': NormalizationReason.resolutionUnknown,
+          'hasAudio': NormalizationReason.audioPropertiesUnknown,
+          'audioCodec': NormalizationReason.audioPropertiesUnknown,
+          'audioProfile': NormalizationReason.audioPropertiesUnknown,
+          'audioChannels': NormalizationReason.audioPropertiesUnknown,
+          'audioSampleRate': NormalizationReason.audioPropertiesUnknown,
+        };
     cases.forEach((String field, NormalizationReason reason) {
       test('$field unknown -> ${reason.name}', () {
         expectTranscode(decide(<String, Object?>{field: null}), reason);
@@ -425,14 +473,18 @@ void main() {
   group('target size', () {
     test('a compliant source within the target is still skipped', () {
       expect(
-        decide(<String, Object?>{'fileSize': 3000000}, targetSizeBytes: 5000000).action,
+        decide(<String, Object?>{
+          'fileSize': 3000000,
+        }, targetSizeBytes: 5000000).action,
         VideoNormalizationAction.skipped,
       );
     });
 
     test('a compliant source above the target is transcoded', () {
       expectTranscode(
-        decide(<String, Object?>{'fileSize': 3000000}, targetSizeBytes: 2000000),
+        decide(<String, Object?>{
+          'fileSize': 3000000,
+        }, targetSizeBytes: 2000000),
         NormalizationReason.targetSizeRequested,
       );
     });
@@ -446,22 +498,25 @@ void main() {
   });
 
   group('precedence', () {
-    test('a stream reason wins over container reasons, and all are reported', () {
-      final VideoNormalizationDecision decision = decide(<String, Object?>{
-        'videoCodec': VideoCodec.hevc,
-        'hasLocationMetadata': true,
-        'isFastStart': false,
-      });
-      expect(decision.action, VideoNormalizationAction.transcoded);
-      expect(
-        decision.reasons,
-        containsAll(<NormalizationReason>[
-          NormalizationReason.videoCodecNotH264,
-          NormalizationReason.metadataToStrip,
-          NormalizationReason.notFastStart,
-        ]),
-      );
-    });
+    test(
+      'a stream reason wins over container reasons, and all are reported',
+      () {
+        final VideoNormalizationDecision decision = decide(<String, Object?>{
+          'videoCodec': VideoCodec.hevc,
+          'hasLocationMetadata': true,
+          'isFastStart': false,
+        });
+        expect(decision.action, VideoNormalizationAction.transcoded);
+        expect(
+          decision.reasons,
+          containsAll(<NormalizationReason>[
+            NormalizationReason.videoCodecNotH264,
+            NormalizationReason.metadataToStrip,
+            NormalizationReason.notFastStart,
+          ]),
+        );
+      },
+    );
 
     test('the typical phone recording lists every violation', () {
       final VideoNormalizationDecision decision = engine.decide(
@@ -484,28 +539,40 @@ void main() {
     });
 
     test('the reason list cannot be modified by the caller', () {
-      final VideoNormalizationDecision decision = decide(<String, Object?>{'isFastStart': false});
-      expect(() => decision.reasons.add(NormalizationReason.hdr), throwsUnsupportedError);
+      final VideoNormalizationDecision decision = decide(<String, Object?>{
+        'isFastStart': false,
+      });
+      expect(
+        () => decision.reasons.add(NormalizationReason.hdr),
+        throwsUnsupportedError,
+      );
     });
   });
 
   group('helpers', () {
-    test('isAudioCompliant requires every property to be known and allowed', () {
-      expect(DecisionEngine.isAudioCompliant(makeInfo()), isTrue);
-      for (final Map<String, Object?> overrides in <Map<String, Object?>>[
-        <String, Object?>{'hasAudio': false},
-        <String, Object?>{'hasAudio': null},
-        <String, Object?>{'audioCodec': AudioCodec.mp3},
-        <String, Object?>{'audioProfile': 'he'},
-        <String, Object?>{'audioProfile': null},
-        <String, Object?>{'audioChannels': 6},
-        <String, Object?>{'audioChannels': null},
-        <String, Object?>{'audioSampleRate': 96000},
-        <String, Object?>{'audioSampleRate': null},
-      ]) {
-        expect(DecisionEngine.isAudioCompliant(makeInfo(overrides)), isFalse, reason: '$overrides');
-      }
-    });
+    test(
+      'isAudioCompliant requires every property to be known and allowed',
+      () {
+        expect(DecisionEngine.isAudioCompliant(makeInfo()), isTrue);
+        for (final Map<String, Object?> overrides in <Map<String, Object?>>[
+          <String, Object?>{'hasAudio': false},
+          <String, Object?>{'hasAudio': null},
+          <String, Object?>{'audioCodec': AudioCodec.mp3},
+          <String, Object?>{'audioProfile': 'he'},
+          <String, Object?>{'audioProfile': null},
+          <String, Object?>{'audioChannels': 6},
+          <String, Object?>{'audioChannels': null},
+          <String, Object?>{'audioSampleRate': 96000},
+          <String, Object?>{'audioSampleRate': null},
+        ]) {
+          expect(
+            DecisionEngine.isAudioCompliant(makeInfo(overrides)),
+            isFalse,
+            reason: '$overrides',
+          );
+        }
+      },
+    );
 
     test('every reason has a description', () {
       for (final NormalizationReason reason in NormalizationReason.values) {

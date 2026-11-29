@@ -22,6 +22,6 @@ export 'src/models/video_input.dart';
 export 'src/models/video_output.dart';
 export 'src/platform/pigeon_video_normalizer.dart';
 export 'src/platform/video_normalizer_platform.dart';
-export 'src/platform/web_types_stub.dart'
-    if (dart.library.js_interop) 'src/platform/web_types_web.dart'
+export 'src/platform/web_types_web.dart'
+    if (dart.library.io) 'src/platform/web_types_stub.dart'
     show WebBlob, WebFile;

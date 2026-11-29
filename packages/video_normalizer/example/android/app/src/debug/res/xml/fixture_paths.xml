@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only. Lets the integration tests hand the plugin a
+     content:// URI for a file in the app's cache directory. -->
+<paths>
+    <cache-path name="cache" path="." />
+</paths>

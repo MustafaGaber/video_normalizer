@@ -1,7 +1,15 @@
 // Placeholders for the browser types used in the public API, selected on
-// platforms without `dart:js_interop`. They cannot be instantiated, so the
-// web-only constructors of `VideoInput` are unreachable there, while shared
-// code still compiles for every target.
+// platforms that have `dart:io` (Android, iOS, desktop, the Dart VM). They
+// cannot be instantiated, so the web-only constructors of `VideoInput` are
+// unreachable there, while shared code still compiles for every target.
+//
+// Shared code imports the pair like this:
+//
+//   import 'web_types_web.dart' if (dart.library.io) 'web_types_stub.dart';
+//
+// The web file is the default on purpose: the analyzer and dartdoc always
+// follow the default branch, so the public API is analyzed and documented
+// with the real `Blob` and `File` types.
 
 /// A browser `Blob`. Only available on the web.
 abstract final class WebBlob {

@@ -13,7 +13,7 @@ import '../models/video_input.dart';
 import '../models/video_output.dart';
 import '../pigeon/messages.g.dart' as pigeon;
 import 'video_normalizer_platform.dart';
-import 'web_types_stub.dart' if (dart.library.js_interop) 'web_types_web.dart';
+import 'web_types_web.dart' if (dart.library.io) 'web_types_stub.dart';
 
 /// The [VideoNormalizerPlatform] used on Android and iOS.
 ///

@@ -134,7 +134,10 @@ internal class InputSource private constructor(
      * returns null when the source is not seekable (some content providers
      * hand out pipes).
      */
-    fun <T> withChannel(context: Context, block: (FileChannel) -> T): T? {
+    fun <T> withChannel(
+        context: Context,
+        block: (FileChannel) -> T,
+    ): T? {
         val path = filePath
         if (path != null) {
             return RandomAccessFile(path, "r").use { file -> block(file.channel) }
@@ -153,13 +156,19 @@ internal class InputSource private constructor(
     }
 
     /** Points [extractor] at the source. */
-    fun applyTo(context: Context, extractor: MediaExtractor) {
+    fun applyTo(
+        context: Context,
+        extractor: MediaExtractor,
+    ) {
         val path = filePath
         if (path != null) extractor.setDataSource(path) else extractor.setDataSource(context, uri, null)
     }
 
     /** Points [retriever] at the source. */
-    fun applyTo(context: Context, retriever: MediaMetadataRetriever) {
+    fun applyTo(
+        context: Context,
+        retriever: MediaMetadataRetriever,
+    ) {
         val path = filePath
         if (path != null) retriever.setDataSource(path) else retriever.setDataSource(context, uri)
     }
@@ -176,7 +185,9 @@ internal class InputSource private constructor(
                 )
             }
             return when (input.kind) {
-                PlatformInputKind.FILE_PATH -> fromPath(value)
+                PlatformInputKind.FILE_PATH -> {
+                    fromPath(value)
+                }
 
                 PlatformInputKind.FILE_URL -> {
                     val uri = Uri.parse(value)

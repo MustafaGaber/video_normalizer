@@ -169,7 +169,11 @@ class ProgressHub {
     return _channels.putIfAbsent(requestId, () {
       late final _Channel channel;
       channel = _Channel(
+        // Synchronous delivery: a listener has received the terminal event by
+        // the time the request's future completes, so code that awaits
+        // normalize() and then cancels its subscription never misses it.
         StreamController<VideoProcessingProgress>.broadcast(
+          sync: true,
           onCancel: () {
             // Nobody listens and nothing runs: forget the id so that streams
             // requested for requests that never start do not accumulate.

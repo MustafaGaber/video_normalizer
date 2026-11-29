@@ -39,6 +39,34 @@ $env:JAVA_TOOL_OPTIONS = "-Duser.language=en -Duser.country=US"
 **Evidence.** `docs/logs/M0/`: the same project built in 1287 s without the fix
 and in 48 s with it.
 
+## "Could not close incremental caches ... this and base files have different roots"
+
+**Symptom.** A debug build fails in a *third-party* plugin's Kotlin compile
+task, for example `:android_file_picker:compileDebugKotlin`:
+
+```
+java.lang.Exception: Could not close incremental caches in ...\caches-jvm\jvm\kotlin
+  Suppressed: java.lang.IllegalArgumentException: this and base files have different roots:
+  C:\Users\<you>\AppData\Local\Pub\Cache\hosted\pub.dev\android_file_picker-2.2.2\... and D:\<project>\android.
+```
+
+**Cause.** Windows only. Kotlin's incremental compiler stores source paths
+relative to the project directory, which is impossible when the plugin's
+sources (in the pub cache on `C:`) and the project (on `D:`) are on different
+drives. With AGP 9's built-in Kotlin the failure is fatal.
+
+**Fix.** In `android/gradle.properties`:
+
+```properties
+kotlin.incremental=false
+```
+
+or keep the project and the pub cache (`PUB_CACHE`) on the same drive.
+`video_normalizer_android` is not affected itself; any Kotlin plugin from the
+pub cache is.
+
+**Evidence.** `docs/logs/M1/smoke_drive_incremental_cache_failure.log`.
+
 ## `flutter build` keeps adding `android.builtInKotlin=false` to gradle.properties
 
 **Cause.** Flutter 3.50's project migrator appends

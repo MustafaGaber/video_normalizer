@@ -10,10 +10,13 @@ environment:
 resolution: workspace
 
 dependencies:
+  file_picker: ^13.4.1
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
   video_normalizer: ^0.1.0
+  video_player: ^2.14.1
+  web: ^1.1.0
 
 dev_dependencies:
   flutter_driver:

@@ -10,13 +10,23 @@ internal interface ByteSource {
     val size: Long
 
     /** Reads up to [length] bytes at [position] into [dst]; returns the count read. */
-    fun read(position: Long, dst: ByteArray, length: Int): Int
+    fun read(
+        position: Long,
+        dst: ByteArray,
+        length: Int,
+    ): Int
 }
 
-internal class ChannelByteSource(private val channel: FileChannel) : ByteSource {
+internal class ChannelByteSource(
+    private val channel: FileChannel,
+) : ByteSource {
     override val size: Long get() = channel.size()
 
-    override fun read(position: Long, dst: ByteArray, length: Int): Int {
+    override fun read(
+        position: Long,
+        dst: ByteArray,
+        length: Int,
+    ): Int {
         val buffer = ByteBuffer.wrap(dst, 0, length)
         var total = 0
         while (buffer.hasRemaining()) {
@@ -28,10 +38,16 @@ internal class ChannelByteSource(private val channel: FileChannel) : ByteSource 
     }
 }
 
-internal class ArrayByteSource(private val bytes: ByteArray) : ByteSource {
+internal class ArrayByteSource(
+    private val bytes: ByteArray,
+) : ByteSource {
     override val size: Long get() = bytes.size.toLong()
 
-    override fun read(position: Long, dst: ByteArray, length: Int): Int {
+    override fun read(
+        position: Long,
+        dst: ByteArray,
+        length: Int,
+    ): Int {
         if (position >= bytes.size) return 0
         val count = minOf(length.toLong(), bytes.size - position).toInt()
         System.arraycopy(bytes, position.toInt(), dst, 0, count)
@@ -75,6 +91,11 @@ internal data class ContainerScan(
     val deviceEntries: List<String>,
     val tracks: List<TrackSampleStats>,
     val topLevelBoxes: List<String>,
+    /**
+     * Whether a top-level box claims more bytes than the file holds, which
+     * means the file was cut short (an interrupted copy or download).
+     */
+    val isTruncated: Boolean,
 ) {
     /** Whether `moov` precedes the media data; null outside ISO BMFF. */
     val isFastStart: Boolean?
@@ -105,26 +126,55 @@ internal object Mp4BoxScanner {
     private const val TABLE_CHUNK_BYTES = 64 * 1024
 
     private val EBML_MAGIC = byteArrayOf(0x1A, 0x45, 0xDF.toByte(), 0xA3.toByte())
-    private val XMP_UUID = byteArrayOf(
-        0xBE.toByte(), 0x7A, 0xCF.toByte(), 0xCB.toByte(), 0x97.toByte(), 0xA9.toByte(), 0x42, 0xE8.toByte(),
-        0x9C.toByte(), 0x71, 0x99.toByte(), 0x94.toByte(), 0x91.toByte(), 0xE3.toByte(), 0xAF.toByte(), 0xAC.toByte(),
-    )
+    private val XMP_UUID =
+        byteArrayOf(
+            0xBE.toByte(),
+            0x7A,
+            0xCF.toByte(),
+            0xCB.toByte(),
+            0x97.toByte(),
+            0xA9.toByte(),
+            0x42,
+            0xE8.toByte(),
+            0x9C.toByte(),
+            0x71,
+            0x99.toByte(),
+            0x94.toByte(),
+            0x91.toByte(),
+            0xE3.toByte(),
+            0xAF.toByte(),
+            0xAC.toByte(),
+        )
 
-    private val TOP_LEVEL_TYPES = setOf(
-        "ftyp", "styp", "moov", "mdat", "free", "skip", "wide", "pnot", "sidx", "moof", "mfra", "uuid", "meta",
-    )
+    private val TOP_LEVEL_TYPES =
+        setOf(
+            "ftyp",
+            "styp",
+            "moov",
+            "mdat",
+            "free",
+            "skip",
+            "wide",
+            "pnot",
+            "sidx",
+            "moof",
+            "mfra",
+            "uuid",
+            "meta",
+        )
     private val META_CHILD_TYPES = setOf("hdlr", "keys", "ilst", "mhdr", "free", "skip", "xml ", "dinf", "iloc")
 
     private val LOCATION_BOXES = setOf("©xyz", "loci")
     private val DEVICE_BOXES = setOf("©mak", "©mod", "©swr", "XMP_")
-    private val DEVICE_KEYS = setOf(
-        "com.apple.quicktime.make",
-        "com.apple.quicktime.model",
-        "com.apple.quicktime.software",
-        "com.android.manufacturer",
-        "com.android.model",
-        "com.android.version",
-    )
+    private val DEVICE_KEYS =
+        setOf(
+            "com.apple.quicktime.make",
+            "com.apple.quicktime.model",
+            "com.apple.quicktime.software",
+            "com.android.manufacturer",
+            "com.android.model",
+            "com.android.version",
+        )
 
     /** Whether a QuickTime metadata key reveals a location. */
     fun isLocationKey(key: String): Boolean = key.startsWith("com.apple.quicktime.location")
@@ -132,7 +182,15 @@ internal object Mp4BoxScanner {
     /** Whether a QuickTime metadata key identifies the device or its software. */
     fun isDeviceKey(key: String): Boolean = key in DEVICE_KEYS
 
-    private data class Box(val type: String, val start: Long, val headerSize: Int, val end: Long) {
+    private data class Box(
+        val type: String,
+        val start: Long,
+        val headerSize: Int,
+        /** The end of the box, clamped to its parent. */
+        val end: Long,
+        /** Where the box ends according to its own header. */
+        val declaredEnd: Long,
+    ) {
         val bodyStart: Long get() = start + headerSize
         val bodySize: Long get() = end - bodyStart
     }
@@ -147,6 +205,7 @@ internal object Mp4BoxScanner {
         val deviceEntries = mutableListOf<String>()
         val tracks = mutableListOf<TrackSampleStats>()
         val topLevel = mutableListOf<String>()
+        var truncated = false
     }
 
     /** Scans [source]. Never throws for malformed input; it returns what it could read. */
@@ -178,10 +237,14 @@ internal object Mp4BoxScanner {
             deviceEntries = state.deviceEntries,
             tracks = state.tracks,
             topLevelBoxes = state.topLevel,
+            isTruncated = state.truncated,
         )
     }
 
-    private fun scanTopLevel(source: ByteSource, state: State): String? {
+    private fun scanTopLevel(
+        source: ByteSource,
+        state: State,
+    ): String? {
         var recognised = false
         forEachBox(source, 0L, source.size) { box ->
             if (state.topLevel.isEmpty() && box.type !in TOP_LEVEL_TYPES) {
@@ -189,19 +252,30 @@ internal object Mp4BoxScanner {
             }
             recognised = true
             state.topLevel.add(box.type)
+            if (box.declaredEnd > source.size) state.truncated = true
             when (box.type) {
-                "ftyp" -> readBrands(source, box, state)
-
-                "moov" -> if (state.moovOffset == null) {
-                    state.moovOffset = box.start
-                    scanMoov(source, box, state)
+                "ftyp" -> {
+                    readBrands(source, box, state)
                 }
 
-                "mdat" -> if (state.mdatOffset == null) state.mdatOffset = box.start
+                "moov" -> {
+                    if (state.moovOffset == null) {
+                        state.moovOffset = box.start
+                        scanMoov(source, box, state)
+                    }
+                }
 
-                "moof" -> state.fragmented = true
+                "mdat" -> {
+                    if (state.mdatOffset == null) state.mdatOffset = box.start
+                }
 
-                "uuid" -> if (isXmpUuid(source, box)) state.deviceEntries.add("uuid:xmp")
+                "moof" -> {
+                    state.fragmented = true
+                }
+
+                "uuid" -> {
+                    if (isXmpUuid(source, box)) state.deviceEntries.add("uuid:xmp")
+                }
             }
             true
         }
@@ -215,7 +289,11 @@ internal object Mp4BoxScanner {
         }
     }
 
-    private fun readBrands(source: ByteSource, box: Box, state: State) {
+    private fun readBrands(
+        source: ByteSource,
+        box: Box,
+        state: State,
+    ) {
         val length = minOf(box.bodySize, 4096L).toInt()
         if (length < 8) return
         val bytes = ByteArray(length)
@@ -228,7 +306,11 @@ internal object Mp4BoxScanner {
         }
     }
 
-    private fun scanMoov(source: ByteSource, moov: Box, state: State) {
+    private fun scanMoov(
+        source: ByteSource,
+        moov: Box,
+        state: State,
+    ) {
         forEachBox(source, moov.bodyStart, moov.end) { box ->
             when (box.type) {
                 "udta" -> scanUserData(source, box, state)
@@ -241,7 +323,11 @@ internal object Mp4BoxScanner {
         }
     }
 
-    private fun scanUserData(source: ByteSource, udta: Box, state: State) {
+    private fun scanUserData(
+        source: ByteSource,
+        udta: Box,
+        state: State,
+    ) {
         forEachBox(source, udta.bodyStart, udta.end) { box ->
             when (box.type) {
                 in LOCATION_BOXES -> state.locationEntries.add("udta:${box.type}")
@@ -256,27 +342,39 @@ internal object Mp4BoxScanner {
      * `meta` is a full box (four bytes of version and flags) in ISO files but
      * a plain container in QuickTime files. The first child tells which.
      */
-    private fun scanMeta(source: ByteSource, meta: Box, state: State) {
+    private fun scanMeta(
+        source: ByteSource,
+        meta: Box,
+        state: State,
+    ) {
         val probe = ByteArray(8)
         if (source.read(meta.bodyStart, probe, 8) < 8) return
         val childrenStart = if (fourCc(probe, 4) in META_CHILD_TYPES) meta.bodyStart else meta.bodyStart + 4
         forEachBox(source, childrenStart, meta.end) { box ->
             when (box.type) {
-                "keys" -> readKeys(source, box, state)
+                "keys" -> {
+                    readKeys(source, box, state)
+                }
 
-                "ilst" -> forEachBox(source, box.bodyStart, box.end) { item ->
-                    when (item.type) {
-                        in LOCATION_BOXES -> state.locationEntries.add("ilst:${item.type}")
-                        in DEVICE_BOXES -> state.deviceEntries.add("ilst:${item.type}")
+                "ilst" -> {
+                    forEachBox(source, box.bodyStart, box.end) { item ->
+                        when (item.type) {
+                            in LOCATION_BOXES -> state.locationEntries.add("ilst:${item.type}")
+                            in DEVICE_BOXES -> state.deviceEntries.add("ilst:${item.type}")
+                        }
+                        true
                     }
-                    true
                 }
             }
             true
         }
     }
 
-    private fun readKeys(source: ByteSource, keys: Box, state: State) {
+    private fun readKeys(
+        source: ByteSource,
+        keys: Box,
+        state: State,
+    ) {
         if (keys.bodySize < 8 || keys.bodySize > MAX_SMALL_BOX_BYTES) return
         val length = keys.bodySize.toInt()
         val bytes = ByteArray(length)
@@ -297,7 +395,11 @@ internal object Mp4BoxScanner {
         }
     }
 
-    private fun scanTrack(source: ByteSource, trak: Box, state: State) {
+    private fun scanTrack(
+        source: ByteSource,
+        trak: Box,
+        state: State,
+    ) {
         var handler: String? = null
         var timescale = 0L
         var duration = 0L
@@ -324,24 +426,30 @@ internal object Mp4BoxScanner {
                         if (source.read(mdia.bodyStart, bytes, 12) == 12) handler = fourCc(bytes, 8)
                     }
 
-                    "minf" -> forEachBox(source, mdia.bodyStart, mdia.end) { minf ->
-                        if (minf.type == "stbl") {
-                            forEachBox(source, minf.bodyStart, minf.end) { stbl ->
-                                when (stbl.type) {
-                                    "stsz" -> readSampleSizes(source, stbl)?.let { (count, total) ->
-                                        sampleCount = count
-                                        sampleBytes = total
-                                    }
+                    "minf" -> {
+                        forEachBox(source, mdia.bodyStart, mdia.end) { minf ->
+                            if (minf.type == "stbl") {
+                                forEachBox(source, minf.bodyStart, minf.end) { stbl ->
+                                    when (stbl.type) {
+                                        "stsz" -> {
+                                            readSampleSizes(source, stbl)?.let { (count, total) ->
+                                                sampleCount = count
+                                                sampleBytes = total
+                                            }
+                                        }
 
-                                    "stz2" -> readCompactSampleSizes(source, stbl)?.let { (count, total) ->
-                                        sampleCount = count
-                                        sampleBytes = total
+                                        "stz2" -> {
+                                            readCompactSampleSizes(source, stbl)?.let { (count, total) ->
+                                                sampleCount = count
+                                                sampleBytes = total
+                                            }
+                                        }
                                     }
+                                    true
                                 }
-                                true
                             }
+                            true
                         }
-                        true
                     }
                 }
                 true
@@ -353,7 +461,10 @@ internal object Mp4BoxScanner {
     }
 
     /** Returns the sample count and the sum of all sample sizes of an `stsz` box. */
-    private fun readSampleSizes(source: ByteSource, stsz: Box): Pair<Long, Long>? {
+    private fun readSampleSizes(
+        source: ByteSource,
+        stsz: Box,
+    ): Pair<Long, Long>? {
         val header = ByteArray(12)
         if (stsz.bodySize < 12 || source.read(stsz.bodyStart, header, 12) < 12) return null
         val uniformSize = uint32(header, 4)
@@ -380,37 +491,49 @@ internal object Mp4BoxScanner {
     }
 
     /** As [readSampleSizes], for the compact `stz2` variant. */
-    private fun readCompactSampleSizes(source: ByteSource, stz2: Box): Pair<Long, Long>? {
+    private fun readCompactSampleSizes(
+        source: ByteSource,
+        stz2: Box,
+    ): Pair<Long, Long>? {
         val header = ByteArray(12)
         if (stz2.bodySize < 12 || source.read(stz2.bodyStart, header, 12) < 12) return null
         val fieldSize = header[7].toInt() and 0xFF
         val count = uint32(header, 8)
-        val tableBytes = when (fieldSize) {
-            4 -> (count + 1) / 2
-            8 -> count
-            16 -> count * 2
-            else -> return null
-        }
+        val tableBytes =
+            when (fieldSize) {
+                4 -> (count + 1) / 2
+                8 -> count
+                16 -> count * 2
+                else -> return null
+            }
         if (tableBytes > stz2.bodySize - 12 || tableBytes > MAX_SMALL_BOX_BYTES * 16L) return null
         val table = ByteArray(tableBytes.toInt())
         if (source.read(stz2.bodyStart + 12, table, table.size) < table.size) return null
         var total = 0L
         for (i in 0 until count.toInt()) {
-            total += when (fieldSize) {
-                4 -> {
-                    val byte = table[i / 2].toInt() and 0xFF
-                    (if (i % 2 == 0) byte shr 4 else byte and 0x0F).toLong()
+            total +=
+                when (fieldSize) {
+                    4 -> {
+                        val byte = table[i / 2].toInt() and 0xFF
+                        (if (i % 2 == 0) byte shr 4 else byte and 0x0F).toLong()
+                    }
+
+                    8 -> {
+                        (table[i].toInt() and 0xFF).toLong()
+                    }
+
+                    else -> {
+                        (((table[i * 2].toInt() and 0xFF) shl 8) or (table[i * 2 + 1].toInt() and 0xFF)).toLong()
+                    }
                 }
-
-                8 -> (table[i].toInt() and 0xFF).toLong()
-
-                else -> (((table[i * 2].toInt() and 0xFF) shl 8) or (table[i * 2 + 1].toInt() and 0xFF)).toLong()
-            }
         }
         return count to total
     }
 
-    private fun isXmpUuid(source: ByteSource, box: Box): Boolean {
+    private fun isXmpUuid(
+        source: ByteSource,
+        box: Box,
+    ): Boolean {
         if (box.bodySize < 16) return false
         val bytes = ByteArray(16)
         return source.read(box.bodyStart, bytes, 16) == 16 && bytes.contentEquals(XMP_UUID)
@@ -420,7 +543,12 @@ internal object Mp4BoxScanner {
      * Calls [visit] for each box between [start] and [end] until it returns
      * false, the data ends, or a header is malformed.
      */
-    private inline fun forEachBox(source: ByteSource, start: Long, end: Long, visit: (Box) -> Boolean) {
+    private inline fun forEachBox(
+        source: ByteSource,
+        start: Long,
+        end: Long,
+        visit: (Box) -> Boolean,
+    ) {
         val limit = minOf(end, source.size)
         val header = ByteArray(16)
         var position = start
@@ -441,20 +569,29 @@ internal object Mp4BoxScanner {
             // A box that claims to be longer than its parent is truncated; clamp
             // it so that its position is still recorded.
             val boxEnd = minOf(position + size, limit)
-            if (!visit(Box(type, position, headerSize, boxEnd))) return
+            if (!visit(Box(type, position, headerSize, boxEnd, position + size))) return
             if (boxEnd <= position) return
             position = position + size
             visited++
         }
     }
 
-    private fun fourCc(bytes: ByteArray, offset: Int): String = String(bytes, offset, 4, StandardCharsets.ISO_8859_1)
+    private fun fourCc(
+        bytes: ByteArray,
+        offset: Int,
+    ): String = String(bytes, offset, 4, StandardCharsets.ISO_8859_1)
 
-    private fun uint32(bytes: ByteArray, offset: Int): Long =
+    private fun uint32(
+        bytes: ByteArray,
+        offset: Int,
+    ): Long =
         ((bytes[offset].toLong() and 0xFF) shl 24) or
             ((bytes[offset + 1].toLong() and 0xFF) shl 16) or
             ((bytes[offset + 2].toLong() and 0xFF) shl 8) or
             (bytes[offset + 3].toLong() and 0xFF)
 
-    private fun uint64(bytes: ByteArray, offset: Int): Long = (uint32(bytes, offset) shl 32) or uint32(bytes, offset + 4)
+    private fun uint64(
+        bytes: ByteArray,
+        offset: Int,
+    ): Long = (uint32(bytes, offset) shl 32) or uint32(bytes, offset + 4)
 }

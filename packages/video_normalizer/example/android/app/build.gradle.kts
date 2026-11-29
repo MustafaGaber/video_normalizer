@@ -47,3 +47,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Debug builds only: FileProvider for the content:// integration test.
+    debugImplementation("androidx.core:core:1.16.0")
+}

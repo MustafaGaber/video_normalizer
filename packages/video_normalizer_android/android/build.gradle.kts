@@ -61,10 +61,18 @@ tasks.withType<KotlinJvmCompile>().configureEach {
     }
 }
 
+val media3Version = "1.11.1"
+
 dependencies {
-    implementation("androidx.media3:media3-transformer:1.11.1")
-    implementation("androidx.media3:media3-effect:1.11.1")
-    implementation("androidx.media3:media3-common:1.11.1")
+    implementation("androidx.media3:media3-transformer:$media3Version")
+    implementation("androidx.media3:media3-effect:$media3Version")
+    implementation("androidx.media3:media3-common:$media3Version")
+
+    // Compile-time only. media3-container is already a runtime dependency of
+    // media3-transformer; it is named here solely so that the metadata filter
+    // can refer to its entry types (Mp4LocationData, MdtaMetadataEntry,
+    // XmpData) by class instead of by name, which would break under R8.
+    compileOnly("androidx.media3:media3-container:$media3Version")
 
     testImplementation("junit:junit:4.13.2")
 }

@@ -1,7 +1,7 @@
 import 'package:meta/meta.dart';
 
-import '../platform/web_types_stub.dart'
-    if (dart.library.js_interop) '../platform/web_types_web.dart';
+import '../platform/web_types_web.dart'
+    if (dart.library.io) '../platform/web_types_stub.dart';
 
 /// Where a video comes from.
 ///

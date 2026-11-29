@@ -479,3 +479,112 @@ corrupt file names or channel data on users' phones.
 **Why.** Disk: about 10 GB free on C: and 12 GB on D: at the start. The brief
 makes the API 26 AVD conditional on disk space. 2 GB RAM mirrors the low-end
 target device.
+
+---
+
+## Android implementation (M1)
+
+### D-032 — `media3-container` as a compile-only dependency
+
+**Decision.** Besides `media3-transformer`, `media3-effect` and `media3-common`,
+the plugin declares `compileOnly("androidx.media3:media3-container")`.
+
+**Rejected.** Identifying metadata entries by class name
+(`entry.javaClass.simpleName == "Mp4LocationData"`), which needs no fourth
+artifact.
+
+**Why.** The metadata filter must recognise `Mp4LocationData`,
+`MdtaMetadataEntry` and `XmpData`. Matching by name breaks silently when the
+consumer's release build renames classes with R8 — and a privacy filter that
+silently stops working is the worst kind of failure. Referring to the types
+keeps the check correct under any shrinker. `media3-container` is already a
+runtime dependency of `media3-transformer`, so `compileOnly` adds nothing to
+the app; it only makes the types visible to the compiler.
+
+### D-033 — Truncated files are rejected during analysis
+
+**Decision.** If a top-level box declares more bytes than the file contains,
+analysis fails with `invalid_input` (`reason: truncated`), before any codec is
+created. This also covers files that kept their index but lost part of their
+media data.
+
+**Rejected.** Processing what is there.
+
+**Why.** Salvaging would produce a shorter video than the one the user picked
+without saying so, and the duration check would then fail anyway, after minutes
+of work. An interrupted copy or download is something the user must fix by
+picking the file again.
+
+### D-034 — The nominal frame rate is measured, the average is counted
+
+**Decision.** On Android, `VideoInfo.frameRate` is `10^6 / median(Δt)` over the
+presentation times of the first 240 video samples, read from the sample index
+without touching media data. `averageFrameRate` is the exact frame count
+divided by the track duration.
+
+**Rejected.** `MediaFormat.KEY_FRAME_RATE` alone.
+
+**Why.** For MP4 the platform extractor derives that key from frame count and
+duration and rounds it to an integer: 29.97 becomes 30, and a variable-frame-rate
+recording is indistinguishable from a constant one. The frame-rate rule needs
+both numbers: 59.94 must be recognised to be halved to 29.97, and a clip that
+is nominally 30 fps but averages 22.5 fps must be recognised as variable.
+`KEY_FRAME_RATE` remains the fallback.
+
+### D-035 — Bitrates come from the sample tables
+
+**Decision.** Video and audio bitrates are computed from the sum of the sample
+sizes in `stsz`/`stz2` divided by the track duration. `MediaFormat.KEY_BIT_RATE`
+is the fallback for containers the box scanner does not read.
+
+**Rejected.** `KEY_BIT_RATE` alone (absent in most camera recordings), or
+file size divided by duration (an estimate that includes the other tracks).
+
+**Why.** "Never above the source bitrate" needs the source bitrate. The sample
+table gives the exact figure for the cost of reading a few kilobytes, and an
+exact figure is not a guess.
+
+### D-036 — Frame counts, not frame rates, are validated
+
+**Decision.** After a transcode, validation compares the number of frames in
+the output with the number expected from the source (all of them, or every
+n-th), with a tolerance of two frames or 1 %. Only when frames are dropped by
+timestamp, or when the source's count is unknown, is the average rate checked
+against a bound instead.
+
+**Why.** A count is exact and independent of how durations are rounded; a rate
+comparison needs tolerances that would also hide a real problem, and it is
+meaningless for variable-frame-rate sources.
+
+### D-037 — The verified encoder is the encoder that is used
+
+**Decision.** `EncoderSettingsVerifier` picks one concrete H.264 encoder that
+supports the resolved size, bitrate, profile and level (hardware encoders are
+tried first), and that encoder is handed to Media3 through a custom
+`EncoderSelector`. An encoder that needs no adjustment is preferred over one
+that needs a lowered level or landscape encoding, even if the latter is a
+hardware encoder.
+
+**Why.** If verification and encoding could pick different encoders, the check
+would prove nothing. Preferring an exact match keeps adjustments to the cases
+where no encoder on the device can do what was asked.
+
+### D-038 — Media3's 400 kB index reservation is accepted
+
+**Decision.** Outputs written through Media3's `InAppMp4Muxer` in streamable
+mode start with `ftyp`, `moov`, a `free` box, then `mdat`. The writer reserves
+a fixed 400 000 bytes for the index (`Mp4Writer.DEFAULT_MOOV_BOX_SIZE_BYTES`,
+read from the 1.11.1 bytecode) and pads whatever the index does not need. The
+padding is left in place.
+
+**Rejected.** A second pass that removes the `free` box, which means rewriting
+every chunk offset and copying the whole file once more; or the platform
+`MediaMuxer`, which cannot write the index first at all.
+
+**Why.** Fast-start is part of the output specification and only the in-app
+muxer provides it. The padding is at most 400 kB: about 12 % of a 10-second
+test clip, but under 1 % of a five-minute lesson. A second full-file copy on a
+low-end phone costs more (time, flash wear, and temporarily twice the storage)
+than it saves. The consequence is visible and reported honestly: remuxing a
+short compliant file makes it slightly larger, and the result then carries the
+warning `output_larger_than_source`.

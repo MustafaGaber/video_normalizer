@@ -1,0 +1,29 @@
+name: video_normalizer_ios
+description: >-
+  iOS implementation of the video_normalizer plugin, built on AVFoundation
+  (AVAssetReader and AVAssetWriter).
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  video_normalizer_platform_interface: ^0.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    implements: video_normalizer
+    platforms:
+      ios:
+        pluginClass: VideoNormalizerPlugin
+        dartPluginClass: VideoNormalizerIOS

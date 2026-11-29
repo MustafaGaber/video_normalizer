@@ -1,0 +1,24 @@
+name: video_normalizer_example_agp8
+description: >-
+  Consumer-configuration fixture: builds the video_normalizer example with
+  AGP 8.x and the Kotlin Gradle Plugin applied by the app.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The Dart code is shared with the canonical example; only android/ differs.
+  video_normalizer_example: ^0.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

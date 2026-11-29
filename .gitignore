@@ -1,33 +1,75 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
+# Dart / Flutter / pub
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+**/doc/api/
 migrate_working_dir/
+# Pub workspaces keep one lockfile at the workspace root. Libraries should not
+# pin consumers, but the lockfile makes the recorded test results reproducible.
+!/pubspec.lock
 
-# IntelliJ related
+# IDE
+.idea/
 *.iml
 *.ipr
 *.iws
-.idea/
+.vscode/
+.history
+.atom/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# OS
+.DS_Store
+Thumbs.db
 
-# Flutter/Dart/Pub related
-# Libraries should not include pubspec.lock, per https://dart.dev/guides/libraries/private-files#pubspeclock.
-/pubspec.lock
-**/doc/api/
-.dart_tool/
-.flutter-plugins-dependencies
-/build/
-/coverage/
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/**/gradle-wrapper.jar.bak
+**/android/captures/
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+**/android/**/GeneratedPluginRegistrant.java
+**/android/key.properties
+*.jks
+*.keystore
+.cxx/
+.kotlin/
+
+# iOS / Swift
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Node (web worker build)
+node_modules/
+
+# Generated media: fixtures are reproducible from tool/make_fixtures.*, and
+# test outputs are evidence copied into docs/logs as text, never as binaries.
+/fixtures/
+/test_outputs/
+*.mp4
+*.mov
+*.webm
+*.mkv
+!**/assets/**/*.mp4
+
+# Misc
+*.class
+*.log
+*.pyc
+__pycache__/
+*.swp

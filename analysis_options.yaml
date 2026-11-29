@@ -1,14 +1,18 @@
+# Shared by every package in the workspace. The example apps relax
+# public_member_api_docs in their own analysis_options.yaml.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
   exclude:
-    - build/**
-    - android/**
-    - ios/**
-    - web/**
-    - windows/**
-    - macos/**
-    - linux/**
+    - "**/*.g.dart"
+    - "**/build/**"
+    - "**/.dart_tool/**"
+    - "**/node_modules/**"
 
-# Additional information about this file can be found at
-# https://dart.dev/guides/language/analysis-options
+linter:
+  rules:
+    public_member_api_docs: true

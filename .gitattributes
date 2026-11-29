@@ -1,0 +1,15 @@
+# Keep LF in the repository and in the working tree on every OS, so shell
+# scripts, Gradle wrappers and generated code are byte-identical everywhere.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jar binary
+*.otf binary
+*.ttf binary
+*.mp4 binary
+*.mov binary
+*.webm binary

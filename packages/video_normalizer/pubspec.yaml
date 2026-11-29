@@ -1,0 +1,31 @@
+name: video_normalizer
+description: >-
+  Normalizes picked videos into a standard MP4 (H.264 + AAC-LC, SDR 8-bit,
+  720p30 or lower) that plays on current and older Android and iOS devices.
+  Local processing only, no FFmpeg.
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ^1.17.0
+  video_normalizer_android: ^0.1.0
+  video_normalizer_platform_interface: ^0.1.0
+
+dev_dependencies:
+  fake_async: ^1.3.0
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        default_package: video_normalizer_android

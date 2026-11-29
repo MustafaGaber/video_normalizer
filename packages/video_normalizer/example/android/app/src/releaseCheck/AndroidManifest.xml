@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Merged into the release build only when it is built with
+         -PvnReleaseCheck=true (see app/build.gradle.kts). The release check
+         downloads fixtures from, and uploads outputs to, the fixture server
+         on the development machine. Neither the plugin nor an ordinary
+         release build of this example needs any of this. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:usesCleartextTraffic="true" tools:replace="android:usesCleartextTraffic"/>
+</manifest>

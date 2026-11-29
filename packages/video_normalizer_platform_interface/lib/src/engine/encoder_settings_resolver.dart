@@ -80,12 +80,13 @@ class EncoderSettingsResolver {
           info.effectiveFrameRate ?? assumedFrameRate,
           configuration.maxFrameRate,
         );
+    final AudioPlan audio = planAudio(info: info, configuration: configuration);
     final int bitrate = videoBitrate(
       width: dimensions.width,
       height: dimensions.height,
       frameRate: bitrateFrameRate,
       configuration: configuration,
-      sourceBitrate: info.videoBitrate,
+      sourceBitrate: sourceVideoBitrateBound(info: info, audio: audio),
     );
 
     return ResolvedEncoderSettings(
@@ -97,7 +98,7 @@ class EncoderSettingsResolver {
       level: configuration.h264Level,
       keyframeIntervalSeconds: configuration.keyframeIntervalSeconds,
       maxBFrames: configuration.maxBFrames,
-      audio: planAudio(info: info, configuration: configuration),
+      audio: audio,
       sourceIsHdr: info.hdrFormat?.isHdr ?? false,
       hdrFallback: configuration.hdrFallback,
     );
@@ -235,6 +236,41 @@ class EncoderSettingsResolver {
       bitrate = math.min(bitrate, sourceBitrate);
     }
     return bitrate;
+  }
+
+  /// The most the output video may spend, in bits per second, so that neither
+  /// the video nor the file as a whole needs more bits than the source did.
+  ///
+  /// Two bounds, of which the lower one applies:
+  ///
+  /// * the source's own video bitrate, when the platform could read it;
+  /// * the source's overall bitrate (size divided by duration) minus what the
+  ///   output audio will take. This is the only bound for containers that
+  ///   carry no per-track bitrate (WebM, for one), and it is the tighter one
+  ///   when audio is re-encoded at a higher rate than the source's.
+  ///
+  /// Null when neither is known: there is then nothing to cap at.
+  static int? sourceVideoBitrateBound({
+    required VideoInfo info,
+    required AudioPlan audio,
+  }) {
+    int? bound = info.videoBitrate;
+    if (bound != null && bound <= 0) {
+      bound = null;
+    }
+    final int? overall = info.overallBitrate;
+    if (overall != null) {
+      final int outputAudio = switch (audio.mode) {
+        AudioMode.none => 0,
+        AudioMode.passthrough => info.audioBitrate ?? 0,
+        AudioMode.encode => audio.bitrate ?? 0,
+      };
+      final int remaining = overall - outputAudio;
+      if (remaining > 0 && (bound == null || remaining < bound)) {
+        bound = remaining;
+      }
+    }
+    return bound;
   }
 
   /// Plans the audio: none when the source has none, pass-through when it is

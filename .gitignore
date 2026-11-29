@@ -70,6 +70,8 @@ node_modules/
 # Misc
 *.class
 *.log
+# The recorded console output of builds and tests is evidence and is committed.
+!/docs/logs/**
 *.pyc
 __pycache__/
 *.swp

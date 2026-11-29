@@ -320,9 +320,15 @@ internal class MediaAnalyzer(
             MediaFormat.MIMETYPE_VIDEO_VP9 -> {
                 when (profile) {
                     CodecProfileLevel.VP9Profile0 -> VideoConfig("profile0", null, 8)
+
                     CodecProfileLevel.VP9Profile1 -> VideoConfig("profile1", null, 8)
-                    CodecProfileLevel.VP9Profile2, CodecProfileLevel.VP9Profile2HDR -> VideoConfig("profile2", null, 10)
-                    CodecProfileLevel.VP9Profile3, CodecProfileLevel.VP9Profile3HDR -> VideoConfig("profile3", null, 10)
+
+                    // Profiles 2 and 3 are "10 or 12 bit": the depth is not
+                    // known from the profile, so it is reported as unknown.
+                    CodecProfileLevel.VP9Profile2, CodecProfileLevel.VP9Profile2HDR -> VideoConfig("profile2", null, null)
+
+                    CodecProfileLevel.VP9Profile3, CodecProfileLevel.VP9Profile3HDR -> VideoConfig("profile3", null, null)
+
                     else -> null
                 }
             }
@@ -354,8 +360,8 @@ internal class MediaAnalyzer(
     private fun measureNominalFrameRate(
         extractor: MediaExtractor,
         videoIndex: Int,
-    ): Double? {
-        return try {
+    ): Double? =
+        try {
             extractor.selectTrack(videoIndex)
             val times = ArrayList<Long>(NOMINAL_RATE_SAMPLES)
             while (times.size < NOMINAL_RATE_SAMPLES) {
@@ -365,15 +371,10 @@ internal class MediaAnalyzer(
                 if (!extractor.advance()) break
             }
             extractor.unselectTrack(videoIndex)
-            if (times.size < 3) return null
-            times.sort() // Decode order differs from presentation order with B-frames.
-            val deltas = (1 until times.size).map { times[it] - times[it - 1] }.filter { it > 0 }.sorted()
-            if (deltas.isEmpty()) return null
-            1_000_000.0 / deltas[deltas.size / 2]
+            FrameRateEstimator.nominalFrameRate(times)
         } catch (_: RuntimeException) {
             null
         }
-    }
 
     internal companion object {
         const val MIME_DOLBY_VISION = "video/dolby-vision"

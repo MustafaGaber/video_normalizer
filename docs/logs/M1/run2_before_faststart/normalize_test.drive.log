@@ -1,0 +1,59 @@
+﻿Resolving dependencies in `D:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `D:\projects2\clipshrink`!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                             ١٥٫٣s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬٤٨٠ms
+I/flutter (26513): The Dart VM service is listening on http://127.0.0.1:34859/Le718-TWLyw=/
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:63012/WVXe0amT0iM=/
+VMServiceFlutterDriver: Isolate found with number: 1514931805796483
+VMServiceFlutterDriver: Isolate 1514931805796483 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (26513): 00:00 +0: (setUpAll)
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter (26513): 00:00 +1: capabilities the platform reports an H.264 and an AAC encoder
+I/flutter (26513): 00:00 +2: P0 fixtures, Compatibility preset h264_1080p30_aac: resolution reduction only
+I/flutter (26513): 00:27 +3: P0 fixtures, Compatibility preset android_hevc_4k60: 4K and frame-rate reduction
+I/flutter (26513): 01:14 +4: P0 fixtures, Compatibility preset iphone_hevc_hdr_portrait: HDR to SDR, portrait
+I/flutter (26513): 01:24 +5: P0 fixtures, Compatibility preset h264_720p30_aac_compliant: Smart Skip skips
+I/flutter (26513): 01:26 +6: P0 fixtures, Compatibility preset h264_720p30_aac_gps: remuxed without the location atom
+I/flutter (26513): 01:42 +7: P0 fixtures, Compatibility preset h264_720p30_aac_gps with MetadataPolicy.preserve is skipped
+I/flutter (26513): 01:44 +8: P1 fixtures, Compatibility preset vp9_1080p.webm
+I/flutter (26513): 02:09 +9: P1 fixtures, Compatibility preset vp8_720p.webm
+I/flutter (26513): 02:34 +10: P1 fixtures, Compatibility preset h264_720p_no_audio: stays without audio
+I/flutter (26513): 02:56 +11: P1 fixtures, Compatibility preset h264_720p_pcm_audio.mov: PCM becomes AAC-LC
+I/flutter (26513): 03:20 +12: P1 fixtures, Compatibility preset h264_720p_mono_44k1: mono 44.1 kHz is kept
+I/flutter (26513): 03:43 +13: P1 fixtures, Compatibility preset h264_720p_aac51: 5.1 is mixed down to stereo
+I/flutter (26513): 04:07 +14: P1 fixtures, Compatibility preset h264_vfr: variable frame rate keeps its timing
+I/flutter (26513): 04:29 +15: P1 fixtures, Compatibility preset h264_4x3: 1440x1080 becomes 960x720
+I/flutter (26513): 04:52 +16: P1 fixtures, Compatibility preset h264_21x9: 2560x1080 becomes 1280x540
+I/flutter (26513): 05:17 +17: P1 fixtures, Compatibility preset h264_1080p_rotate90: upright 720x1280
+I/flutter (26513): 05:42 +18: P1 fixtures, Compatibility preset h264_1080p_rotate180: upright 1280x720
+I/flutter (26513): 06:08 +19: P1 fixtures, Compatibility preset h264_720p30_aac_nofaststart: remuxed to fast-start
+I/flutter (26513): 06:24 +20: error fixtures raise the documented typed error empty.mp4 -> invalid_input (empty)
+I/flutter (26513): 06:24 +21: error fixtures raise the documented typed error notavideo.mp4 -> invalid_input (not_a_video)
+I/flutter (26513): 06:24 +22: error fixtures raise the documented typed error truncated.mp4 -> invalid_input (truncated)
+I/flutter (26513): 06:26 +23: error fixtures raise the documented typed error truncated_faststart.mp4 -> invalid_input (truncated)
+I/flutter (26513): 06:27 +24: error fixtures raise the documented typed error a missing file -> invalid_input (not_found)
+I/flutter (26513): 06:27 +25: error fixtures raise the documented typed error a destination equal to the source is refused
+I/flutter (26513): 06:31 +26: skip policies analyzeOnly decides and produces nothing
+I/flutter (26513): 06:40 +27: skip policies alwaysTranscode re-encodes a compliant source
+I/flutter (26513): 07:05 +28: files a caller-supplied destination is used and never deleted by release()
+I/flutter (26513): 07:14 +29: files cleanupTemporaryFiles removes leftovers but not live outputs
+I/flutter (26513): 07:17 +30: files content:// URIs are read without a path
+I/flutter (26513): 07:34 +31: cancellation cancelling mid-transcode stops within 2 s and leaves no file
+I/flutter (26513): 08:26 +32: scheduling two concurrent requests report separate progress
+I/flutter (26513): 08:47 +33: scheduling with one slot, requests run first-in first-out
+I/flutter (26513): 09:15 +34: resources 20 sequential transcodes succeed and leave nothing behind
+I/flutter (26513): 11:31 +35: (tearDownAll)
+I/flutter (26513): 11:31 +36: All tests passed!
+All tests passed.
+Leaving the application running.

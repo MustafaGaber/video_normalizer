@@ -1,0 +1,3 @@
+$ java -jar ktlint-cli-1.8.0-all.jar "src/**/*.kt" "*.kts"   (in packages/video_normalizer_android/android; .editorconfig excludes the generated Messages.g.kt)
+exit code: 0
+files checked: 26 (including the excluded generated file)

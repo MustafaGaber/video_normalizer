@@ -325,7 +325,12 @@ class NormalizationPipeline {
               'The output is $outputSize bytes, above the target of $targetSize bytes. '
               'Encoder rate control is approximate.',
         ),
-      if (sourceSize != null && outputSize > sourceSize)
+      // A remux rewrites the index, so its size always differs from the
+      // source by a few hundred bytes either way. That is not worth a
+      // warning; one percent is.
+      if (sourceSize != null &&
+          outputSize >
+              sourceSize * (1 + VideoNormalizationWarning.sizeGrowthTolerance))
         VideoNormalizationWarning(
           code: VideoNormalizationWarning.outputLargerThanSource,
           message:

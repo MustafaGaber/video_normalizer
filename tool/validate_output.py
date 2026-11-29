@@ -109,7 +109,16 @@ def validate_output(output: Path, source: Path | None, expect: dict) -> tuple[Ch
     checks.check(brand in MP4_BRANDS, f"container: major brand {brand!r} is an MP4 brand")
     fast_start = mp4_atoms.is_fast_start(output)
     summary["fastStart"] = fast_start
-    checks.check(fast_start is True, f"fast-start: moov before mdat ({[b.name for b in mp4_atoms.top_level_boxes(output)]})")
+    boxes = mp4_atoms.top_level_boxes(output)
+    summary["layout"] = " ".join(b.name for b in boxes)
+    index_bytes = next((b.size for b in boxes if b.name == "moov"), None)
+    summary["indexBytes"] = index_bytes
+    checks.check(fast_start is True, f"fast-start: moov before mdat ({summary['layout']})")
+    if expect.get("minIndexBytes") is not None:
+        checks.check(
+            index_bytes is not None and index_bytes >= expect["minIndexBytes"],
+            f"index size: moov is {index_bytes} bytes, expected at least {expect['minIndexBytes']}",
+        )
     checks.check(len(videos) == 1, f"streams: exactly one video stream (found {len(videos)})")
     checks.check(not others, f"streams: no extra streams (found {[s['codec_type'] for s in others]})")
     if not videos:
@@ -222,11 +231,12 @@ def validate_output(output: Path, source: Path | None, expect: dict) -> tuple[Ch
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("directory", type=Path, help="a directory with manifest.json and the uploaded outputs")
+    parser.add_argument("--manifest", default="manifest.json", help="the manifest's file name inside the directory")
     parser.add_argument("--fixtures", type=Path, default=ROOT / "fixtures")
     parser.add_argument("--report", type=Path, help="write a JSON report here")
     args = parser.parse_args()
 
-    manifest_path = args.directory / "manifest.json"
+    manifest_path = args.directory / args.manifest
     if not manifest_path.is_file():
         sys.stderr.write(f"No manifest at {manifest_path}\n")
         return 1
@@ -271,7 +281,8 @@ def main() -> int:
                 f"  {summary.get('width')}x{summary.get('height')} {summary.get('profile')}@L{summary.get('level')}"
                 f" {summary.get('frameRate')}fps {summary.get('colorPrimaries')}/{summary.get('colorTransfer')}"
                 f" audio={summary.get('audio')} dDur={summary.get('durationDeltaMs')}ms"
-                f" faststart={summary.get('fastStart')} {summary.get('size')}B"
+                f" faststart={summary.get('fastStart')} [{summary.get('layout')}] moov={summary.get('indexBytes')}B"
+                f" {summary.get('size')}B"
             )
         print(f"{status}  {label:<40} {detail}")
         for failure in checks.failures:

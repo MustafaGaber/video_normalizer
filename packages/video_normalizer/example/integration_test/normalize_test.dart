@@ -17,6 +17,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:video_normalizer/video_normalizer.dart';
 
 import 'support/harness.dart';
+import 'support/hdr_cases.dart';
 import 'support/test_io.dart' as io;
 
 const String _applicationId = 'com.kidgenix.video_normalizer_example';
@@ -138,70 +139,8 @@ void main() {
       );
     }, timeout: _long);
 
-    testWidgets('iphone_hevc_hdr_portrait: HDR to SDR, portrait', (
-      WidgetTester tester,
-    ) async {
-      const String fixture = 'iphone_hevc_hdr_portrait.mov';
-      final VideoInfo info = await normalizer.inspect(
-        await io.loadFixture(fixtureServer, fixture),
-      );
-      expect(info.container, VideoContainer.mov);
-      expect(info.videoCodec, VideoCodec.hevc);
-      expect(info.videoProfile, 'main10');
-      expect(info.bitDepth, 10);
-      expect(info.hdrFormat, HdrFormat.hlg);
-      expect(info.rotationDegrees, 90);
-      expect((info.displayWidth, info.displayHeight), (1080, 1920));
-
-      if (capabilities.supportsHdrToSdrToneMapping ?? false) {
-        await harness.run(
-          fixture,
-          const Expectation(
-            action: _transcoded,
-            width: 720,
-            height: 1280,
-            frameRate: 30,
-            reasons: <NormalizationReason>[
-              NormalizationReason.hdr,
-              NormalizationReason.containerNotMp4,
-            ],
-          ),
-        );
-      } else {
-        // This device cannot tone-map. The default must then be a typed
-        // failure, never an HDR or washed-out file passed off as a result.
-        await harness.log(
-          'HDR tone mapping unavailable here: ${capabilities.hdrToneMappingDetail}',
-        );
-        final VideoNormalizationException error = await harness
-            .runExpectingError(
-              fixture,
-              'hdr_conversion_unsupported',
-              label: 'iphone_hevc_hdr_portrait.default',
-            );
-        expect(error, isA<HdrConversionUnsupported>());
-
-        // The explicit opt-in continues and says so.
-        final VideoNormalizationResult result = await harness.run(
-          fixture,
-          const Expectation(
-            action: _transcoded,
-            width: 720,
-            height: 1280,
-            frameRate: 30,
-          ),
-          label: 'iphone_hevc_hdr_portrait.passthrough',
-          preset: VideoPreset.custom,
-          configuration: VideoNormalizationConfiguration.compatibility.copyWith(
-            hdrFallback: HdrFallback.passThrough,
-          ),
-        );
-        expect(
-          result.warnings.map((VideoNormalizationWarning w) => w.code),
-          contains(VideoNormalizationWarning.hdrNotToneMapped),
-        );
-      }
-    }, timeout: _long);
+    // iphone_hevc_hdr_portrait and vp9_hlg_10bit: HDR to SDR.
+    declareHdrTests(harness, () => capabilities, timeout: _long);
 
     testWidgets('h264_720p30_aac_compliant: Smart Skip skips', (
       WidgetTester tester,
@@ -464,6 +403,91 @@ void main() {
       );
       expect(result.sourceInfo.isFastStart, isFalse);
       expect(result.outputInfo!.isFastStart, isTrue);
+    }, timeout: _long);
+  });
+
+  group('extra tracks', () {
+    testWidgets(
+      'h264_720p_extra_tracks: only the first video and audio track are kept',
+      (WidgetTester tester) async {
+        const String fixture = 'h264_720p_extra_tracks.mp4';
+        final VideoInfo source = await normalizer.inspect(
+          await io.loadFixture(fixtureServer, fixture),
+        );
+        await harness.log(
+          'extra tracks: video ${source.videoTrackCount}, '
+          'audio ${source.audioTrackCount}, other ${source.otherTrackCount}',
+        );
+        expect(source.videoTrackCount, 1);
+        expect(source.audioTrackCount, 2);
+        expect(source.otherTrackCount, greaterThanOrEqualTo(1));
+
+        // Everything else about the file is compliant; the extra tracks
+        // alone are the reason it is processed.
+        final VideoNormalizationResult result = await harness.run(
+          fixture,
+          const Expectation(
+            action: _transcoded,
+            width: 1280,
+            height: 720,
+            frameRate: 30,
+            reasons: <NormalizationReason>[NormalizationReason.extraTracks],
+          ),
+        );
+        expect(result.decision.reasons, <NormalizationReason>[
+          NormalizationReason.extraTracks,
+        ]);
+        expect(result.outputInfo!.videoTrackCount, 1);
+        expect(result.outputInfo!.audioTrackCount, 1);
+        expect(result.outputInfo!.otherTrackCount, 0);
+      },
+      timeout: _long,
+    );
+  });
+
+  group('long recordings', () {
+    // Media3's muxer can keep the index (moov) at the front of the file only
+    // while it fits into 400 000 bytes, about seven minutes of video. The
+    // plugin moves the index itself, so fast-start must hold for any length.
+    // Eight minutes at 426x240 produce an index well beyond that limit.
+    const int media3Reservation = 400000;
+
+    testWidgets('h264_240p_8min: remuxed, the large index is at the front', (
+      WidgetTester tester,
+    ) async {
+      final VideoNormalizationResult result = await harness.run(
+        'h264_240p_8min.mp4',
+        const Expectation(
+          action: _remuxed,
+          width: 426,
+          height: 240,
+          frameRate: 30,
+          minIndexBytes: media3Reservation,
+          reasons: <NormalizationReason>[NormalizationReason.notFastStart],
+        ),
+      );
+      expect(result.sourceInfo.isFastStart, isFalse);
+      expect(result.outputInfo!.isFastStart, isTrue);
+      expect(result.outputInfo!.duration!.inSeconds, 480);
+    }, timeout: _long);
+
+    testWidgets('h264_240p_8min: transcoded, the large index is at the front', (
+      WidgetTester tester,
+    ) async {
+      final VideoNormalizationResult result = await harness.run(
+        'h264_240p_8min.mp4',
+        const Expectation(
+          action: _transcoded,
+          width: 426,
+          height: 240,
+          frameRate: 30,
+          minIndexBytes: media3Reservation,
+        ),
+        label: 'h264_240p_8min.transcode',
+        skipPolicy: SkipPolicy.alwaysTranscode,
+      );
+      expect(result.outputInfo!.isFastStart, isTrue);
+      expect(result.outputInfo!.duration!.inSeconds, 480);
     }, timeout: _long);
   });
 

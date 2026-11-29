@@ -1,0 +1,37 @@
+﻿Running Gradle task 'assembleRelease'...                        
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 1716 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':android_file_picker:compileReleaseKotlin' (registered by plugin 'org.jetbrains.kotlin.android').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > java.lang.Exception: Could not close incremental caches in D:\projects2\clipshrink\example_agp9_kgp\build\android_file_picker\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin: class-fq-name-to-source.tab, source-to-classes.tab, internal-name-to-source.tab
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':video_player_android:compileReleaseKotlin' (registered by plugin 'kotlin-android').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > java.lang.Exception: Could not close incremental caches in D:\projects2\clipshrink\example_agp9_kgp\build\video_player_android\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin: class-fq-name-to-source.tab, source-to-typealias-fq-name.tab, source-to-classes.tab, internal-name-to-source.tab
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 2m 39s
+Running Gradle task 'assembleRelease'...                          ١٥٩٫٨s
+Gradle task assembleRelease failed with exit code 1

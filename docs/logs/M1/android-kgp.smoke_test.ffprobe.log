@@ -1,0 +1,5 @@
+﻿PASS  smoke_1080p                              transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2810503B
+PASS  smoke_compliant                          skipped
+PASS  smoke_gps                                remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10402B 3879886B
+
+3 of 3 entries passed, 0 failed.

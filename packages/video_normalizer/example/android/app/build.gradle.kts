@@ -44,6 +44,15 @@ kotlin {
     }
 }
 
+// The release check (tool/run_android_release_check.ps1) runs a release build
+// that talks to the fixture server on the development machine. That needs the
+// INTERNET permission, which a release build of this example does not have
+// and the plugin does not need. It is merged in only when asked for:
+//   flutter build apk --release --android-project-arg=vnReleaseCheck=true
+if (providers.gradleProperty("vnReleaseCheck").orNull == "true") {
+    android.sourceSets.getByName("release").manifest.srcFile("src/releaseCheck/AndroidManifest.xml")
+}
+
 flutter {
     source = "../.."
 }

@@ -1,0 +1,9 @@
+﻿apk:              packages/video_normalizer/example/build/app/outputs/flutter-apk/app-release.apk (45.7 MB)
+device:           emulator-5556, Android 15 (API 35)
+page size:        16384 bytes
+am start -W:      status ok, total time 850 ms
+process:          alive after 10 s, pid 9158
+resumed activity: topResumedActivity=ActivityRecord{90d9598 u0 com.kidgenix.video_normalizer_example/.MainActivity t16} | ResumedActivity: ActivityRecord{90d9598 u0 com.kidgenix.video_normalizer_example/.MainActivity t16}
+logcat problems:  0 (load failures or crashes in the app's process)
+screenshot:       docs/logs/M1/example-release-16k.png
+result:           PASS

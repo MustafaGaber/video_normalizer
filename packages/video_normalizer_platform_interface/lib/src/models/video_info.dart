@@ -179,6 +179,23 @@ class VideoInfo {
   /// Whether the video is HDR, or null when that is unknown.
   bool? get isHdr => hdrFormat?.isHdr;
 
+  /// The overall bitrate of the file in bits per second: its size divided by
+  /// its duration. No single track can have a higher bitrate, which makes it
+  /// a safe upper bound when a track's own bitrate is unknown. Null when the
+  /// size or the duration is unknown.
+  int? get overallBitrate {
+    final int? size = fileSize;
+    final Duration? length = duration;
+    if (size == null ||
+        length == null ||
+        size <= 0 ||
+        length <= Duration.zero) {
+      return null;
+    }
+    return (size * 8 * Duration.microsecondsPerSecond / length.inMicroseconds)
+        .round();
+  }
+
   /// The frame rate to plan with: the nominal rate, or the average one when
   /// no nominal rate is declared.
   double? get effectiveFrameRate => frameRate ?? averageFrameRate;

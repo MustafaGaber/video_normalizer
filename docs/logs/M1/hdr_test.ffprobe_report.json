@@ -1,0 +1,70 @@
+{
+  "platform": "android",
+  "preset": "compatibility",
+  "entries": [
+    {
+      "label": "iphone_hevc_hdr_portrait.default",
+      "fixture": "iphone_hevc_hdr_portrait.mov",
+      "action": "error",
+      "errorCode": "hdr_conversion_unsupported",
+      "passed": true,
+      "failures": [],
+      "checks": 2,
+      "summary": {}
+    },
+    {
+      "label": "iphone_hevc_hdr_portrait.passthrough",
+      "fixture": "iphone_hevc_hdr_portrait.mov",
+      "action": "error",
+      "errorCode": "transcoding_failed",
+      "passed": true,
+      "failures": [],
+      "checks": 2,
+      "summary": {}
+    },
+    {
+      "label": "vp9_hlg_10bit.default",
+      "fixture": "vp9_hlg_10bit.webm",
+      "action": "error",
+      "errorCode": "hdr_conversion_unsupported",
+      "passed": true,
+      "failures": [],
+      "checks": 2,
+      "summary": {}
+    },
+    {
+      "label": "vp9_hlg_10bit.passthrough",
+      "fixture": "vp9_hlg_10bit.webm",
+      "action": "transcoded",
+      "errorCode": null,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "summary": {
+        "brand": "isom",
+        "fastStart": true,
+        "layout": "ftyp moov mdat",
+        "indexBytes": 11971,
+        "profile": "Main",
+        "level": 31,
+        "pixFmt": "yuv420p",
+        "width": 1280,
+        "height": 720,
+        "rotation": 0,
+        "frameRate": 29.997,
+        "colorPrimaries": "bt709",
+        "colorTransfer": "bt709",
+        "colorSpace": "bt709",
+        "colorRange": "tv",
+        "audio": "aac/LC/48000/2",
+        "duration": 10.001,
+        "sourceDuration": 10.008,
+        "durationDeltaMs": -7.0,
+        "size": 2810352
+      }
+    }
+  ],
+  "total": 4,
+  "failed": 0,
+  "passed": 4
+}

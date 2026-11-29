@@ -1,0 +1,6 @@
+﻿$ flutter build apk --release --android-project-arg=kotlin.incremental=false   (in example_agp9_kgp)
+Running Gradle task 'assembleRelease'...                        
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 1716 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleRelease'...                           ٥١٫٩s
+√ Built build\app\outputs\flutter-apk\app-release.apk (45.7MB)

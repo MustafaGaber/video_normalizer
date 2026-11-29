@@ -175,6 +175,20 @@ def vp9_1080p(out: Path) -> None:
     )
 
 
+def vp9_hlg_10bit(out: Path) -> None:
+    # A second HDR source, for devices that have no HEVC Main10 decoder (the
+    # Android emulator is one): VP9 Profile 2, 10-bit, HLG, BT.2020. Android's
+    # software VP9 decoder handles it.
+    encode(
+        out,
+        video_source("1280x720", 30, params=HLG_PARAMS) + audio_source(),
+        ["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-b:v", "2M",
+         "-pix_fmt", "yuv420p10le", "-profile:v", "2",
+         "-color_primaries", "bt2020", "-color_trc", "arib-std-b67", "-colorspace", "bt2020nc",
+         "-color_range", "tv", "-c:a", "libopus", "-b:a", "96k"],
+    )
+
+
 def vp8_720p(out: Path) -> None:
     encode(
         out,
@@ -240,6 +254,43 @@ def h264_720p30_aac_nofaststart(out: Path) -> None:
         out,
         video_source("1280x720", 30) + audio_source(),
         [*x264("main", "3.1", ["-g", "60", "-bf", "0"]), *aac()],
+    )
+
+
+def h264_720p_extra_tracks(out: Path) -> None:
+    # Compliant video and audio, plus what real recordings bring along: a
+    # second audio track (a steady 440 Hz tone, so it can be told from the
+    # first), a subtitle track and a timecode track. Only the first video and
+    # the first audio track may survive.
+    subtitles = out.with_suffix(".srt")
+    subtitles.write_text(
+        "1\n00:00:01,000 --> 00:00:04,000\nFirst caption\n\n2\n00:00:05,000 --> 00:00:09,000\nSecond caption\n",
+        encoding="utf-8",
+    )
+    try:
+        run_ffmpeg(
+            [*video_source("1280x720", 30), *audio_source(),
+             "-f", "lavfi", "-i", f"sine=frequency=440:sample_rate=48000:duration={DURATION}",
+             "-i", str(subtitles),
+             "-map", "0:v", "-map", "1:a", "-map", "2:a", "-map", "3:s",
+             *x264("main", "3.1", ["-g", "60", "-bf", "0"]), *aac(), "-c:s", "mov_text",
+             "-timecode", "00:00:00:00", *FASTSTART,
+             "-map_metadata", "-1", "-fflags", "+bitexact", str(out)]
+        )
+    finally:
+        subtitles.unlink(missing_ok=True)
+
+
+def h264_240p_8min(out: Path) -> None:
+    # Eight minutes: the index (moov) of the normalized file is larger than
+    # the 400 000 bytes Media3's muxer can reserve for it, which is where
+    # fast-start breaks if nobody moves the index. Small and simple pictures,
+    # so that the emulator processes it in about a minute. Compliant streams
+    # with the index at the end, so the default request takes the remux path.
+    encode(
+        out,
+        video_source("426x240", 30, 480) + audio_source(duration=480),
+        [*x264("main", "3.1", ["-g", "60", "-bf", "0", "-b:v", "150k"]), *aac("96k")],
     )
 
 
@@ -314,6 +365,7 @@ FIXTURES = [
     Fixture("h264_720p30_aac_gps.mp4", "P0", "Compliant plus a location box: remux path", h264_720p30_aac_gps),
     Fixture("vp9_1080p.webm", "P1", "Non-MP4 container, VP9 + Opus", vp9_1080p),
     Fixture("vp8_720p.webm", "P1", "Non-MP4 container, VP8 + Vorbis", vp8_720p),
+    Fixture("vp9_hlg_10bit.webm", "P1", "VP9 Profile 2, 10-bit HLG BT.2020: an HDR source that software decoders handle", vp9_hlg_10bit),
     Fixture("h264_720p_no_audio.mp4", "P1", "No audio track", h264_720p_no_audio),
     Fixture("h264_720p_pcm_audio.mov", "P1", "PCM audio in QuickTime", h264_720p_pcm_audio),
     Fixture("h264_720p_mono_44k1.mp4", "P1", "Mono 44.1 kHz AAC", h264_720p_mono_44k1),
@@ -324,7 +376,9 @@ FIXTURES = [
     Fixture("h264_1080p_rotate90.mp4", "P1", "Rotation matrix, 90 degrees", h264_1080p_rotate90),
     Fixture("h264_1080p_rotate180.mp4", "P1", "Rotation matrix, 180 degrees", h264_1080p_rotate180),
     Fixture("h264_720p30_aac_nofaststart.mp4", "P1", "Compliant streams, index at the end: remux path", h264_720p30_aac_nofaststart),
+    Fixture("h264_720p_extra_tracks.mp4", "P1", "Compliant streams plus a second audio, a subtitle and a timecode track", h264_720p_extra_tracks),
     Fixture("h264_1080p_2min.mp4", "P1", "Two minutes: cancellation and memory tests", h264_1080p_2min),
+    Fixture("h264_240p_8min.mp4", "P1", "Eight minutes at 426x240: an index larger than 400 kB, fast-start for long recordings", h264_240p_8min),
     Fixture("truncated.mp4", "P2", "First 60 % of a file with its index at the end", truncated),
     Fixture("truncated_faststart.mp4", "P2", "First 60 % of a fast-start file", truncated_faststart),
     Fixture("empty.mp4", "P2", "Zero bytes", empty),

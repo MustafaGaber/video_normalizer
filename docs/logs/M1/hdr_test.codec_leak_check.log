@@ -1,0 +1,141 @@
+﻿app pid: 24117
+codecs still held by the app: 0 
+
+--- dumpsys media.resource_manager ---
+ResourceManagerService: 0x7fda42752530
+  Policies:
+    SupportsMultipleSecureCodecs: 1
+    SupportsSecureWithNonSecureCodec: 1
+  Processes:
+    Pid: 527
+    Priority: -900
+    Pid: 849
+    Priority: -800
+    Pid: 1550
+    Priority: -700
+    Pid: 2603
+    Priority: <unknown>
+    Pid: 2897
+    Priority: <unknown>
+    Pid: 3676
+    Priority: <unknown>
+    Pid: 4155
+    Priority: <unknown>
+    Pid: 4768
+    Priority: <unknown>
+    Pid: 7552
+    Priority: <unknown>
+    Pid: 20743
+    Priority: <unknown>
+    Pid: 24117
+    Priority: 0
+    Pid: 26513
+    Priority: <unknown>
+    Pid: 28412
+    Priority: <unknown>
+    Pid: 29539
+    Priority: <unknown>
+  Process Pid override:
+  Events logs (most recent at top):
+    11-29 22:51:32 removeResource(pid 24117, uid 10147 clientId 130021181797008)
+    11-29 22:51:32 removeResource(pid 24117, uid 10147 clientId 130021181797008)
+    11-29 22:51:32 removeResource(pid 24117, uid 10147 clientId 130021182024816)
+    11-29 22:51:32 removeResource(pid 24117, uid 10147 clientId 130021182024816)
+    11-29 22:51:32 markClientForPendingRemoval(pid 24117, clientId 130021181797008)
+    11-29 22:51:32 markClientForPendingRemoval(pid 24117, clientId 130021182024816)
+    11-29 22:51:20 addResource(pid 24117, uid 10147 clientId 130021182024816, resources battery/video-codec:[]:1 )
+    11-29 22:51:20 addResource(pid 24117, uid 10147 clientId 130021181797008, resources non-secure-codec/audio-codec:[]:1 )
+    11-29 22:51:20 reclaimResourcesFromClientsPendingRemoval(pid 24117)
+    11-29 22:51:20 addResource(pid 24117, uid 10147 clientId 130021182024816, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:51:20 addResource(pid 24117, uid 10147 clientId 130021182024816, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:51:19 reclaimResourcesFromClientsPendingRemoval(pid 24117)
+    11-29 22:51:17 removeResource(pid 24117, uid 10147 clientId 130021181948208)
+    11-29 22:51:17 removeResource(pid 24117, uid 10147 clientId 130021181948208)
+    11-29 22:51:17 markClientForPendingRemoval(pid 24117, clientId 130021181948208)
+    11-29 22:51:17 removeResource(pid 24117, uid 10147 clientId 130021182008400)
+    11-29 22:51:17 removeResource(pid 24117, uid 10147 clientId 130021182008400)
+    11-29 22:51:17 markClientForPendingRemoval(pid 24117, clientId 130021182008400)
+    11-29 22:51:17 removeResource(pid 24117, uid 10147 clientId 130021181999616)
+    11-29 22:51:17 removeResource(pid 24117, uid 10147 clientId 130021181943312)
+    11-29 22:51:17 removeResource(pid 24117, uid 10147 clientId 130021181999616)
+    11-29 22:51:17 markClientForPendingRemoval(pid 24117, clientId 130021181999616)
+    11-29 22:51:17 removeResource(pid 24117, uid 10147 clientId 130021181943312)
+    11-29 22:51:17 markClientForPendingRemoval(pid 24117, clientId 130021181943312)
+    11-29 22:51:10 addResource(pid 24117, uid 10147 clientId 130021181943312, resources battery/video-codec:[]:1 )
+    11-29 22:51:09 addResource(pid 24117, uid 10147 clientId 130021181943312, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:51:09 addResource(pid 24117, uid 10147 clientId 130021181943312, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:51:09 addResource(pid 24117, uid 10147 clientId 130021181999616, resources non-secure-codec/audio-codec:[]:1 )
+    11-29 22:51:08 reclaimResourcesFromClientsPendingRemoval(pid 24117)
+    11-29 22:51:08 reclaimResourcesFromClientsPendingRemoval(pid 24117)
+    11-29 22:51:08 addResource(pid 24117, uid 10147 clientId 130021181948208, resources battery/video-codec:[]:1 )
+    11-29 22:51:08 addResource(pid 24117, uid 10147 clientId 130021181948208, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:51:08 addResource(pid 24117, uid 10147 clientId 130021181948208, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:51:08 reclaimResourcesFromClientsPendingRemoval(pid 24117)
+    11-29 22:51:08 addResource(pid 24117, uid 10147 clientId 130021182008400, resources non-secure-codec/audio-codec:[]:1 )
+    11-29 22:51:08 reclaimResourcesFromClientsPendingRemoval(pid 24117)
+    11-29 22:51:00 removeResource(pid 24117, uid 10147 clientId 130021181943888)
+    11-29 22:51:00 removeResource(pid 24117, uid 10147 clientId 130021181943888)
+    11-29 22:51:00 markClientForPendingRemoval(pid 24117, clientId 130021181943888)
+    11-29 22:51:00 addResource(pid 24117, uid 10147 clientId 130021181943888, resources battery/video-codec:[]:1 )
+    11-29 22:51:00 addResource(pid 24117, uid 10147 clientId 130021181943888, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:51:00 addResource(pid 24117, uid 10147 clientId 130021181943888, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:51:00 reclaimResourcesFromClientsPendingRemoval(pid 24117)
+    11-29 22:50:01 removeResource(pid 20743, uid 10147 clientId 130021182083856)
+    11-29 22:50:01 removeResource(pid 20743, uid 10147 clientId 130021182083856)
+    11-29 22:50:01 removeResource(pid 20743, uid 10147 clientId 130021182066288)
+    11-29 22:50:01 removeResource(pid 20743, uid 10147 clientId 130021182066288)
+    11-29 22:50:01 markClientForPendingRemoval(pid 20743, clientId 130021182066288)
+    11-29 22:50:01 markClientForPendingRemoval(pid 20743, clientId 130021182083856)
+    11-29 22:49:58 addResource(pid 20743, uid 10147 clientId 130021182083856, resources battery/video-codec:[]:1 )
+    11-29 22:49:57 addResource(pid 20743, uid 10147 clientId 130021182083856, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:49:57 addResource(pid 20743, uid 10147 clientId 130021182083856, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:49:57 reclaimResourcesFromClientsPendingRemoval(pid 20743)
+    11-29 22:49:56 addResource(pid 20743, uid 10147 clientId 130021182066288, resources battery/video-codec:[]:1 )
+    11-29 22:49:56 addResource(pid 20743, uid 10147 clientId 130021182066288, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:49:56 addResource(pid 20743, uid 10147 clientId 130021182066288, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:49:56 reclaimResourcesFromClientsPendingRemoval(pid 20743)
+    11-29 22:49:07 removeResource(pid 20743, uid 10147 clientId 130021182031584)
+    11-29 22:49:07 removeResource(pid 20743, uid 10147 clientId 130021182031584)
+    11-29 22:49:07 markClientForPendingRemoval(pid 20743, clientId 130021182031584)
+    11-29 22:49:07 removeResource(pid 20743, uid 10147 clientId 130021182047568)
+    11-29 22:49:07 removeResource(pid 20743, uid 10147 clientId 130021182047568)
+    11-29 22:49:06 markClientForPendingRemoval(pid 20743, clientId 130021182047568)
+    11-29 22:48:59 addResource(pid 20743, uid 10147 clientId 130021182047568, resources battery/video-codec:[]:1 )
+    11-29 22:48:59 addResource(pid 20743, uid 10147 clientId 130021182047568, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:48:58 addResource(pid 20743, uid 10147 clientId 130021182047568, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:48:58 reclaimResourcesFromClientsPendingRemoval(pid 20743)
+    11-29 22:48:58 addResource(pid 20743, uid 10147 clientId 130021182031584, resources battery/video-codec:[]:1 )
+    11-29 22:48:58 addResource(pid 20743, uid 10147 clientId 130021182031584, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:48:58 addResource(pid 20743, uid 10147 clientId 130021182031584, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:48:58 reclaimResourcesFromClientsPendingRemoval(pid 20743)
+    11-29 22:48:52 removeResource(pid 20743, uid 10147 clientId 130021181801184)
+    11-29 22:48:52 removeResource(pid 20743, uid 10147 clientId 130021181801184)
+    11-29 22:48:52 markClientForPendingRemoval(pid 20743, clientId 130021181801184)
+    11-29 22:48:52 removeResource(pid 20743, uid 10147 clientId 130021182038496)
+    11-29 22:48:52 removeResource(pid 20743, uid 10147 clientId 130021182038496)
+    11-29 22:48:52 markClientForPendingRemoval(pid 20743, clientId 130021182038496)
+    11-29 22:48:28 addResource(pid 20743, uid 10147 clientId 130021182038496, resources battery/video-codec:[]:1 )
+    11-29 22:48:27 addResource(pid 20743, uid 10147 clientId 130021182038496, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:48:27 addResource(pid 20743, uid 10147 clientId 130021182038496, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:48:27 reclaimResourcesFromClientsPendingRemoval(pid 20743)
+    11-29 22:48:26 addResource(pid 20743, uid 10147 clientId 130021181801184, resources battery/video-codec:[]:1 )
+    11-29 22:48:26 addResource(pid 20743, uid 10147 clientId 130021181801184, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:48:26 addResource(pid 20743, uid 10147 clientId 130021181801184, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:48:26 reclaimResourcesFromClientsPendingRemoval(pid 20743)
+    11-29 22:48:14 removeResource(pid 20743, uid 10147 clientId 130021181983776)
+    11-29 22:48:14 removeResource(pid 20743, uid 10147 clientId 130021181983776)
+    11-29 22:48:14 markClientForPendingRemoval(pid 20743, clientId 130021181983776)
+    11-29 22:48:14 removeResource(pid 20743, uid 10147 clientId 130021181989392)
+    11-29 22:48:14 removeResource(pid 20743, uid 10147 clientId 130021181989392)
+    11-29 22:48:14 markClientForPendingRemoval(pid 20743, clientId 130021181989392)
+    11-29 22:48:08 addResource(pid 20743, uid 10147 clientId 130021181989392, resources battery/video-codec:[]:1 )
+    11-29 22:48:07 addResource(pid 20743, uid 10147 clientId 130021181989392, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:48:07 addResource(pid 20743, uid 10147 clientId 130021181989392, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:48:06 reclaimResourcesFromClientsPendingRemoval(pid 20743)
+    11-29 22:48:06 addResource(pid 20743, uid 10147 clientId 130021181983776, resources battery/video-codec:[]:1 )
+    11-29 22:48:06 addResource(pid 20743, uid 10147 clientId 130021181983776, resources graphic-memory/unspecified:[]:0 )
+    11-29 22:48:06 addResource(pid 20743, uid 10147 clientId 130021181983776, resources non-secure-codec/video-codec:[]:1 )
+    11-29 22:48:06 reclaimResourcesFromClientsPendingRemoval(pid 20743)
+    11-29 22:46:34 removeResource(pid 29539, uid 10145 clientId 130021182047424)
+    ...
+

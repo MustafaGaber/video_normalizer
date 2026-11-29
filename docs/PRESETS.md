@@ -103,10 +103,15 @@ rounding such as 30.01 are not treated as "above 30".
 bitrate = bitsPerPixel × width × height × frameRate      (of the output)
 bitrate = max(bitrate, 300 kbps)                          floor
 bitrate = min(bitrate, level limit)                       14 Mbps for Main 3.1, 25 Mbps for High 4.0
-bitrate = min(bitrate, source video bitrate)              when the source's is known
+bitrate = min(bitrate, source video bitrate)              when the platform can read it
+bitrate = min(bitrate, source overall − output audio)     when size and duration are known
 ```
 
-The last line always wins: the output never spends more bits than the source.
+The last two lines always win: the output never spends more bits than the
+source, neither on the video alone nor on the file as a whole. The overall
+bitrate is the file size divided by the duration. It is the only bound for
+containers without per-track bitrates (WebM, for one), and it is the tighter
+one when audio has to be re-encoded at a higher rate than the source's.
 
 | Output | `compatibility` | `balanced` | `highQuality` |
 |---|---|---|---|

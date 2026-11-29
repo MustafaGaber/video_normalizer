@@ -1,7 +1,8 @@
-# Environment audit (Phase 0)
+# Environment
 
-Audited on 2026-11-29. Every value below was read from a command run on this
-machine; nothing is assumed. Raw command output is in `docs/logs/M0/`.
+Audited on 2026-11-29 (Phase 0) and updated at the end of M1. Every value
+below was read from a command run on this machine; nothing is assumed. Raw
+command output is in `docs/logs/M0/`.
 
 ## Host
 
@@ -14,6 +15,7 @@ machine; nothing is assumed. Raw command output is in `docs/logs/M0/`.
 | Hypervisor for the emulator | WHPX 10.0.26200, "installed and usable" (`emulator -accel-check`) |
 | Regional format | `ar-EG` (reported by `flutter doctor`); UI culture `en-US` |
 | Free disk at audit start | C: 12.0 GB, D: 11.8 GB |
+| Free disk at the end of M1 | C: 11.6 GB (after the 16 KB image and its AVD were removed again), D: 3.6 GB (the API 34 AVD, fixtures, and about 3.7 GB of Gradle build output of the example projects, which `flutter clean` gives back) |
 | macOS / Xcode | Not available. iOS code cannot be compiled or run here. |
 
 ## Toolchain
@@ -53,6 +55,9 @@ irrelevant because Windows desktop is not a target.
 | `cmdline-tools;latest` 23.0 | Legacy `tools\bin\sdkmanager.bat` run under JRE 8 | `flutter doctor` reported cmdline-tools missing; needed for `sdkmanager`/`avdmanager` |
 | `system-images;android-34;default;x86_64` r2 (1.64 GB) | `android sdk install system-images/android-34/default/x86_64` | API 34 emulator required for M1 acceptance |
 | AVD `vn_api34` | `avdmanager create avd -n vn_api34 -k "system-images;android-34;default;x86_64" -d pixel_5 -p D:\android_avd\vn_api34.avd` | See below |
+| `system-images;android-35;google_apis_ps16k;x86_64` (3.77 GB) and AVD `vn_api35_16k` (M1) | `android sdk install system-images/android-35/google_apis_ps16k/x86_64`, `avdmanager create avd -n vn_api35_16k -k "system-images;android-35;google_apis_ps16k;x86_64" -d pixel_5` | The 16 KB run-time check. **Removed again** at the end of M1 to give the system drive its space back; the two commands recreate it |
+| `system-images;android-26;default;x86_64` (3.14 GB) and AVD `vn_api26` (M1) | as above | Meant for a run on an old API level. **Removed unused**: with it the system drive had 0.36 GB left and the emulator refused to start |
+| Gradle distributions 9.5.0 and 9.6.0 and their caches (about 5.4 GB under `%USERPROFILE%\.gradle`) | downloaded by the Gradle wrappers of the example projects | Needed to build |
 
 Nothing else on the machine was modified: no global Flutter config, no
 environment variables, no existing AVD, and no existing cache was touched.
@@ -84,7 +89,8 @@ environment variables, no existing AVD, and no existing cache was touched.
 
 | AVD | Image | Config | Status |
 |---|---|---|---|
-| `vn_api34` (created) | `system-images;android-34;default;x86_64` r2 | 2048 MB RAM, 4 cores, 720×1280 @ 320 dpi, 4 GB data partition, cold boot, stored in `D:\android_avd` | Boots; `ro.build.version.sdk=34`, `MemTotal: 2021096 kB`, page size 4096 |
+| `vn_api34` (created) | `system-images;android-34;default;x86_64` r2 | 2048 MB RAM, 4 cores, 720×1280 @ 320 dpi, 4 GB data partition, cold boot, stored in `D:\android_avd` | Boots; `ro.build.version.sdk=34`, `MemTotal: 2021096 kB`, page size 4096. Used for every integration test |
+| `vn_api35_16k` (created in M1, removed after use) | `system-images;android-35;google_apis_ps16k;x86_64` | 3072 MB RAM (`-memory 3072`), 4 cores, 720×1280 @ 320 dpi, `-gpu host` | Booted; `ro.build.version.sdk=35`, `getconf PAGE_SIZE` = 16384. Used for the release check on 16 KB pages |
 | `Pixel_3_API_35` (pre-existing) | `android-35;google_apis_playstore;x86_64` | not modified | not used |
 | `Pixel_8_Pro_API_35` (pre-existing) | `android-35;google_apis_playstore;x86_64` | not modified | not used |
 
@@ -99,16 +105,37 @@ All encoders on the emulator are software codecs. Results obtained on it say
 nothing about hardware-encoder behaviour on real phones; that is covered by
 `docs/handoff/ANDROID_DEVICES.md`.
 
-### Not created
+What the emulators cannot do, measured in M1:
 
-* **API 26 AVD** — the prompt asks for it "if disk allows". With about 10 GB free
-  on C: after the API 34 image, and Gradle distributions, AGP artifacts and two
-  example builds still to come, a second system image was not installed. Status:
-  **Not tested** on API 26; covered by `docs/handoff/ANDROID_DEVICES.md`.
-* **16 KB page-size AVD** — `system-images\android-36\google_apis_playstore_ps16k`
-  exists on disk only as an empty directory left by an earlier interrupted
-  download (0 bytes). Whether a 16 KB image is installed for the run-time check
-  is decided in M1 once the remaining disk space is known; see `ANDROID_BUILD.md`.
+* **H.264 encoding: Baseline and Main profile only**, up to Level 5, 2048×2048
+  (`c2.android.avc.encoder`, `OMX.google.h264.encoder`). No High profile.
+* **HEVC decoding: Main profile only** (`c2.android.hevc.decoder`), on the API
+  34 and the API 35 image. `c2.goldfish.hevc.decoder` fails on a Main10 stream
+  with `ERROR_CODE_DECODING_FAILED`. VP9 Profile 2 (10-bit) is decoded.
+* **No `GL_EXT_YUV_target`**, which Media3's OpenGL tone mapping requires:
+  absent from the extension list with SwiftShader (API 34: "OpenGL ES 3.0
+  SwiftShader 4.0.0.1") and with the host GPU (API 35, `-gpu host`: "Android
+  Emulator OpenGL ES Translator (Quadro T1000), OpenGL ES 3.1").
+
+### Disk space decided what could run
+
+The system drive had 12 GB free at the start. Two more system images and their
+AVDs took it to 0.36 GB, at which point the emulator refused to start
+("Your device does not have enough disk space to run avd").
+
+* **API 26 AVD** — the brief asks for it "if disk allows". It did not allow
+  both this and the 16 KB image, and the 16 KB check is a stated requirement.
+  The API 26 image was removed before it was ever booted. Status: **Not
+  tested** on any API level below 34; covered by
+  `docs/handoff/ANDROID_DEVICES.md`.
+* **16 KB page-size AVD** — created, used for the release check, and removed
+  afterwards. (`system-images\android-36\google_apis_playstore_ps16k`, which
+  was on the machine before, is an empty directory left by someone's
+  interrupted download and was not touched.)
+* **The large fixtures** (`long_30min_720p.mp4`, `large_2gb_1080p.mp4`) were
+  not generated: the project drive had 4 to 6 GB free. An eight-minute
+  low-resolution fixture stands in for "long" (`h264_240p_8min.mp4`); "large"
+  is **Not tested**.
 
 ## Verification tiers on this machine
 

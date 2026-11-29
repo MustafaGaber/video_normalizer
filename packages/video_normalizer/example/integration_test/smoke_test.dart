@@ -1,9 +1,12 @@
-// A three-case subset of normalize_test.dart for quick iteration: one
-// transcode, one skip, one remux. See normalize_test.dart for the full suite.
+// A small subset of normalize_test.dart for quick iteration and for checking
+// another device or another consumer project: the example app's own screen,
+// one transcode, one skip, one remux. See normalize_test.dart for the full
+// suite.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:video_normalizer/video_normalizer.dart';
+import 'package:video_normalizer_example/main.dart' as example;
 
 import 'support/harness.dart';
 
@@ -26,6 +29,28 @@ void main() {
       );
     }
     expect(capabilities.canEncodeH264, isTrue);
+  });
+
+  testWidgets('the example app starts and shows the capabilities', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const example.VideoNormalizerExampleApp());
+    expect(find.text('Pick a video'), findsOneWidget);
+    expect(find.text('Normalize'), findsOneWidget);
+
+    // The dialog is filled from the real plugin, through the real channel.
+    await tester.tap(find.byTooltip('Capabilities'));
+    for (int i = 0; i < 100; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      if (find.text('Close').evaluate().isNotEmpty) {
+        break;
+      }
+    }
+    expect(find.textContaining('Backend: '), findsOneWidget);
+    expect(find.textContaining('H.264 encoder: true'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Close'), findsNothing);
   });
 
   testWidgets('transcode 1080p', (WidgetTester tester) async {

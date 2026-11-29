@@ -351,4 +351,25 @@ void main() {
       );
     });
   });
+
+  group('VideoInfo.overallBitrate', () {
+    test('is size over duration, or null when either is unknown', () {
+      expect(
+        makeInfo(<String, Object?>{'fileSize': 3000000}).overallBitrate,
+        2400000,
+      );
+      expect(
+        makeInfo(<String, Object?>{'fileSize': null}).overallBitrate,
+        isNull,
+      );
+      expect(
+        makeInfo(<String, Object?>{'duration': null}).overallBitrate,
+        isNull,
+      );
+      expect(
+        makeInfo(<String, Object?>{'duration': Duration.zero}).overallBitrate,
+        isNull,
+      );
+    });
+  });
 }

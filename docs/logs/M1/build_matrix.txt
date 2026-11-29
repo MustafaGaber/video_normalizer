@@ -1,0 +1,20 @@
+Flutter: Flutter 3.50.1 - channel stable - https://github.com/flutter/flutter.git
+JDK:     JetBrains Runtime 21.0.8 (JAVA_HOME = <Android Studio>\jbr)
+Command: .\tool\build_android_examples.ps1     (2026-11-29)
+
+agp9_kotlin_off  (AGP 9.5.3, Gradle 9.6.0, KGP not declared, android.builtInKotlin=true overridden with -Pandroid.builtInKotlin=false -Pandroid.newDsl=false (KGP applied by Flutter))
+    apk          PASS    92.8 s   45.7 MB
+    appbundle    PASS    39.2 s   47.4 MB
+    16 KB check  PASS
+
+agp9_kgp  (AGP 9.3.1, Gradle 9.5.0, KGP 2.4.20, android.builtInKotlin=false)
+    apk          PASS    51.9 s   45.7 MB
+    appbundle    PASS     7.0 s   47.4 MB
+    16 KB check  PASS
+
+agp9  (AGP 9.5.3, Gradle 9.6.0, KGP not declared, android.builtInKotlin=true)
+    apk          PASS    45.7 s   45.7 MB
+    appbundle    PASS    10.2 s   47.4 MB
+    16 KB check  PASS
+
+Times are Gradle's, as printed by `flutter build` in each build_*_release.log.

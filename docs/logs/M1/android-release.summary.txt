@@ -1,0 +1,7 @@
+﻿project:            packages/video_normalizer/example
+device:             emulator-5554, Android 14 (API 34), x86_64
+page size:          4096 bytes
+apk:                38.9 MB, 16 KB static check exit 0
+release check:      11 steps passed, 0 failed in 135 s
+logcat problems:    0 (load failures or crashes in the app's process, pid 20743)
+ffprobe validation: exit 0

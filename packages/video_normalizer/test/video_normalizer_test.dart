@@ -225,6 +225,36 @@ void main() {
         expect(result.statistics.percentageReduction, lessThan(0));
       },
     );
+
+    test('growth of up to one percent is not worth a warning', () async {
+      Future<List<String>> warningsFor(String id, int outputSize) async {
+        platform
+          ..info = phoneRecording(<String, Object?>{'fileSize': 1000000})
+          ..autoCompleteJobs = false;
+        final Future<VideoNormalizationResult> future = normalizer.normalize(
+          request(id: id),
+        );
+        await pumpEventQueue();
+        platform.completeJob(id, size: outputSize);
+        return (await future).warnings
+            .map((VideoNormalizationWarning w) => w.code)
+            .toList();
+      }
+
+      // A rewritten index: a few hundred bytes more.
+      expect(
+        await warningsFor('index', 1000373),
+        isNot(contains(VideoNormalizationWarning.outputLargerThanSource)),
+      );
+      expect(
+        await warningsFor('edge', 1010000),
+        isNot(contains(VideoNormalizationWarning.outputLargerThanSource)),
+      );
+      expect(
+        await warningsFor('above', 1010001),
+        contains(VideoNormalizationWarning.outputLargerThanSource),
+      );
+    });
   });
 
   group('pipeline: skip, remux, analyze only', () {

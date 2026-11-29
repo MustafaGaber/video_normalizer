@@ -1,0 +1,15 @@
+$ gradlew :video_normalizer_android:testDebugUnitTest --console=plain --rerun   (in packages/video_normalizer/example/android)
+> Task :video_normalizer_android:compileDebugKotlin UP-TO-DATE
+> Task :video_normalizer_android:compileDebugJavaWithJavac NO-SOURCE
+> Task :video_normalizer_android:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :video_normalizer_android:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :video_normalizer_android:testDebugUnitTest
+BUILD SUCCESSFUL in 9s
+exit code: 0
+
+Results (build/video_normalizer_android/test-results/testDebugUnitTest/TEST-*.xml):
+name="com.kidgenix.video_normalizer.CodecConfigParserTest" tests="16" skipped="0" failures="0" errors="0"
+name="com.kidgenix.video_normalizer.FastStartRelocatorTest" tests="8" skipped="0" failures="0" errors="0"
+name="com.kidgenix.video_normalizer.FrameRateEstimatorTest" tests="6" skipped="0" failures="0" errors="0"
+name="com.kidgenix.video_normalizer.Mp4BoxScannerTest" tests="22" skipped="0" failures="0" errors="0"
+(Kotlin warnings printed for Flutter's own Gradle plugin sources are omitted; the plugin's sources compile without warnings.)

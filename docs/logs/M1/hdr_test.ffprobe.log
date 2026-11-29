@@ -1,0 +1,6 @@
+﻿PASS  iphone_hevc_hdr_portrait.default         hdr_conversion_unsupported
+PASS  iphone_hevc_hdr_portrait.passthrough     transcoding_failed
+PASS  vp9_hlg_10bit.default                    hdr_conversion_unsupported
+PASS  vp9_hlg_10bit.passthrough                transcoded  1280x720 Main@L31 29.997fps bt709/bt709 audio=aac/LC/48000/2 dDur=-7.0ms faststart=True [ftyp moov mdat] moov=11971B 2810352B
+
+4 of 4 entries passed, 0 failed.

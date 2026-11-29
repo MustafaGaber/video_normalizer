@@ -1,0 +1,13 @@
+﻿I/flutter (20743): VN_RELEASE_CHECK --- release check on android sdk_phone64_x86_64-userdebug 14 UE1A.230829.036.A1 11228894 test-keys (3.14.0) ---
+I/flutter (20743): VN_RELEASE_CHECK capabilities: OK in 706 ms - media3-transformer 1.11.1, 4 encoders, tone mapping false
+I/flutter (20743): VN_RELEASE_CHECK cleanupTemporaryFiles: OK in 4 ms
+I/flutter (20743): VN_RELEASE_CHECK inspect: OK in 11129 ms - hevc 3840x2160 59.99880002399952 fps, aac
+I/flutter (20743): VN_RELEASE_CHECK transcode h264_1080p30_aac: OK in 13797 ms - transcoded 7116940 -> 2810503 bytes, h264 main L31 1280x720, 36 progress events, warnings []
+I/flutter (20743): VN_RELEASE_CHECK transcode android_hevc_4k60: OK in 38205 ms - transcoded 20052191 -> 2836968 bytes, h264 main L31 1280x720, 103 progress events, warnings []
+I/flutter (20743): VN_RELEASE_CHECK transcode h264_1080p_rotate90: OK in 14177 ms - transcoded 7116940 -> 2804322 bytes, h264 main L31 720x1280, 36 progress events, warnings []
+I/flutter (20743): VN_RELEASE_CHECK remux h264_720p30_aac_gps: OK in 4649 ms - remuxed 3879513 -> 3879886 bytes, h264 main L31 1280x720, 4 progress events, warnings []
+I/flutter (20743): VN_RELEASE_CHECK skip h264_720p30_aac_compliant: OK in 2033 ms - reasons []
+I/flutter (20743): VN_RELEASE_CHECK error notavideo: OK in 25 ms - invalid_input (not_a_video)
+I/flutter (20743): VN_RELEASE_CHECK cancel mid-transcode: OK in 45964 ms - cancelled in 125 ms
+I/flutter (20743): VN_RELEASE_CHECK manifest: OK in 15 ms - 6 entries
+I/flutter (20743): VN_RELEASE_CHECK DONE pass=11 fail=0

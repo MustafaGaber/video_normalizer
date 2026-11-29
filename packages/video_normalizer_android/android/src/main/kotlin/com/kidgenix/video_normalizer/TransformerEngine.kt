@@ -2,8 +2,10 @@ package com.kidgenix.video_normalizer
 
 import android.content.Context
 import android.media.MediaCodecInfo
+import android.media.metrics.LogSessionId
 import android.os.Looper
 import androidx.media3.common.Effect
+import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.audio.AudioProcessor
@@ -13,6 +15,7 @@ import androidx.media3.common.audio.SonicAudioProcessor
 import androidx.media3.effect.FrameDropEffect
 import androidx.media3.effect.Presentation
 import androidx.media3.transformer.AudioEncoderSettings
+import androidx.media3.transformer.Codec
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
@@ -52,6 +55,7 @@ internal class TransformerEngine(
     /** Builds a transformer that re-encodes the video as described. */
     fun buildTranscoder(
         spec: PlatformJobSpec,
+        sourceInfo: PlatformVideoInfo,
         video: VerifiedVideoSettings,
         looper: Looper,
         listener: Transformer.Listener,
@@ -92,7 +96,7 @@ internal class TransformerEngine(
             .setLooper(looper)
             .setVideoMimeType(MimeTypes.VIDEO_H264)
             .setAudioMimeType(MimeTypes.AUDIO_AAC)
-            .setEncoderFactory(encoderFactory.build())
+            .setEncoderFactory(OutputFrameRateEncoderFactory(encoderFactory.build(), outputFrameRate(spec, sourceInfo)))
             .setMuxerFactory(muxerFactory(spec))
             .setPortraitEncodingEnabled(video.portraitEncoding)
             .addListener(listener)
@@ -167,7 +171,7 @@ internal class TransformerEngine(
                 .setEffects(Effects(audioProcessors, videoEffects))
                 .build()
         return Composition
-            .Builder(EditedMediaItemSequence.withAudioAndVideoFrom(listOf(item)))
+            .Builder(sequenceOf(item, sourceInfo))
             .setHdrMode(hdr.media3Mode)
             // Compliant audio is copied bit for bit instead of being re-encoded.
             .setTransmuxAudio(spec.audioMode == PlatformAudioMode.PASSTHROUGH)
@@ -175,27 +179,71 @@ internal class TransformerEngine(
     }
 
     /** The composition for a remux: every sample is copied unchanged. */
-    fun remuxComposition(source: InputSource): Composition {
+    fun remuxComposition(
+        source: InputSource,
+        sourceInfo: PlatformVideoInfo,
+    ): Composition {
         val item = EditedMediaItem.Builder(MediaItem.fromUri(source.uri)).build()
         return Composition
-            .Builder(EditedMediaItemSequence.withAudioAndVideoFrom(listOf(item)))
+            .Builder(sequenceOf(item, sourceInfo))
             .setTransmuxVideo(true)
             .setTransmuxAudio(true)
             .build()
     }
 
     /**
-     * Media3's own MP4 muxer, asked to produce streamable output: the `moov`
-     * box is written ahead of the media data, which the platform muxer cannot
-     * do. Its metadata hook is where location and device entries are dropped.
+     * A sequence that carries exactly the kinds of track the source has.
+     *
+     * A sequence declared with audio makes Media3 synthesise silence for an
+     * item that has none, which would add an audio track to a silent video.
+     */
+    private fun sequenceOf(
+        item: EditedMediaItem,
+        sourceInfo: PlatformVideoInfo,
+    ): EditedMediaItemSequence =
+        if (sourceInfo.hasAudio == true) {
+            EditedMediaItemSequence.withAudioAndVideoFrom(listOf(item))
+        } else {
+            EditedMediaItemSequence.withVideoFrom(listOf(item))
+        }
+
+    /**
+     * The frame rate of the frames the encoder will receive: the planned
+     * output rate, the cap, or the source's own rate when nothing is dropped.
+     */
+    private fun outputFrameRate(
+        spec: PlatformJobSpec,
+        sourceInfo: PlatformVideoInfo,
+    ): Float {
+        val rate =
+            spec.expectedFrameRate
+                ?: spec.frameRateCap
+                ?: spec.sourceFrameRate
+                ?: sourceInfo.frameRate
+                ?: sourceInfo.averageFrameRate
+                ?: DEFAULT_FRAME_RATE
+        return rate.toFloat()
+    }
+
+    /**
+     * Media3's own MP4 muxer. Its metadata hook is where location and device
+     * entries are dropped.
+     *
+     * Its "streamable output" mode is switched off on purpose. That mode
+     * reserves a fixed 400 000 bytes for the `moov` box at the start of the
+     * file: enough for about seven minutes of video, after which the box
+     * silently ends up at the end, and wasted in every shorter file. The
+     * muxer therefore writes `moov` last, and [FastStartRelocator] moves it to
+     * the front for every output, whatever its length (DECISIONS.md, D-039).
      */
     private fun muxerFactory(spec: PlatformJobSpec): InAppMp4Muxer.Factory =
         InAppMp4Muxer
             .Factory(MetadataFilter(spec.stripLocationMetadata))
-            .setAttemptStreamableOutputEnabled(true)
+            .setAttemptStreamableOutputEnabled(false)
 
     companion object {
         private const val DEFAULT_KEYFRAME_INTERVAL_SECONDS = 2.0
+        private const val DEFAULT_FRAME_RATE = 30.0
 
         // ITU-R BS.775 style down-mix weights: the centre and the surround
         // channels are mixed in 3 dB lower than the front channels.
@@ -239,10 +287,9 @@ internal class TransformerEngine(
                     }
 
                     channel == 3 && inputChannels >= 6 -> {
-                        Unit
+                        // The low-frequency channel is left out of the down-mix.
                     }
 
-                    // LFE
                     channel % 2 == 0 -> {
                         weights[channel][0] = SURROUND
                     }
@@ -270,4 +317,35 @@ internal class TransformerEngine(
             return ChannelMixingMatrix(inputChannels, outputChannels, coefficients)
         }
     }
+}
+
+/**
+ * Tells the video encoder the frame rate it will really be fed.
+ *
+ * Media3 configures the encoder with the frame rate of the *source*. When
+ * frames are dropped on the way (60 fps in, 30 fps out) the encoder is then
+ * told 60 fps: it budgets bits for twice as many frames as arrive, and it
+ * derives the H.264 level from a macroblock rate that is twice the real one,
+ * so a 1280x720 stream gets stamped Level 3.2 instead of 3.1. Overriding the
+ * frame rate of the requested format puts both right.
+ */
+private class OutputFrameRateEncoderFactory(
+    private val delegate: Codec.EncoderFactory,
+    private val frameRate: Float,
+) : Codec.EncoderFactory {
+    override fun createForAudioEncoding(
+        format: Format,
+        logSessionId: LogSessionId?,
+    ): Codec = delegate.createForAudioEncoding(format, logSessionId)
+
+    override fun createForVideoEncoding(
+        format: Format,
+        logSessionId: LogSessionId?,
+    ): Codec = delegate.createForVideoEncoding(format.buildUpon().setFrameRate(frameRate).build(), logSessionId)
+
+    override fun audioNeedsEncoding(): Boolean = delegate.audioNeedsEncoding()
+
+    override fun videoNeedsEncoding(): Boolean = delegate.videoNeedsEncoding()
+
+    override fun isVideoFormatSupported(format: Format): Boolean = delegate.isVideoFormatSupported(format)
 }

@@ -10,6 +10,7 @@ import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.TransformationRequest
 import androidx.media3.transformer.Transformer
 import java.io.File
+import java.io.IOException
 
 /**
  * One job: pre-checks, the Media3 export, validation, and clean-up.
@@ -22,6 +23,10 @@ import java.io.File
  *    └──── cancel ─────┴────────── cancel ───────┴──────────────────► DONE (cancelled)
  *                      └────────── error ────────┴──────────────────► DONE (failed)
  * ```
+ *
+ * FINISHING moves the index of the file to its front ([FastStartRelocator]),
+ * then validates the result. Moving is done in short steps, each posted to
+ * the looper, so that a cancellation is served between two of them.
  *
  * Threading: every method runs on the registry's worker thread, which is
  * also the looper the [Transformer] is bound to. Because of that the state
@@ -57,6 +62,10 @@ internal class NormalizationJob(
     private var processingStage = ProgressEmitter.Stage.TRANSCODING
     private val progressHolder = ProgressHolder()
     private var fallbackNote: String? = null
+    private var completedExport: ExportResult? = null
+    private var relocator: FastStartRelocator? = null
+    private var fastStartNote: String? = null
+    private var lastFinalizingEventMs = 0L
 
     val requestId: String get() = spec.requestId
 
@@ -84,10 +93,37 @@ internal class NormalizationJob(
                     }
 
                     else -> {
-                        Unit
-                    } // Waiting for availability.
+                        // Waiting for availability.
+                    }
                 }
                 handler.postDelayed(this, PROGRESS_INTERVAL_MS)
+            }
+        }
+
+    private val relocateStep =
+        object : Runnable {
+            override fun run() {
+                val current = relocator ?: return
+                if (state != State.FINISHING) return
+                try {
+                    if (current.step()) {
+                        closeRelocator()
+                        validateAndDeliver()
+                        return
+                    }
+                    val now = SystemClock.elapsedRealtime()
+                    if (now - lastFinalizingEventMs >= PROGRESS_INTERVAL_MS) {
+                        lastFinalizingEventMs = now
+                        ProgressEmitter.emit(
+                            requestId,
+                            ProgressEmitter.Stage.FINALIZING,
+                            current.movedBytes.toDouble() / current.totalBytes,
+                        )
+                    }
+                    handler.post(this)
+                } catch (throwable: Throwable) {
+                    fail(throwable)
+                }
             }
         }
 
@@ -149,12 +185,12 @@ internal class NormalizationJob(
                 }
                 hdr = resolveHdrHandling(analysis.info)
                 processingStage = ProgressEmitter.Stage.TRANSCODING
-                exporter = engine.buildTranscoder(spec, verified, handler.looper, listener)
+                exporter = engine.buildTranscoder(spec, analysis.info, verified, handler.looper, listener)
                 composition = engine.transcodeComposition(spec, source, analysis.info, verified, hdr)
             } else {
                 processingStage = ProgressEmitter.Stage.REMUXING
                 exporter = engine.buildRemuxer(spec, handler.looper, listener)
-                composition = engine.remuxComposition(source)
+                composition = engine.remuxComposition(source, analysis.info)
             }
             transformer = exporter
             exporter.start(composition, target.partial.absolutePath)
@@ -188,6 +224,7 @@ internal class NormalizationJob(
             return
         }
         stopExport()
+        closeRelocator()
         deletePartial()
         finish(Result.failure(cancelled()), wasStarted = true)
     }
@@ -197,24 +234,58 @@ internal class NormalizationJob(
         handler.removeCallbacks(pollProgress)
         transformer = null // The export is over; there is nothing left to cancel.
         state = State.FINISHING
+        completedExport = exportResult
         val target = output
-        val analysis = sourceAnalysis
-        if (target == null || analysis == null) {
+        if (target == null) {
             fail(IllegalStateException("The export completed without an output target."))
             return
         }
         try {
             ProgressEmitter.emit(requestId, ProgressEmitter.Stage.FINALIZING)
+            relocator =
+                try {
+                    FastStartRelocator.open(target.partial)
+                } catch (e: FastStartUnsupportedException) {
+                    // The file is untouched. Validation decides: it requires the
+                    // index at the front and will name this reason if it is not.
+                    fastStartNote = e.reason
+                    null
+                }
+            if (relocator == null) {
+                validateAndDeliver()
+            } else {
+                lastFinalizingEventMs = SystemClock.elapsedRealtime()
+                handler.post(relocateStep)
+            }
+        } catch (throwable: Throwable) {
+            fail(throwable)
+        }
+    }
+
+    /** Validates the finished file and, only then, gives it its final name. */
+    private fun validateAndDeliver() {
+        val target = output
+        val analysis = sourceAnalysis
+        val exportResult = completedExport
+        if (target == null || analysis == null || exportResult == null) {
+            fail(IllegalStateException("The export completed without an output target."))
+            return
+        }
+        try {
             ProgressEmitter.emit(requestId, ProgressEmitter.Stage.VALIDATING)
             val info =
                 try {
                     validator.validate(target.partial, spec, analysis.info, video, hdr, analysis.videoFrameCount)
                 } catch (e: NormalizerException) {
-                    val note = fallbackNote
-                    throw if (note == null) {
+                    val notes =
+                        listOfNotNull(
+                            fallbackNote?.let { "engineFallback" to it },
+                            fastStartNote?.let { "fastStart" to it },
+                        )
+                    throw if (notes.isEmpty()) {
                         e
                     } else {
-                        NormalizerException(e.code, e.message, e.details + mapOf("engineFallback" to note), e)
+                        NormalizerException(e.code, e.message, e.details + notes, e)
                     }
                 }
 
@@ -264,6 +335,7 @@ internal class NormalizationJob(
         if (state == State.DONE) return
         handler.removeCallbacks(pollProgress)
         stopExport()
+        closeRelocator()
         deletePartial()
         val error = if (cancelRequested) cancelled() else ErrorMapper.toNormalizerException(throwable)
         finish(Result.failure(error), wasStarted = true)
@@ -276,6 +348,7 @@ internal class NormalizationJob(
         if (state == State.DONE) return
         state = State.DONE
         handler.removeCallbacks(pollProgress)
+        closeRelocator()
         transformer = null
         onFinished(this, wasStarted)
         deliver(result)
@@ -293,6 +366,19 @@ internal class NormalizationJob(
             current.cancel()
         } catch (_: RuntimeException) {
             // Nothing more can be done; the partial file is removed regardless.
+        }
+    }
+
+    /** Releases the file handle of an unfinished relocation, if there is one. */
+    private fun closeRelocator() {
+        handler.removeCallbacks(relocateStep)
+        val current = relocator ?: return
+        relocator = null
+        try {
+            current.close()
+        } catch (_: IOException) {
+            // The partial file is deleted or validated next; either way this
+            // handle is no longer needed.
         }
     }
 

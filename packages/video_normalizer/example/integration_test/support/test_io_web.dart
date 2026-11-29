@@ -8,7 +8,10 @@ import 'package:web/web.dart' as web;
 const String defaultFixtureServer = 'http://localhost:8765';
 
 /// The label under which outputs are stored on the host.
-const String platformLabel = 'web';
+const String platformLabel = String.fromEnvironment(
+  'OUTPUT_LABEL',
+  defaultValue: 'web',
+);
 
 Never _unsupported(String what) =>
     throw UnsupportedError('$what is not available on the web.');

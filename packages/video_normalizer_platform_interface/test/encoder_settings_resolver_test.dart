@@ -681,4 +681,111 @@ void main() {
       },
     );
   });
+
+  group('source bitrate cap when the track bitrate is unknown', () {
+    test('the overall bitrate, less the audio, is used as the cap', () {
+      // 2 MB in 10 s is 1.6 Mbps overall. The audio is passed through at its
+      // 128 kbps, so the video may take what is left.
+      final ResolvedEncoderSettings capped = resolver.resolve(
+        info: makeInfo(<String, Object?>{
+          'width': 1920,
+          'height': 1080,
+          'videoBitrate': null,
+          'fileSize': 2000000,
+        }),
+        configuration: compatibility,
+      );
+      expect(capped.audio.mode, AudioMode.passthrough);
+      expect(capped.videoBitrate, 1600000 - 128000);
+    });
+
+    test('re-encoded audio is budgeted at its output bitrate', () {
+      // A WebM file: Opus audio, no per-track bitrates at all. The output
+      // audio is AAC-LC stereo at 128 kbps.
+      final ResolvedEncoderSettings settings = resolver.resolve(
+        info: makeInfo(<String, Object?>{
+          'container': VideoContainer.webm,
+          'videoCodec': VideoCodec.vp9,
+          'width': 1920,
+          'height': 1080,
+          'videoBitrate': null,
+          'audioCodec': AudioCodec.opus,
+          'audioProfile': null,
+          'audioBitrate': null,
+          'fileSize': 2606562,
+          'duration': const Duration(microseconds: 10008000),
+        }),
+        configuration: compatibility,
+      );
+      expect(settings.audio.mode, AudioMode.encode);
+      expect(settings.audio.bitrate, 128000);
+      // 2 606 562 bytes in 10.008 s is 2 083 583 bps.
+      expect(settings.videoBitrate, 2083583 - 128000);
+      // So the file as a whole is planned at the source's bitrate.
+      expect(settings.videoBitrate + settings.audio.bitrate!, 2083583);
+    });
+
+    test('without audio the whole overall bitrate is the cap', () {
+      final ResolvedEncoderSettings settings = resolver.resolve(
+        info: makeInfo(<String, Object?>{
+          'width': 1920,
+          'height': 1080,
+          'videoBitrate': null,
+          'hasAudio': false,
+          'audioTrackCount': 0,
+          'audioCodec': null,
+          'audioBitrate': null,
+          'fileSize': 2000000,
+        }),
+        configuration: compatibility,
+      );
+      expect(settings.audio.mode, AudioMode.none);
+      expect(settings.videoBitrate, 1600000);
+    });
+
+    test('audio re-encoded at a higher rate lowers the video cap', () {
+      // 1 Mbps video and 32 kbps HE-AAC: 1.05 Mbps overall. HE-AAC is not
+      // compliant and becomes 128 kbps AAC-LC, so the video gives way.
+      final ResolvedEncoderSettings settings = resolver.resolve(
+        info: makeInfo(<String, Object?>{
+          'videoBitrate': 1000000,
+          'audioProfile': 'he',
+          'audioBitrate': 32000,
+          'fileSize': 1312500,
+        }),
+        configuration: compatibility,
+      );
+      expect(settings.audio.mode, AudioMode.encode);
+      expect(settings.videoBitrate, 1050000 - 128000);
+    });
+
+    test(
+      'with neither a track bitrate nor a size there is nothing to cap at',
+      () {
+        final ResolvedEncoderSettings uncapped = resolver.resolve(
+          info: makeInfo(<String, Object?>{
+            'width': 1920,
+            'height': 1080,
+            'videoBitrate': null,
+            'fileSize': null,
+          }),
+          configuration: compatibility,
+        );
+        expect(uncapped.videoBitrate, 2211840);
+      },
+    );
+
+    test('a known track bitrate takes precedence over the overall one', () {
+      final ResolvedEncoderSettings settings = resolver.resolve(
+        info: makeInfo(<String, Object?>{
+          'width': 1920,
+          'height': 1080,
+          'videoBitrate': 1200000,
+          'fileSize': 2000000,
+        }),
+        configuration: compatibility,
+      );
+      expect(settings.videoBitrate, 1200000);
+    });
+  });
 }

@@ -1,0 +1,36 @@
+--- run started: 2026-11-29T21:19:31.643146 ---
+capabilities: VideoCapabilities(android 34, media3-transformer 1.11.1, h264: true, aac: true, max 2048x2048, hdrToSdr: false, missing: [])
+h264_1080p30_aac: transcoded in 8.133 s, 7116940 -> 3200117 bytes, warnings []
+android_hevc_4k60: FAILED output_validation_failed: The output does not match the resolved settings: videoLevel expected <= 31, was 32 {mismatches: {videoLevel: {expected: <= 31, actual: 32}}}
+HDR tone mapping unavailable here: The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.
+iphone_hevc_hdr_portrait.default: hdr_conversion_unsupported (The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.): The source is HDR (hlg) and this device cannot tone-map it to SDR. The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.
+iphone_hevc_hdr_portrait.passthrough: FAILED transcoding_failed: ERROR_CODE_DECODING_FAILED: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc, profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}, name=c2.goldfish.hevc.decoder} | IllegalStateException: Invalid to call at Released state; only valid in executing state
+ {nativeErrorCode: 3002, nativeErrorName: ERROR_CODE_DECODING_FAILED, nativeMessage: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc, profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}, name=c2.goldfish.hevc.decoder} | IllegalStateException: Invalid to call at Released state; only valid in executing state
+, codec: c2.goldfish.hevc.decoder, codecIsVideo: true, codecIsDecoder: true, codecFormat: {exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc, profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}}
+h264_720p30_aac_compliant: skipped in 0.053 s, 3879483 -> 3879483 bytes, warnings []
+h264_720p30_aac_gps: remuxed in 0.725 s, 3879513 -> 4269492 bytes, warnings [output_larger_than_source]
+h264_720p30_aac_gps.preserve: skipped in 0.051 s, 3879513 -> 3879513 bytes, warnings []
+vp9_1080p: transcoded in 10.577 s, 2606562 -> 3356616 bytes, warnings [output_larger_than_source]
+vp8_720p: transcoded in 10.253 s, 1904295 -> 3344852 bytes, warnings [output_larger_than_source]
+h264_720p_no_audio: FAILED output_validation_failed: The output does not match the resolved settings: hasAudio expected false, was true; audioTrackCount expected 0, was 1 {mismatches: {hasAudio: {expected: false, actual: true}, audioTrackCount: {expected: 0, actual: 1}}}
+h264_720p_pcm_audio: transcoded in 7.72 s, 5406555 -> 3362915 bytes, warnings []
+h264_720p_mono_44k1: transcoded in 9.38 s, 3510217 -> 3224966 bytes, warnings []
+h264_720p_aac51: transcoded in 9.639 s, 3577805 -> 3363256 bytes, warnings []
+h264_vfr: transcoded in 6.518 s, 2998404 -> 3159968 bytes, warnings [output_larger_than_source]
+h264_4x3: transcoded in 6.771 s, 5432832 -> 2503413 bytes, warnings []
+h264_21x9: transcoded in 9.176 s, 9346781 -> 2523947 bytes, warnings []
+h264_1080p_rotate90: transcoded in 9.061 s, 7116940 -> 3193936 bytes, warnings []
+h264_1080p_rotate180: transcoded in 10.047 s, 7116940 -> 3193842 bytes, warnings []
+h264_720p30_aac_nofaststart: remuxed in 1.087 s, 3879483 -> 4269492 bytes, warnings [output_larger_than_source]
+empty: invalid_input (empty): The file is empty: /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/empty.mp4
+notavideo: invalid_input (not_a_video): The file is not a readable video: /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/notavideo.mp4 (Failed to instantiate extractor.)
+truncated: invalid_input (truncated): The file is incomplete (it ends before its declared size): /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/truncated.mp4
+truncated_faststart: invalid_input (truncated): The file is incomplete (it ends before its declared size): /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/truncated_faststart.mp4
+does_not_exist: invalid_input (not_found): The file does not exist: /data/local/tmp/video_normalizer/does_not_exist.mp4
+destination_is_source: invalid_input (destination_is_source): The destination is the source file; the source is never overwritten: /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/h264_1080p30_aac.mp4
+h264_720p30_aac_compliant.always: transcoded in 6.506 s, 3879483 -> 3235538 bytes, warnings []
+h264_1080p30_aac.content_uri: transcoded in 9.484 s, 7116940 -> 3200117 bytes, warnings []
+cancellation: cancel() returned true after 131 ms at 0.04
+after_cancellation: FAILED output_validation_failed: The output does not match the resolved settings: hasAudio expected false, was true; audioTrackCount expected 0, was 1 {mismatches: {hasAudio: {expected: false, actual: true}, audioTrackCount: {expected: 0, actual: 1}}}
+concurrent: both jobs overlapped and reported their own progress
+--- run finished: 28 records ---

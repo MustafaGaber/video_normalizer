@@ -1,0 +1,68 @@
+00:00 +0: loading D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart
+00:00 +0: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: isolation between request ids an update is delivered only on the stream of its own id
+00:00 +1: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: isolation between request ids finishing one request does not touch another
+00:00 +2: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: isolation between request ids throttling state is per id: a busy request does not delay a quiet one
+00:00 +3: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: rate limiting at most four events per second are delivered
+00:00 +4: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: rate limiting coalescing keeps the newest update, so the last value is not lost
+00:00 +5: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: rate limiting fractions are delivered in the order they were reported
+00:00 +6: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: rate limiting a terminal event is delivered immediately and replaces a pending update
+00:00 +7: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: life cycle a stream may be listened to before the request begins
+00:00 +8: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: life cycle updates after the terminal event are ignored
+00:00 +9: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: life cycle updates for unknown ids are ignored
+00:00 +10: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: life cycle a stream that was requested but never used is forgotten when its listener leaves
+00:00 +11: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: life cycle an id can be reused after its request finished
+00:00 +12: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: life cycle several listeners receive the same events
+00:00 +13: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: elapsed and estimated remaining time elapsed is measured from begin
+00:00 +14: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: elapsed and estimated remaining time no estimate without a fraction: time alone is never used
+00:00 +15: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: elapsed and estimated remaining time no estimate before 10 % is done
+00:00 +16: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: elapsed and estimated remaining time no estimate before 3 s have passed in the stage
+00:00 +17: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: elapsed and estimated remaining time the estimate is the measured throughput applied to what is left
+00:00 +18: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: elapsed and estimated remaining time time spent in earlier stages does not distort the estimate
+00:00 +19: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: elapsed and estimated remaining time throughput is measured from the first fraction, not from zero
+00:00 +20: D:/projects2/clipshrink/packages/video_normalizer/test/progress_hub_test.dart: elapsed and estimated remaining time a finished stage has nothing remaining
+00:00 +21: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: transcode analyzes, resolves settings, runs the job and reports the result
+00:00 +22: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: transcode engine progress is merged into the request stream between the Dart stages
+00:00 +23: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: transcode alwaysTranscode re-encodes a compliant source
+00:00 +24: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: transcode preset, destination and metadata policy reach the engine
+00:00 +25: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: transcode engine warnings are passed on
+00:00 +26: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: transcode an output larger than the source is reported as a warning, not hidden
+00:00 +27: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: skip, remux, analyze only a compliant source is skipped: no job, the output is the source itself
+00:00 +28: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: skip, remux, analyze only a compliant source with location metadata is remuxed
+00:00 +29: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: skip, remux, analyze only with MetadataPolicy.preserve the same source is skipped
+00:00 +30: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: skip, remux, analyze only analyzeOnly returns the decision and the settings but produces nothing
+00:00 +31: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: skip, remux, analyze only analyzeOnly on a compliant source reports skipped without an output
+00:00 +32: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: target size the bitrate is lowered to fit and the engine receives it
+00:00 +33: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: target size a step down in resolution is reported as a warning
+00:00 +34: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: target size an unreachable target fails before the engine is involved
+00:00 +35: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: pipeline: target size an output above the target is reported as a warning
+00:00 +36: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: capability checks happen before any processing a browser without the required features gets BrowserCapabilityError
+00:00 +37: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: capability checks happen before any processing a device without an H.264 encoder is rejected
+00:00 +38: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: capability checks happen before any processing settings beyond the encoder limits fail before the engine runs
+00:00 +39: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: capability checks happen before any processing encoder limits are compared regardless of orientation
+00:00 +40: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: capability checks happen before any processing a profile no encoder offers is rejected
+00:00 +41: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: capability checks happen before any processing capabilities are looked up once and cached
+00:00 +42: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: capability checks happen before any processing a failed capability lookup is not cached
+00:00 +43: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: errors a typed error from analysis is rethrown unchanged and the request ends as failed
+00:00 +44: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: errors a typed error from the engine is rethrown unchanged
+00:00 +45: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: errors anything unexpected becomes InternalError: no foreign exception escapes
+00:00 +46: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: errors a second request with an active id is refused
+00:00 +47: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: cancellation state machine cancelling an unknown id is a no-op that returns false
+00:00 +48: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: cancellation state machine cancelling a finished id returns false
+00:00 +49: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: cancellation state machine cancel during analysis: the engine is never started
+00:00 +50: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: cancellation state machine cancel during processing: the engine is stopped and the request ends as cancelled
+00:00 +51: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: cancellation state machine cancel() completes only after normalize() has settled
+00:00 +52: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: cancellation state machine a cancellation wins even when the engine finishes anyway
+00:00 +53: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: cancellation state machine cancelling twice is harmless
+00:00 +54: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: cancellation state machine concurrent cancels of different ids do not interfere
+00:00 +55: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: timeout an elapsed timeout cancels the job and reports NormalizationTimeout
+00:00 +56: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: timeout a request that finishes in time leaves no timer behind
+00:00 +57: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: timeout a user cancellation is not reported as a timeout
+00:00 +58: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: progress streams of concurrent requests each request receives only its own events
+00:00 +59: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: progress streams of concurrent requests the stream closes after the terminal event
+00:00 +60: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: progress streams of concurrent requests late or foreign engine events are ignored
+00:00 +61: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: progress streams of concurrent requests a failing engine event stream never fails a request
+00:00 +62: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: other facade calls inspect and capabilities are forwarded to the platform
+00:00 +63: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: other facade calls setMaxConcurrentJobs accepts 1 and 2 only
+00:00 +64: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: other facade calls cleanupTemporaryFiles is forwarded
+00:00 +65: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: other facade calls the shared instance exists
+00:00 +66: All tests passed!

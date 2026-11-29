@@ -80,12 +80,13 @@ exposed, even if the Flutter engine that started the job has gone away.
 | Input / output abstraction | `VideoInput`, `VideoOutput` | `InputSource` | `InputSource` | `WebVideoOutput` |
 | Platform contract | `VideoNormalizerPlatform` | `HostApiImpl` | `HostApiImpl` | `VideoNormalizerWeb` |
 | Capability detection | `VideoCapabilities` | `CapabilityProbe` | `CapabilityProbe` | `capabilities.ts` + `WebCapabilityProbe` |
-| Media analysis | `VideoInfo` | `MediaAnalyzer`, `Mp4BoxScanner`, `H264SpsParser` | `MediaAnalyzer` | demuxer track info in the worker |
+| Media analysis | `VideoInfo` | `MediaAnalyzer`, `Mp4BoxScanner`, `CodecConfigParser`, `FrameRateEstimator` | `MediaAnalyzer` | demuxer track info in the worker |
 | Decision engine | `DecisionEngine` | – | – | – |
 | Encoder-settings resolver | `EncoderSettingsResolver`, `TargetSizePlanner` | `EncoderSettingsVerifier` (live encoder check) | `EncoderSettingsVerifier` | `isConfigSupported` checks |
 | Transcoding engine | – | `TransformerEngine` | `AssetTranscoder`, `PassthroughRemuxer` | `transcode.ts` |
 | Progress events | `ProgressHub`, `VideoProcessingProgress` | `ProgressEmitter` | `ProgressEmitter` | worker messages |
 | Task registry / cancellation | `TaskRegistry` | `JobRegistry` (process-wide), `NormalizationJob` | `JobRegistry`, `NormalizationJob` | `WorkerJobRunner` |
+| Fast-start | – | `FastStartRelocator` | `AVAssetWriter.shouldOptimizeForNetworkUse` | the muxer's fast-start mode |
 | Output validation | – | `OutputValidator` | `OutputValidator` | re-demux in the worker |
 | Temp-file management | – | `TempFileManager` | `TempFileManager` | OPFS / Blob lifecycle |
 | Error mapping | `VideoNormalizationException.fromCode` | `ErrorMapper` | `ErrorMapper` | `errors.ts` |
@@ -147,9 +148,12 @@ initializing ─► analyzing ─► preparing ─► transcoding │ remuxing �
 * Resolution through `Presentation`; frame-rate reduction through
   `FrameDropEffect`; HDR input through
   `Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL`.
-* Output through `InAppMp4Muxer` with streamable output enabled, so `moov`
-  precedes `mdat`; its `MetadataProvider` hook is where location and device
-  metadata are removed.
+* Output through `InAppMp4Muxer`; its `MetadataProvider` hook is where
+  location and device metadata are removed. The muxer writes the index
+  (`moov`) last. `FastStartRelocator` then moves it in front of the media data
+  in place and corrects the chunk offsets, for every output: Media3's own
+  "streamable" mode only works while the index fits into 400 000 bytes, about
+  seven minutes of video (D-039).
 * Portrait output is encoded upright (`setPortraitEncodingEnabled(true)`), with
   rotation metadata as a reported fallback when the encoder rejects the
   portrait size (D-021).
@@ -339,9 +343,11 @@ affects the AGP 8.x requirement is recorded there and in D-006.
 | Layer | What it proves | Where it runs |
 |---|---|---|
 | Dart unit tests with a fake platform | configuration, presets, resolver, decision engine, error mapping, progress isolation, cancellation state machine | `flutter test` |
-| Kotlin unit tests | box scanner, SPS parser, error mapping | Gradle `testDebugUnitTest` |
-| Android integration tests | every fixture through the real Transformer pipeline, cancellation, leaks, concurrency | `flutter drive` on the API 34 emulator |
-| Host-side validation | container, codec, profile, level, size, frame rate, audio, duration, rotation, atom order | `tool/validate_output.py` (ffprobe) |
+| Kotlin unit tests | box scanner, codec configuration parsers, frame-rate estimator, fast-start relocator | Gradle `testDebugUnitTest` |
+| Android integration tests | every fixture through the real Transformer pipeline, cancellation, leaks, concurrency, long recordings, playback of every output | `tool\run_android_integration.ps1` (`flutter drive`) on the API 34 emulator |
+| Android release check | the R8-shrunk release build, driving itself: transcode, remux, skip, error, cancellation | `tool\run_android_release_check.ps1` on the API 34 and the 16 KB emulator (D-040) |
+| Consumer builds | release APK and AAB per AGP/Kotlin configuration, 16 KB alignment of every `.so` | `tool\build_android_examples.ps1`, `tool/check_16kb.py` |
+| Host-side validation | container, codec, profile, level, size, frame rate, audio, duration, rotation, box order, index size, metadata | `tool/validate_output.py` (ffprobe) |
 | Web integration tests | capability detection, fixtures through WebCodecs, worker lifecycle | `flutter drive -d chrome` |
 | iOS XCTest | same assertions as Android | **not runnable here**; `docs/handoff/IOS.md` |
 
@@ -358,8 +364,9 @@ runtime dependency, and never invoked by the package.
 | Risk | Impact | Mitigation |
 |---|---|---|
 | Emulator codecs are all software | Hardware-encoder quirks (level written to the SPS, portrait sizes, bitrate control) are invisible here | Live capability checks before encoding; native validation of every output; device handoff plan |
-| HDR tone mapping needs a GL extension (`EXT_YUV_target`) that emulators may lack | HDR → SDR may be unverifiable on this machine | Typed `hdr_conversion_unsupported`; explicit opt-in fallback; device handoff plan |
-| Flutter 3.50.1 does not officially support AGP 8.x | The AGP 8 requirement may only be buildable with a bypass flag | Build it with the documented flag and say so; also build the configurations Flutter supports |
+| HDR tone mapping needs a GL extension (`EXT_YUV_target`) that emulators lack | **Materialised in M1:** HDR → SDR is unverifiable on this machine, in both GPU modes | Typed `hdr_conversion_unsupported`; explicit opt-in fallback; both verified. Tone mapping itself: device handoff plan, T2 |
+| Flutter 3.50.1 does not support AGP 8.x | **Materialised in M0:** not buildable even with the bypass flag | Recorded as Blocked with the exact errors; three AGP 9 configurations are built instead (D-006) |
+| Media3's muxer cannot guarantee fast-start | **Found in M1:** the index ends up last for recordings over about seven minutes | The plugin moves the index itself for every output (D-039) |
 | No macOS | iOS cannot be compiled | Swift written against documented APIs, reviewed against Android item by item, status never above *Implemented / Not tested* |
 | WebCodecs differences between Chromium versions and devices | Encoder config may be rejected at run time | `isConfigSupported` before starting; typed capability error |
 | Low disk space on the development machine | Limits emulator images and parallel builds | Sequential builds; one API level; recorded in `ENVIRONMENT.md` |

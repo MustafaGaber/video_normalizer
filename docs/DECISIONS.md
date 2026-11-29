@@ -480,6 +480,14 @@ corrupt file names or channel data on users' phones.
 makes the API 26 AVD conditional on disk space. 2 GB RAM mirrors the low-end
 target device.
 
+**Update, M1.** A second AVD with 16 KB pages (`vn_api35_16k`, API 35) was
+created for the 16 KB run-time check, which the brief asks for whenever such
+an image can be created, and removed again afterwards. An API 26 image was
+also downloaded; with both on disk the system drive had 0.36 GB left and the
+emulator refused to start, so the API 26 image was removed unused. Given the
+choice, the stated requirement (16 KB) won over the conditional one (API 26).
+See `ENVIRONMENT.md`.
+
 ---
 
 ## Android implementation (M1)
@@ -517,10 +525,16 @@ picking the file again.
 
 ### D-034 — The nominal frame rate is measured, the average is counted
 
-**Decision.** On Android, `VideoInfo.frameRate` is `10^6 / median(Δt)` over the
+**Decision.** On Android, `VideoInfo.frameRate` is measured from the
 presentation times of the first 240 video samples, read from the sample index
-without touching media data. `averageFrameRate` is the exact frame count
-divided by the track duration.
+without touching media data:
+
+* when all intervals lie within 2 ms of each other the track has a constant
+  frame rate, and the rate is `10^6 / mean(Δt)`;
+* otherwise it is `10^6 / median(Δt)`, the rate the recording runs at when it
+  does not skip frames.
+
+`averageFrameRate` is the exact frame count divided by the track duration.
 
 **Rejected.** `MediaFormat.KEY_FRAME_RATE` alone.
 
@@ -530,6 +544,12 @@ recording is indistinguishable from a constant one. The frame-rate rule needs
 both numbers: 59.94 must be recognised to be halved to 29.97, and a clip that
 is nominally 30 fps but averages 22.5 fps must be recognised as variable.
 `KEY_FRAME_RATE` remains the fallback.
+
+The mean is used for constant rates because single timestamps can be rounded:
+WebM stores milliseconds, so a 30 fps track has intervals of 33 and 34 ms. Its
+median interval, 33 ms, reads as 30.3 fps, which is above a 30 fps limit. The
+first emulator runs showed exactly that: both WebM fixtures were given the
+reason `frameRateTooHigh`. `FrameRateEstimatorTest` covers the cases.
 
 ### D-035 — Bitrates come from the sample tables
 
@@ -569,7 +589,10 @@ hardware encoder.
 would prove nothing. Preferring an exact match keeps adjustments to the cases
 where no encoder on the device can do what was asked.
 
-### D-038 — Media3's 400 kB index reservation is accepted
+### D-038 — Media3's 400 kB index reservation is accepted (superseded by D-039)
+
+*Superseded during M1 by D-039, before any release. Kept for the reasoning that
+turned out to be wrong: the padding was the visible half of a larger problem.*
 
 **Decision.** Outputs written through Media3's `InAppMp4Muxer` in streamable
 mode start with `ftyp`, `moov`, a `free` box, then `mdat`. The writer reserves
@@ -588,3 +611,139 @@ low-end phone costs more (time, flash wear, and temporarily twice the storage)
 than it saves. The consequence is visible and reported honestly: remuxing a
 short compliant file makes it slightly larger, and the result then carries the
 warning `output_larger_than_source`.
+
+### D-039 — The plugin moves the index to the front itself
+
+**Decision.** Media3's `InAppMp4Muxer` runs with streamable output switched
+off, so it writes `ftyp`, `mdat`, `moov`. When the export has finished,
+`FastStartRelocator` moves `moov` in front of `mdat` in place and adds the
+distance to every chunk offset (`stco`, `co64`); only then is the file
+validated. Every output takes this path, whatever its length.
+
+**Rejected.**
+
+* *Streamable mode (D-038).* The reservation is a constant:
+  `Mp4Writer.DEFAULT_MOOV_BOX_SIZE_BYTES = 400_000`. `maybeWriteMoovAtStart()`
+  writes the index there only if it fits and otherwise writes it at the end of
+  the file; the Javadoc of `setAttemptStreamableOutputEnabled` says so:
+  "Setting to true does not guarantee a streamable MP4 output." Media3's index
+  costs about 12 bytes per sample (measured: 444 914 bytes for 14 400 video
+  and 22 501 audio samples), so 400 000 bytes last for roughly seven minutes
+  of 30 fps video with 48 kHz AAC. A 30-minute lesson, the main use of this
+  package,
+  would have come out with the index at the end, failed validation and been
+  reported as `output_validation_failed`. No 10-second fixture can show that;
+  it was found by reading the muxer's source because of the padding.
+* *`InAppMp4Muxer.Factory.setFreeSpaceAfterFileTypeBoxBytes`.* It adds a
+  separate `free` box. The index is never written into it.
+* *Relocating only when the index did not fit.* Two code paths, and the rare
+  one would be the one no short fixture exercises.
+* *Copying into a second file*, as `qt-faststart` does. That needs the output's
+  size in free storage a second time; moving in place needs none.
+* *The platform `MediaMuxer`.* It always writes the index last, so nothing
+  would be gained.
+
+**Why.** Fast-start is part of the output specification and validation
+enforces it. A mechanism that holds for six minutes but not for sixty is a
+trap. Doing the move always means the same code runs in every test: each
+output of every suite run is re-read by `MediaExtractor`, played by ExoPlayer
+and probed by ffprobe. It also removes the padding, so a remuxed short clip is
+no longer larger than its source.
+
+**Cost and safety.** One more sequential pass over the output (1 MiB blocks,
+16 MiB per looper turn so that a cancellation is served in between), reported
+as the stage `finalizing` with a real fraction, and no extra storage. It only
+ever touches the `.part` file. The relocator accepts exactly one layout
+(`ftyp`, padding boxes, one `mdat`, one `moov`), checks that every chunk
+offset points into the media data before it writes anything, and widens
+32-bit offset tables that would overflow. Anything else it refuses without
+changing a byte; validation then fails with the fast-start mismatch and the
+reason. `FastStartRelocatorTest` covers it on the JVM; the emulator suite runs
+an eight-minute fixture, whose index is 444 914 bytes, through both the remux
+and the transcode path.
+
+### D-040 — Release builds are checked by an app that drives itself
+
+**Decision.** `integration_test/release_check.dart` is a plain `main()` that
+downloads fixtures, normalizes them, uploads the outputs and reports each step
+to logcat and to the fixture server. `tool/run_android_release_check.ps1`
+builds it with `flutter build apk --release`, installs it, waits for its
+`DONE` line, scans logcat for load failures and crashes, and validates the
+outputs with ffprobe. The INTERNET permission it needs is merged into the
+release manifest only when the build is given `-PvnReleaseCheck=true`.
+
+**Rejected.** Treating a successful `flutter build apk --release` as proof;
+`flutter drive` in release mode (there is no VM service to drive); adding the
+INTERNET permission to the example's main manifest (the example shows that the
+plugin needs no permission).
+
+**Why.** Release builds are what ships, and R8 has shrunk and renamed the
+Kotlin and Java code in them. Media3, Pigeon and the plugin's own classes all
+have to survive that. The same script, pointed at a 16 KB emulator, is the
+run-time half of the 16 KB check.
+
+### D-041 — A second HDR fixture that software decoders can read
+
+**Decision.** `vp9_hlg_10bit.webm` (VP9 Profile 2, 10-bit, HLG, BT.2020) is
+generated next to the brief's `iphone_hevc_hdr_portrait.mov`, and both run
+through the same HDR test.
+
+**Why.** The emulator images decode HEVC with Main profile only
+(`c2.android.hevc.decoder`: `ProfileMain`; `c2.goldfish.hevc.decoder` fails on
+the Main10 stream with `ERROR_CODE_DECODING_FAILED`), so the iPhone fixture
+can be analysed there but never decoded. Android's software VP9 decoder does
+handle 10-bit. With it, three of the four HDR behaviours are exercised on the
+emulator: detection, the typed `hdr_conversion_unsupported` failure, and the
+explicit `HdrFallback.passThrough`. The fourth, tone mapping itself, needs
+`GL_EXT_YUV_target`, which the emulator's GLES translator offers neither with
+SwiftShader nor with the host GPU (`-gpu host`, NVIDIA Quadro T1000); it stays
+**Blocked** here and is the first item of `handoff/ANDROID_DEVICES.md`.
+
+### D-042 — The bit depth of VP9 Profile 2 and 3 is reported as unknown
+
+**Decision.** When only `MediaFormat.KEY_PROFILE` is available for a VP9
+track, Profile 0 and 1 are reported as 8-bit and Profile 2 and 3 with
+`bitDepth = null`.
+
+**Why.** Those profiles mean "10 or 12 bit". A field that cannot be read is
+null, never a likely value. The decision engine treats an unknown depth like a
+high one: the file is transcoded.
+
+### D-043 — "Larger than the source" means more than one percent larger
+
+**Decision.** The warning `output_larger_than_source` is reported when the
+output exceeds the source by more than 1 %
+(`VideoNormalizationWarning.sizeGrowthTolerance`).
+
+**Rejected.** Any growth at all.
+
+**Why.** A remux copies the streams and writes a new index, and two muxers
+never produce the same index: the remuxed GPS fixture is 373 bytes (0.01 %)
+larger than its source although a metadata box was removed. A warning on that
+teaches callers to ignore the warning. One percent is far above index noise
+and far below any growth a caller would care about.
+
+### D-044 — The source bounds the output as a whole, not only its video
+
+**Decision.** The video bitrate is capped twice: at the source's video bitrate
+when the platform can read it, and at the source's overall bitrate (size
+divided by duration) minus the bitrate the output audio will have. The lower
+bound applies (`EncoderSettingsResolver.sourceVideoBitrateBound`). This
+extends D-018; the clamp order is unchanged.
+
+**Rejected.** The video bitrate alone (D-018 as first written). The overall
+bitrate alone as a substitute when the video's is unknown, which was the first
+fix for WebM.
+
+**Why.** Found on the emulator. WebM carries no per-track bitrates, so the
+first runs encoded a 2.08 Mbps VP9 file at the preset's 2.21 Mbps and made it
+larger. Capping the video at the overall 2.08 Mbps still produced a larger
+file, because 128 kbps of AAC came on top. "Never above the source" is a
+statement about the file the user gets back, so the budget has to include the
+audio. For MP4 sources with pass-through audio nothing changes: the overall
+bitrate minus the audio is never below the video's own.
+
+**Limit, observed.** A bound on the target is not a bound on the result. The
+emulator's software encoder does not go below about 2.1 Mbps for the 720p test
+pattern whatever it is asked for, so those two outputs are still larger than
+their sources and carry `output_larger_than_source`.

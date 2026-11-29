@@ -1,0 +1,34 @@
+﻿PASS  h264_1080p30_aac                         transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2810503B
+PASS  android_hevc_4k60                        transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2836968B
+PASS  iphone_hevc_hdr_portrait.default         hdr_conversion_unsupported
+PASS  iphone_hevc_hdr_portrait.passthrough     transcoding_failed
+PASS  vp9_hlg_10bit.default                    hdr_conversion_unsupported
+PASS  vp9_hlg_10bit.passthrough                transcoded  1280x720 Main@L31 29.997fps bt709/bt709 audio=aac/LC/48000/2 dDur=-7.0ms faststart=True [ftyp moov mdat] moov=11971B 2810352B
+PASS  h264_720p30_aac_compliant                skipped
+PASS  h264_720p30_aac_gps                      remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10402B 3879886B
+PASS  h264_720p30_aac_gps.preserve             skipped
+PASS  vp9_1080p                                transcoded  1280x720 Main@L31 29.997fps bt709/bt709 audio=aac/LC/48000/2 dDur=-7.0ms faststart=True [ftyp moov mdat] moov=11971B 2818190B
+PASS  vp8_720p                                 transcoded  1280x720 Main@L31 29.997fps bt709/bt709 audio=aac/LC/48000/2 dDur=-2.0ms faststart=True [ftyp moov mdat] moov=11971B 2796956B
+PASS  h264_720p_no_audio                       transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=none dDur=0.0ms faststart=True [ftyp moov mdat] moov=4276B 2807438B
+PASS  h264_720p_pcm_audio                      transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=10367B 2973274B
+PASS  h264_720p_mono_44k1                      transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/44100/1 dDur=7.8ms faststart=True [ftyp moov mdat] moov=9938B 2834896B
+PASS  h264_720p_aac51                          transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=10379B 2973627B
+PASS  h264_vfr                                 transcoded  1280x720 Main@L31 22.5fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=9498B 2144856B
+PASS  h264_4x3                                 transcoded  960x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2113799B
+PASS  h264_21x9                                transcoded  1280x540 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10395B 2134334B
+PASS  h264_1080p_rotate90                      transcoded  720x1280 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2804322B
+PASS  h264_1080p_rotate180                     transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2804228B
+PASS  h264_720p30_aac_nofaststart              remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10402B 3879886B
+PASS  h264_240p_8min                           remuxed  426x240 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=444914B 10493128B
+PASS  h264_240p_8min.transcode                 transcoded  426x240 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=444906B 20065372B
+PASS  empty                                    invalid_input
+PASS  notavideo                                invalid_input
+PASS  truncated                                invalid_input
+PASS  truncated_faststart                      invalid_input
+PASS  does_not_exist                           invalid_input
+PASS  destination_is_source                    invalid_input
+PASS  h264_720p30_aac_compliant.always         transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2845924B
+PASS  h264_1080p30_aac.content_uri             transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2810503B
+PASS  after_cancellation                       transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=none dDur=0.0ms faststart=True [ftyp moov mdat] moov=4276B 2807438B
+
+32 of 32 entries passed, 0 failed.

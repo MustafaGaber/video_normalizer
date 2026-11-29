@@ -8,8 +8,13 @@ import 'package:video_player/video_player.dart';
 /// development machine's loopback interface.
 const String defaultFixtureServer = 'http://10.0.2.2:8765';
 
-/// The label under which outputs are stored on the host.
-const String platformLabel = 'android';
+/// The directory under test_outputs/ on the host that receives the outputs.
+/// Override with `--dart-define=OUTPUT_LABEL=<name>` to keep the results of
+/// another device or another consumer project apart.
+const String platformLabel = String.fromEnvironment(
+  'OUTPUT_LABEL',
+  defaultValue: 'android',
+);
 
 final HttpClient _client = HttpClient()
   ..connectionTimeout = const Duration(seconds: 10);

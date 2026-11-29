@@ -1,0 +1,225 @@
+{
+  "ok": true,
+  "reports": [
+    {
+      "archive": "D:\\projects2\\clipshrink\\example_agp9_kgp\\build\\app\\outputs\\flutter-apk\\app-release.apk",
+      "type": "apk",
+      "libraries": [
+        {
+          "path": "lib/arm64-v8a/libapp.so",
+          "name": "libapp.so",
+          "abi": "arm64-v8a",
+          "size": 4522968,
+          "origin": "the app's own Dart code, compiled ahead of time by Flutter",
+          "stored": true,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "zipOffset": 1130496,
+          "zipAligned16k": true,
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "lib/arm64-v8a/libflutter.so",
+          "name": "libflutter.so",
+          "abi": "arm64-v8a",
+          "size": 11346352,
+          "origin": "Flutter engine (io.flutter:<abi>_<mode>)",
+          "stored": true,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "zipOffset": 5668864,
+          "zipAligned16k": true,
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "lib/armeabi-v7a/libapp.so",
+          "name": "libapp.so",
+          "abi": "armeabi-v7a",
+          "size": 5014088,
+          "origin": "the app's own Dart code, compiled ahead of time by Flutter",
+          "stored": true,
+          "loadAlign": [
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "zipOffset": 17022976,
+          "zipAligned16k": true,
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "lib/armeabi-v7a/libflutter.so",
+          "name": "libflutter.so",
+          "abi": "armeabi-v7a",
+          "size": 8458404,
+          "origin": "Flutter engine (io.flutter:<abi>_<mode>)",
+          "stored": true,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "zipOffset": 22052864,
+          "zipAligned16k": true,
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "lib/x86_64/libapp.so",
+          "name": "libapp.so",
+          "abi": "x86_64",
+          "size": 4719576,
+          "origin": "the app's own Dart code, compiled ahead of time by Flutter",
+          "stored": true,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "zipOffset": 30523392,
+          "zipAligned16k": true,
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "lib/x86_64/libflutter.so",
+          "name": "libflutter.so",
+          "abi": "x86_64",
+          "size": 12467088,
+          "origin": "Flutter engine (io.flutter:<abi>_<mode>)",
+          "stored": true,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "zipOffset": 35258368,
+          "zipAligned16k": true,
+          "problems": [],
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "zipalign": {
+        "ran": true,
+        "command": "zipalign.exe -c -P 16 -v 4 app-release.apk",
+        "exitCode": 0,
+        "verdict": "Verification successful",
+        "soLines": [
+          "1130496 lib/arm64-v8a/libapp.so (OK)",
+          "5668864 lib/arm64-v8a/libflutter.so (OK)",
+          "17022976 lib/armeabi-v7a/libapp.so (OK)",
+          "22052864 lib/armeabi-v7a/libflutter.so (OK)",
+          "30523392 lib/x86_64/libapp.so (OK)",
+          "35258368 lib/x86_64/libflutter.so (OK)"
+        ]
+      }
+    },
+    {
+      "archive": "D:\\projects2\\clipshrink\\example_agp9_kgp\\build\\app\\outputs\\bundle\\release\\app-release.aab",
+      "type": "aab",
+      "libraries": [
+        {
+          "path": "base/lib/arm64-v8a/libapp.so",
+          "name": "libapp.so",
+          "abi": "arm64-v8a",
+          "size": 4522968,
+          "origin": "the app's own Dart code, compiled ahead of time by Flutter",
+          "stored": false,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "base/lib/arm64-v8a/libflutter.so",
+          "name": "libflutter.so",
+          "abi": "arm64-v8a",
+          "size": 11346352,
+          "origin": "Flutter engine (io.flutter:<abi>_<mode>)",
+          "stored": false,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "base/lib/armeabi-v7a/libapp.so",
+          "name": "libapp.so",
+          "abi": "armeabi-v7a",
+          "size": 5014088,
+          "origin": "the app's own Dart code, compiled ahead of time by Flutter",
+          "stored": false,
+          "loadAlign": [
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "base/lib/armeabi-v7a/libflutter.so",
+          "name": "libflutter.so",
+          "abi": "armeabi-v7a",
+          "size": 8458404,
+          "origin": "Flutter engine (io.flutter:<abi>_<mode>)",
+          "stored": false,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "base/lib/x86_64/libapp.so",
+          "name": "libapp.so",
+          "abi": "x86_64",
+          "size": 4719576,
+          "origin": "the app's own Dart code, compiled ahead of time by Flutter",
+          "stored": false,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "problems": [],
+          "ok": true
+        },
+        {
+          "path": "base/lib/x86_64/libflutter.so",
+          "name": "libflutter.so",
+          "abi": "x86_64",
+          "size": 12467088,
+          "origin": "Flutter engine (io.flutter:<abi>_<mode>)",
+          "stored": false,
+          "loadAlign": [
+            "0x10000",
+            "0x10000",
+            "0x10000"
+          ],
+          "problems": [],
+          "ok": true
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

@@ -31,6 +31,7 @@ class Expectation {
     this.maxShortEdge = 720,
     this.maxFrameRate = 30,
     this.frameRate,
+    this.minIndexBytes,
     this.reasons = const <NormalizationReason>[],
   });
 
@@ -48,6 +49,10 @@ class Expectation {
   final int maxShortEdge;
   final double maxFrameRate;
   final double? frameRate;
+
+  /// The least size of the output's index (`moov` box), checked on the host.
+  /// Set for long recordings, whose index must still be at the front.
+  final int? minIndexBytes;
 
   /// Reasons the decision must include.
   final List<NormalizationReason> reasons;
@@ -72,6 +77,7 @@ class Expectation {
       if (audio != 'none') 'audioChannels': audioChannels,
       'bt709': true,
       'noIdentifyingMetadata': true,
+      if (minIndexBytes != null) 'minIndexBytes': minIndexBytes,
     },
   };
 }
@@ -329,8 +335,33 @@ class Harness {
       );
       await controller.setVolume(0);
       await controller.play();
+      // A long recording is not played through: its first seconds are, and
+      // after a seek its last seconds. The seek also shows that the index is
+      // intact at the far end of the file.
+      final bool sampled = duration > const Duration(seconds: 30);
+      if (sampled) {
+        final DateTime startDeadline = DateTime.now().add(
+          const Duration(seconds: 45),
+        );
+        while (controller.value.position < const Duration(seconds: 3) &&
+            DateTime.now().isBefore(startDeadline)) {
+          if (controller.value.hasError) {
+            fail('$name: playback error: ${controller.value.errorDescription}');
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+        }
+        expect_(
+          controller.value.position >= const Duration(seconds: 3),
+          true,
+          name,
+          'the first seconds played',
+        );
+        await controller.seekTo(duration - const Duration(seconds: 5));
+      }
       final DateTime deadline = DateTime.now().add(
-        duration * 3 + const Duration(seconds: 30),
+        sampled
+            ? const Duration(seconds: 90)
+            : duration * 3 + const Duration(seconds: 30),
       );
       while (!controller.value.isCompleted &&
           DateTime.now().isBefore(deadline)) {
@@ -345,7 +376,8 @@ class Harness {
         name,
         'playback reached the end',
       );
-      return 'played ${duration.inMilliseconds} ms, '
+      return '${sampled ? 'played the start and the end of' : 'played'} '
+          '${duration.inMilliseconds} ms, '
           '${controller.value.size.width.round()}x${controller.value.size.height.round()}';
     } finally {
       await controller.dispose();

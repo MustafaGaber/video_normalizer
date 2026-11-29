@@ -1,0 +1,5 @@
+﻿$ flutter build appbundle --release --android-project-arg=kotlin.incremental=false   (in packages/video_normalizer/example)
+Running Gradle task 'bundleRelease'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'bundleRelease'...                             ١٠٫٢s
+√ Built build\app\outputs\bundle\release\app-release.aab (47.4MB)

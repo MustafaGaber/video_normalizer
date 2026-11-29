@@ -1,0 +1,593 @@
+﻿Resolving dependencies in `D:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `D:\projects2\clipshrink`!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                             ٢٢٫٥s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬٠٩٠ms
+I/flutter ( 4768): The Dart VM service is listening on http://127.0.0.1:35399/Uhze_Li3DpA=/
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:51436/NlE20hpGPDs=/
+VMServiceFlutterDriver: Isolate found with number: 5737580029280095
+VMServiceFlutterDriver: Isolate 5737580029280095 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 4768): 00:00 +0: (setUpAll)
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter ( 4768): 00:00 +1: capabilities the platform reports an H.264 and an AAC encoder
+I/flutter ( 4768): 00:00 +2: P0 fixtures, Compatibility preset h264_1080p30_aac: resolution reduction only
+I/flutter ( 4768): 00:23 +3: P0 fixtures, Compatibility preset android_hevc_4k60: 4K and frame-rate reduction
+I/flutter ( 4768): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4768): The following OutputValidationFailed was thrown running a test:
+I/flutter ( 4768): OutputValidationFailed(output_validation_failed, android): The output does not match the resolved
+I/flutter ( 4768): settings: videoLevel expected <= 31, was 32 {mismatches: {videoLevel: {expected: <= 31, actual:
+I/flutter ( 4768): 32}}}
+I/flutter ( 4768): 
+I/flutter ( 4768): When the exception was thrown, this was the stack:
+I/flutter ( 4768): #0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #4      Harness.run (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/support/harness.dart:153:16)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #5      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:125:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): 
+I/flutter ( 4768): The test description was:
+I/flutter ( 4768):   android_hevc_4k60: 4K and frame-rate reduction
+I/flutter ( 4768): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4768): 00:58 +3: P0 fixtures, Compatibility preset android_hevc_4k60: 4K and frame-rate reduction [E]
+I/flutter ( 4768):   Test failed. See exception logs above.
+I/flutter ( 4768):   The test description was: android_hevc_4k60: 4K and frame-rate reduction
+I/flutter ( 4768):   
+I/flutter ( 4768): 00:58 +3 -1: P0 fixtures, Compatibility preset iphone_hevc_hdr_portrait: HDR to SDR, portrait
+I/flutter ( 4768): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4768): The following TranscodingFailed was thrown running a test:
+I/flutter ( 4768): TranscodingFailed(transcoding_failed, android): ERROR_CODE_DECODING_FAILED: Codec exception:
+I/flutter ( 4768): CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0,
+I/flutter ( 4768): sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc,
+I/flutter ( 4768): profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3,
+I/flutter ( 4768): encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2,
+I/flutter ( 4768): encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080,
+I/flutter ( 4768): csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}, name=c2.goldfish.hevc.decoder} |
+I/flutter ( 4768): IllegalStateException: Invalid to call at Released state; only valid in executing state
+I/flutter ( 4768):  {nativeErrorCode: 3002, nativeErrorName: ERROR_CODE_DECODING_FAILED, nativeMessage: Codec
+I/flutter ( 4768): exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0,
+I/flutter ( 4768): sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc,
+I/flutter ( 4768): profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3,
+I/flutter ( 4768): encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2,
+I/flutter ( 4768): encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080,
+I/flutter ( 4768): csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}, name=c2.goldfish.hevc.decoder} |
+I/flutter ( 4768): IllegalStateException: Invalid to call at Released state; only valid in executing state
+I/flutter ( 4768): , codec: c2.goldfish.hevc.decoder, codecIsVideo: true, codecIsDecoder: true, codecFormat:
+I/flutter ( 4768): {exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1, is-forced-subtitle=0,
+I/flutter ( 4768): allow-frame-drop=0, level=1024, mime=video/hevc, profile=2, bitrate=4832130,
+I/flutter ( 4768): codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1,
+I/flutter ( 4768): width=1920, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0,
+I/flutter ( 4768): max-input-size=56696, rotation-degrees=90, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427
+I/flutter ( 4768): cap=2427]}}
+I/flutter ( 4768): 
+I/flutter ( 4768): When the exception was thrown, this was the stack:
+I/flutter ( 4768): #0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #4      Harness.run (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/support/harness.dart:153:16)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #5      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:185:49)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): 
+I/flutter ( 4768): The test description was:
+I/flutter ( 4768):   iphone_hevc_hdr_portrait: HDR to SDR, portrait
+I/flutter ( 4768): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4768): 01:05 +3 -1: P0 fixtures, Compatibility preset iphone_hevc_hdr_portrait: HDR to SDR, portrait [E]
+I/flutter ( 4768):   Test failed. See exception logs above.
+I/flutter ( 4768):   The test description was: iphone_hevc_hdr_portrait: HDR to SDR, portrait
+I/flutter ( 4768):   
+I/flutter ( 4768): 01:05 +3 -2: P0 fixtures, Compatibility preset h264_720p30_aac_compliant: Smart Skip skips
+I/flutter ( 4768): 01:06 +4 -2: P0 fixtures, Compatibility preset h264_720p30_aac_gps: remuxed without the location atom
+I/flutter ( 4768): 01:21 +5 -2: P0 fixtures, Compatibility preset h264_720p30_aac_gps with MetadataPolicy.preserve is skipped
+I/flutter ( 4768): 01:22 +6 -2: P1 fixtures, Compatibility preset vp9_1080p.webm
+I/flutter ( 4768): 01:46 +7 -2: P1 fixtures, Compatibility preset vp8_720p.webm
+I/flutter ( 4768): 02:09 +8 -2: P1 fixtures, Compatibility preset h264_720p_no_audio: stays without audio
+I/flutter ( 4768): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4768): The following OutputValidationFailed was thrown running a test:
+I/flutter ( 4768): OutputValidationFailed(output_validation_failed, android): The output does not match the resolved
+I/flutter ( 4768): settings: hasAudio expected false, was true; audioTrackCount expected 0, was 1 {mismatches:
+I/flutter ( 4768): {hasAudio: {expected: false, actual: true}, audioTrackCount: {expected: 0, actual: 1}}}
+I/flutter ( 4768): 
+I/flutter ( 4768): When the exception was thrown, this was the stack:
+I/flutter ( 4768): #0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #4      Harness.run (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/support/harness.dart:153:16)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #5      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:317:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): 
+I/flutter ( 4768): The test description was:
+I/flutter ( 4768):   h264_720p_no_audio: stays without audio
+I/flutter ( 4768): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4768): 02:17 +8 -2: P1 fixtures, Compatibility preset h264_720p_no_audio: stays without audio [E]
+I/flutter ( 4768):   Test failed. See exception logs above.
+I/flutter ( 4768):   The test description was: h264_720p_no_audio: stays without audio
+I/flutter ( 4768):   
+I/flutter ( 4768): 02:17 +8 -3: P1 fixtures, Compatibility preset h264_720p_pcm_audio.mov: PCM becomes AAC-LC
+I/flutter ( 4768): 02:39 +9 -3: P1 fixtures, Compatibility preset h264_720p_mono_44k1: mono 44.1 kHz is kept
+I/flutter ( 4768): 03:03 +10 -3: P1 fixtures, Compatibility preset h264_720p_aac51: 5.1 is mixed down to stereo
+I/flutter ( 4768): 03:27 +11 -3: P1 fixtures, Compatibility preset h264_vfr: variable frame rate keeps its timing
+I/flutter ( 4768): 03:47 +12 -3: P1 fixtures, Compatibility preset h264_4x3: 1440x1080 becomes 960x720
+I/flutter ( 4768): 04:09 +13 -3: P1 fixtures, Compatibility preset h264_21x9: 2560x1080 becomes 1280x540
+I/flutter ( 4768): 04:35 +14 -3: P1 fixtures, Compatibility preset h264_1080p_rotate90: upright 720x1280
+I/flutter ( 4768): 05:00 +15 -3: P1 fixtures, Compatibility preset h264_1080p_rotate180: upright 1280x720
+I/flutter ( 4768): 05:26 +16 -3: P1 fixtures, Compatibility preset h264_720p30_aac_nofaststart: remuxed to fast-start
+I/flutter ( 4768): 05:42 +17 -3: error fixtures raise the documented typed error empty.mp4 -> invalid_input (empty)
+I/flutter ( 4768): 05:42 +18 -3: error fixtures raise the documented typed error notavideo.mp4 -> invalid_input (not_a_video)
+I/flutter ( 4768): 05:42 +19 -3: error fixtures raise the documented typed error truncated.mp4 -> invalid_input (truncated)
+I/flutter ( 4768): 05:43 +20 -3: error fixtures raise the documented typed error truncated_faststart.mp4 -> invalid_input (truncated)
+I/flutter ( 4768): 05:43 +21 -3: error fixtures raise the documented typed error a missing file -> invalid_input (not_found)
+I/flutter ( 4768): 05:44 +22 -3: error fixtures raise the documented typed error a destination equal to the source is refused
+I/flutter ( 4768): 05:46 +23 -3: skip policies analyzeOnly decides and produces nothing
+I/flutter ( 4768): 05:53 +24 -3: skip policies alwaysTranscode re-encodes a compliant source
+I/flutter ( 4768): 06:12 +25 -3: files a caller-supplied destination is used and never deleted by release()
+I/flutter ( 4768): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4768): The following OutputValidationFailed was thrown running a test:
+I/flutter ( 4768): OutputValidationFailed(output_validation_failed, android): The output does not match the resolved
+I/flutter ( 4768): settings: hasAudio expected false, was true; audioTrackCount expected 0, was 1 {mismatches:
+I/flutter ( 4768): {hasAudio: {expected: false, actual: true}, audioTrackCount: {expected: 0, actual: 1}}}
+I/flutter ( 4768): 
+I/flutter ( 4768): When the exception was thrown, this was the stack:
+I/flutter ( 4768): #0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #4      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:613:49)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): 
+I/flutter ( 4768): The test description was:
+I/flutter ( 4768):   a caller-supplied destination is used and never deleted by release()
+I/flutter ( 4768): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4768): 06:23 +25 -3: files a caller-supplied destination is used and never deleted by release() [E]
+I/flutter ( 4768):   Test failed. See exception logs above.
+I/flutter ( 4768):   The test description was: a caller-supplied destination is used and never deleted by release()
+I/flutter ( 4768):   
+I/flutter ( 4768): 06:23 +25 -4: files cleanupTemporaryFiles removes leftovers but not live outputs
+I/flutter ( 4768): 06:26 +26 -4: files content:// URIs are read without a path
+I/flutter ( 4768): 06:44 +27 -4: cancellation cancelling mid-transcode stops within 2 s and leaves no file
+I/flutter ( 4768): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4768): The following OutputValidationFailed was thrown running a test:
+I/flutter ( 4768): OutputValidationFailed(output_validation_failed, android): The output does not match the resolved
+I/flutter ( 4768): settings: hasAudio expected false, was true; audioTrackCount expected 0, was 1 {mismatches:
+I/flutter ( 4768): {hasAudio: {expected: false, actual: true}, audioTrackCount: {expected: 0, actual: 1}}}
+I/flutter ( 4768): 
+I/flutter ( 4768): When the exception was thrown, this was the stack:
+I/flutter ( 4768): #0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #4      Harness.run (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/support/harness.dart:153:16)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #5      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:843:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): 
+I/flutter ( 4768): The test description was:
+I/flutter ( 4768):   cancelling mid-transcode stops within 2 s and leaves no file
+I/flutter ( 4768): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4768): 07:37 +27 -4: cancellation cancelling mid-transcode stops within 2 s and leaves no file [E]
+I/flutter ( 4768):   Test failed. See exception logs above.
+I/flutter ( 4768):   The test description was: cancelling mid-transcode stops within 2 s and leaves no file
+I/flutter ( 4768):   
+I/flutter ( 4768): 07:37 +27 -5: scheduling two concurrent requests report separate progress
+I/flutter ( 4768): 07:58 +28 -5: scheduling with one slot, requests run first-in first-out
+I/flutter ( 4768): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4768): The following OutputValidationFailed was thrown running a test:
+I/flutter ( 4768): OutputValidationFailed(output_validation_failed, android): The output does not match the resolved
+I/flutter ( 4768): settings: hasAudio expected false, was true; audioTrackCount expected 0, was 1 {mismatches:
+I/flutter ( 4768): {hasAudio: {expected: false, actual: true}, audioTrackCount: {expected: 0, actual: 1}}}
+I/flutter ( 4768): 
+I/flutter ( 4768): When the exception was thrown, this was the stack:
+I/flutter ( 4768): #0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #4      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:972:48)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #6      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:969:54)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #9      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): (elided one frame from dart:async)
+I/flutter ( 4768): 
+I/flutter ( 4768): The test description was:
+I/flutter ( 4768):   with one slot, requests run first-in first-out
+I/flutter ( 4768): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4768): 08:26 +28 -5: scheduling with one slot, requests run first-in first-out [E]
+I/flutter ( 4768):   Test failed. See exception logs above.
+I/flutter ( 4768):   The test description was: with one slot, requests run first-in first-out
+I/flutter ( 4768):   
+I/flutter ( 4768): 08:26 +28 -6: resources 20 sequential transcodes succeed and leave nothing behind
+I/flutter ( 4768): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4768): The following OutputValidationFailed was thrown running a test:
+I/flutter ( 4768): OutputValidationFailed(output_validation_failed, android): The output does not match the resolved
+I/flutter ( 4768): settings: hasAudio expected false, was true; audioTrackCount expected 0, was 1 {mismatches:
+I/flutter ( 4768): {hasAudio: {expected: false, actual: true}, audioTrackCount: {expected: 0, actual: 1}}}
+I/flutter ( 4768): 
+I/flutter ( 4768): When the exception was thrown, this was the stack:
+I/flutter ( 4768): #0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #4      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:1005:49)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+I/flutter ( 4768): <asynchronous suspension>
+I/flutter ( 4768): 
+I/flutter ( 4768): The test description was:
+I/flutter ( 4768):   20 sequential transcodes succeed and leave nothing behind
+I/flutter ( 4768): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4768): 08:36 +28 -6: resources 20 sequential transcodes succeed and leave nothing behind [E]
+I/flutter ( 4768):   Test failed. See exception logs above.
+I/flutter ( 4768):   The test description was: 20 sequential transcodes succeed and leave nothing behind
+I/flutter ( 4768):   
+I/flutter ( 4768): 08:36 +28 -7: (tearDownAll)
+I/flutter ( 4768): 08:36 +29 -7: Some tests failed.
+Failure Details:
+Failure in method: android_hevc_4k60: 4K and frame-rate reduction
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following OutputValidationFailed was thrown running a test:
+OutputValidationFailed(output_validation_failed, android): The
+output does not match the resolved settings: videoLevel expected
+<= 31, was 32 {mismatches: {videoLevel: {expected: <= 31, actual:
+32}}}
+
+When the exception was thrown, this was the stack:
+#0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+<asynchronous suspension>
+#1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+<asynchronous suspension>
+#2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+<asynchronous suspension>
+#3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+<asynchronous suspension>
+#4      Harness.run (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/support/harness.dart:153:16)
+<asynchronous suspension>
+#5      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:125:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+The test description was:
+  android_hevc_4k60: 4K and frame-rate reduction
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+Failure in method: iphone_hevc_hdr_portrait: HDR to SDR, portrait
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TranscodingFailed was thrown running a test:
+TranscodingFailed(transcoding_failed, android):
+ERROR_CODE_DECODING_FAILED: Codec exception:
+CodecInfo{type=VideoDecoder,
+configurationFormat={exo-pixel-width-height-ratio-float=1.0,
+sar-width=1, track-id=1, is-forced-subtitle=0,
+allow-frame-drop=0, level=1024, mime=video/hevc, profile=2,
+bitrate=4832130, codecs-string=hvc1.2.4.L120.90,
+color-standard=1, color-transfer=3, encoder-delay=0,
+sar-height=1, width=1920, is-autoselect=0, is-default=0,
+color-range=2, encoder-padding=0, frame-rate=30.0,
+max-input-size=56696, rotation-degrees=90, height=1080,
+csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]},
+name=c2.goldfish.hevc.decoder} | IllegalStateException: Invalid
+to call at Released state; only valid in executing state
+ {nativeErrorCode: 3002, nativeErrorName:
+ERROR_CODE_DECODING_FAILED, nativeMessage: Codec exception:
+CodecInfo{type=VideoDecoder,
+configurationFormat={exo-pixel-width-height-ratio-float=1.0,
+sar-width=1, track-id=1, is-forced-subtitle=0,
+allow-frame-drop=0, level=1024, mime=video/hevc, profile=2,
+bitrate=4832130, codecs-string=hvc1.2.4.L120.90,
+color-standard=1, color-transfer=3, encoder-delay=0,
+sar-height=1, width=1920, is-autoselect=0, is-default=0,
+color-range=2, encoder-padding=0, frame-rate=30.0,
+max-input-size=56696, rotation-degrees=90, height=1080,
+csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]},
+name=c2.goldfish.hevc.decoder} | IllegalStateException: Invalid
+to call at Released state; only valid in executing state
+, codec: c2.goldfish.hevc.decoder, codecIsVideo: true,
+codecIsDecoder: true, codecFormat:
+{exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1,
+is-forced-subtitle=0, allow-frame-drop=0, level=1024,
+mime=video/hevc, profile=2, bitrate=4832130,
+codecs-string=hvc1.2.4.L120.90, color-standard=1,
+color-transfer=3, encoder-delay=0, sar-height=1, width=1920,
+is-autoselect=0, is-default=0, color-range=2, encoder-padding=0,
+frame-rate=30.0, max-input-size=56696, rotation-degrees=90,
+height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427
+cap=2427]}}
+
+When the exception was thrown, this was the stack:
+#0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+<asynchronous suspension>
+#1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+<asynchronous suspension>
+#2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+<asynchronous suspension>
+#3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+<asynchronous suspension>
+#4      Harness.run (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/support/harness.dart:153:16)
+<asynchronous suspension>
+#5      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:185:49)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+The test description was:
+  iphone_hevc_hdr_portrait: HDR to SDR, portrait
+═════════════════════════════════════════════════════════════════
+
+end of failure 2
+
+
+Failure in method: h264_720p_no_audio: stays without audio
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following OutputValidationFailed was thrown running a test:
+OutputValidationFailed(output_validation_failed, android): The
+output does not match the resolved settings: hasAudio expected
+false, was true; audioTrackCount expected 0, was 1 {mismatches:
+{hasAudio: {expected: false, actual: true}, audioTrackCount:
+{expected: 0, actual: 1}}}
+
+When the exception was thrown, this was the stack:
+#0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+<asynchronous suspension>
+#1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+<asynchronous suspension>
+#2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+<asynchronous suspension>
+#3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+<asynchronous suspension>
+#4      Harness.run (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/support/harness.dart:153:16)
+<asynchronous suspension>
+#5      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:317:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+The test description was:
+  h264_720p_no_audio: stays without audio
+═════════════════════════════════════════════════════════════════
+
+end of failure 3
+
+
+Failure in method: a caller-supplied destination is used and never deleted by release()
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following OutputValidationFailed was thrown running a test:
+OutputValidationFailed(output_validation_failed, android): The
+output does not match the resolved settings: hasAudio expected
+false, was true; audioTrackCount expected 0, was 1 {mismatches:
+{hasAudio: {expected: false, actual: true}, audioTrackCount:
+{expected: 0, actual: 1}}}
+
+When the exception was thrown, this was the stack:
+#0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+<asynchronous suspension>
+#1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+<asynchronous suspension>
+#2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+<asynchronous suspension>
+#3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+<asynchronous suspension>
+#4      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:613:49)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+The test description was:
+  a caller-supplied destination is used and never deleted by
+  release()
+═════════════════════════════════════════════════════════════════
+
+end of failure 4
+
+
+Failure in method: cancelling mid-transcode stops within 2 s and leaves no file
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following OutputValidationFailed was thrown running a test:
+OutputValidationFailed(output_validation_failed, android): The
+output does not match the resolved settings: hasAudio expected
+false, was true; audioTrackCount expected 0, was 1 {mismatches:
+{hasAudio: {expected: false, actual: true}, audioTrackCount:
+{expected: 0, actual: 1}}}
+
+When the exception was thrown, this was the stack:
+#0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+<asynchronous suspension>
+#1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+<asynchronous suspension>
+#2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+<asynchronous suspension>
+#3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+<asynchronous suspension>
+#4      Harness.run (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/support/harness.dart:153:16)
+<asynchronous suspension>
+#5      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:843:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+The test description was:
+  cancelling mid-transcode stops within 2 s and leaves no file
+═════════════════════════════════════════════════════════════════
+
+end of failure 5
+
+
+Failure in method: with one slot, requests run first-in first-out
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following OutputValidationFailed was thrown running a test:
+OutputValidationFailed(output_validation_failed, android): The
+output does not match the resolved settings: hasAudio expected
+false, was true; audioTrackCount expected 0, was 1 {mismatches:
+{hasAudio: {expected: false, actual: true}, audioTrackCount:
+{expected: 0, actual: 1}}}
+
+When the exception was thrown, this was the stack:
+#0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+<asynchronous suspension>
+#1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+<asynchronous suspension>
+#2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+<asynchronous suspension>
+#3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+<asynchronous suspension>
+#4      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:972:48)
+<asynchronous suspension>
+<asynchronous suspension>
+#6      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:969:54)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+(elided one frame from dart:async)
+
+The test description was:
+  with one slot, requests run first-in first-out
+═════════════════════════════════════════════════════════════════
+
+end of failure 6
+
+
+Failure in method: 20 sequential transcodes succeed and leave nothing behind
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following OutputValidationFailed was thrown running a test:
+OutputValidationFailed(output_validation_failed, android): The
+output does not match the resolved settings: hasAudio expected
+false, was true; audioTrackCount expected 0, was 1 {mismatches:
+{hasAudio: {expected: false, actual: true}, audioTrackCount:
+{expected: 0, actual: 1}}}
+
+When the exception was thrown, this was the stack:
+#0      PigeonVideoNormalizer._guard (package:video_normalizer_platform_interface/src/platform/pigeon_video_normalizer.dart:165:7)
+<asynchronous suspension>
+#1      NormalizationPipeline._run (package:video_normalizer/src/pipeline.dart:168:42)
+<asynchronous suspension>
+#2      NormalizationPipeline.run (package:video_normalizer/src/pipeline.dart:56:47)
+<asynchronous suspension>
+#3      VideoNormalizer.normalize (package:video_normalizer/src/video_normalizer.dart:95:14)
+<asynchronous suspension>
+#4      main.<anonymous closure>.<anonymous closure> (file:///D:/projects2/clipshrink/packages/video_normalizer/example/integration_test/normalize_test.dart:1005:49)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723:12)
+<asynchronous suspension>
+
+The test description was:
+  20 sequential transcodes succeed and leave nothing behind
+═════════════════════════════════════════════════════════════════
+
+end of failure 7
+
+
+
+Leaving the application running.

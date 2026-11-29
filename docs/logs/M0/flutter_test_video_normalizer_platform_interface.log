@@ -1,0 +1,251 @@
+00:00 +0: loading D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart
+00:00 +0: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: preset tables (docs/PRESETS.md) compatibility
+00:00 +1: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip a fully compliant source is skipped with no reasons
+00:00 +2: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip a fully compliant source is skipped with no reasons
+00:00 +3: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip a fully compliant source is skipped with no reasons
+00:00 +4: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip a fully compliant source is skipped with no reasons
+00:00 +5: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip a fully compliant source is skipped with no reasons
+00:00 +6: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip a fully compliant source is skipped with no reasons
+00:00 +7: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: bitrate table (docs/PRESETS.md) 854x480@30 compatibility is about 1.0 Mbps
+00:00 +8: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: preset tables (docs/PRESETS.md) forPreset returns the preset constants
+00:00 +9: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip lower profiles, levels, sizes and rates are compliant
+00:00 +10: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: bitrate table (docs/PRESETS.md) 854x480@30 balanced is about 1.2 Mbps
+00:00 +11: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: preset tables (docs/PRESETS.md) forPreset(custom) has nothing to return
+00:00 +12: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: preset tables (docs/PRESETS.md) forPreset(custom) has nothing to return
+00:00 +13: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: bitrate table (docs/PRESETS.md) 854x480@30 highQuality is about 1.7 Mbps
+00:00 +14: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip rotation metadata is allowed: 1280x720 rotated by 90 is 720x1280
+00:00 +15: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: preset tables (docs/PRESETS.md) every built-in preset is valid
+00:00 +16: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: bitrate table (docs/PRESETS.md) 640x360@30 compatibility is about 0.55 Mbps
+00:00 +17: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip no audio is compliant
+00:00 +18: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: preset tables (docs/PRESETS.md) the default constructor equals the compatibility preset
+00:00 +19: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: preset tables (docs/PRESETS.md) the default constructor equals the compatibility preset
+00:00 +20: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip 29.97 fps and container rounding around 30 fps are compliant
+00:00 +21: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip 29.97 fps and container rounding around 30 fps are compliant
+00:00 +22: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: preset tables (docs/PRESETS.md) never upscale, 30 fps and 2 s keyframes hold for every preset
+00:00 +23: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: bitrate table (docs/PRESETS.md) 1920x1080@30 highQuality is about 8.7 Mbps
+00:00 +24: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: skip mono and 44.1 kHz AAC-LC are compliant
+00:00 +25: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation dimension limits out of range
+00:00 +26: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation dimension limits out of range
+00:00 +27: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation dimension limits out of range
+00:00 +28: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: bitrate clamp never goes above the source bitrate
+00:00 +29: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +30: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +31: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +32: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +33: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +34: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +35: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +36: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +37: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +38: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +39: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +40: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +41: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +42: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping invalid_input maps to its own type and keeps its fields
+00:00 +43: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: remux unknown metadata presence is treated as present
+00:00 +44: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: remux unknown metadata presence is treated as present
+00:00 +45: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 1080p landscape becomes 720p
+00:00 +46: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 1080p landscape becomes 720p
+00:00 +47: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation a level that cannot carry the configured picture
+00:00 +48: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation a level that cannot carry the configured picture
+00:00 +49: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation a level that cannot carry the configured picture
+00:00 +50: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 1080x1920 portrait becomes 720x1280
+00:00 +51: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: remux unknown atom order is treated as not fast-start
+00:00 +52: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping unsupported_audio_codec maps to its own type and keeps its fields
+00:00 +53: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation every problem is reported at once
+00:00 +54: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation every problem is reported at once
+00:00 +55: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: remux with ensureFastStart off the same source is skipped
+00:00 +56: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: remux with ensureFastStart off the same source is skipped
+00:00 +57: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: remux with ensureFastStart off the same source is skipped
+00:00 +58: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: validation a valid custom configuration is accepted
+00:00 +59: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping hdr_conversion_unsupported maps to its own type and keeps its fields
+00:00 +60: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: remux container reasons never force a transcode
+00:00 +61: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +62: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +63: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +64: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +65: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +66: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +67: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +68: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +69: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +70: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +71: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule 21:9 is bound by the long edge
+00:00 +72: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +73: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +74: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +75: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +76: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +77: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +78: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +79: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +80: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +81: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +82: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +83: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +84: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +85: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +86: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +87: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +88: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +89: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +90: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +91: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest defaults
+00:00 +92: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: H264Level labels and tenths
+00:00 +93: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: transcode: container and video a picture that exceeds only the short edge
+00:00 +94: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping browser_capability_missing maps to its own type and keeps its fields
+00:00 +95: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolution rule high quality limits
+00:00 +96: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +97: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +98: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +99: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +100: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +101: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +102: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +103: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +104: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +105: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +106: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +107: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +108: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +109: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +110: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +111: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +112: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +113: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +114: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest generated ids are unique and safe to use in file names
+00:00 +115: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/configuration_test.dart: token parsing stage tokens round-trip and terminal stages are flagged
+00:00 +116: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: transcode: container and video a file without a video track
+00:00 +117: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping internal maps to its own type and keeps its fields
+00:00 +118: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule rates at or below the maximum are kept
+00:00 +119: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest a preset resolves to its configuration
+00:00 +120: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: transcode: audio and tracks non-AAC audio
+00:00 +121: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping allCodes is exactly the documented set, without duplicates
+00:00 +122: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping allCodes is exactly the documented set, without duplicates
+00:00 +123: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest custom requires a configuration, and only custom accepts one
+00:00 +124: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest custom requires a configuration, and only custom accepts one
+00:00 +125: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping an unknown code is a bug and becomes InternalError, recording the code
+00:00 +126: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule 60 fps is halved to exactly 30
+00:00 +127: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: transcode: audio and tracks 5.1 audio
+00:00 +128: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest ids that cannot be part of a file name are rejected
+00:00 +129: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule 59.94 fps is halved to exactly 29.97
+00:00 +130: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule 59.94 fps is halved to exactly 29.97
+00:00 +131: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: code mapping a missing message falls back to the code
+00:00 +132: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationRequest non-positive target sizes and timeouts and an empty destination are rejected
+00:00 +133: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +134: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +135: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +136: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +137: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +138: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +139: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +140: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +141: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +142: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +143: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +144: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +145: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +146: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +147: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +148: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +149: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +150: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +151: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +152: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +153: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +154: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +155: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +156: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +157: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +158: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +159: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inputs each input kind is sent as its own kind
+00:00 +160: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: exhaustiveness and presentation the hierarchy is sealed: a switch without default compiles and is total
+00:00 +161: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoInfo isHdr is unknown when the HDR format is unknown
+00:00 +162: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoInfo isHdr is unknown when the HDR format is unknown
+00:00 +163: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoInfo isHdr is unknown when the HDR format is unknown
+00:00 +164: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect every field crosses the channel, tokens become enums, nulls stay null
+00:00 +165: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect every field crosses the channel, tokens become enums, nulls stay null
+00:00 +166: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: exhaustiveness and presentation toString names the type, code, platform and message
+00:00 +167: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/errors_test.dart: exhaustiveness and presentation toString names the type, code, platform and message
+00:00 +168: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +169: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +170: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +171: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +172: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +173: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +174: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +175: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +176: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +177: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +178: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: frame-rate rule the output never exceeds the maximum
+00:00 +179: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +180: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +181: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +182: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +183: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +184: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +185: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +186: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +187: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: inspect a channel error becomes the typed exception of its code
+00:00 +188: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: target size a compliant source above the target is transcoded
+00:00 +189: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/models_test.dart: VideoNormalizationStatistics unknown sizes yield null, never a guess
+00:00 +190: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: audio plan AAC-LC mono 44.1 kHz is passed through
+00:00 +191: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: capabilities encoders, limits and HDR support are mapped
+00:00 +192: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: capabilities encoders, limits and HDR support are mapped
+00:00 +193: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: capabilities encoders, limits and HDR support are mapped
+00:00 +194: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: capabilities encoders, limits and HDR support are mapped
+00:00 +195: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: precedence a stream reason wins over container reasons, and all are reported
+00:00 +196: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: precedence a stream reason wins over container reasons, and all are reported
+00:00 +197: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: precedence a stream reason wins over container reasons, and all are reported
+00:00 +198: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob a transcode spec carries every resolved setting
+00:00 +199: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob a transcode spec carries every resolved setting
+00:00 +200: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob a transcode spec carries every resolved setting
+00:00 +201: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob a transcode spec carries every resolved setting
+00:00 +202: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: precedence the reason list cannot be modified by the caller
+00:00 +203: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: audio plan mono stays mono at 96 kbps
+00:00 +204: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob a timestamp cap is sent instead of a decimation factor
+00:00 +205: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: helpers isAudioCompliant requires every property to be known and allowed
+00:00 +206: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: helpers isAudioCompliant requires every property to be known and allowed
+00:00 +207: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob audio that must be encoded carries its target format
+00:00 +208: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: audio plan HE-AAC is not AAC-LC and is re-encoded
+00:00 +209: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/decision_engine_test.dart: helpers every reason has a description
+00:00 +210: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob HdrFallback.passThrough is forwarded
+00:00 +211: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: audio plan AAC above 48 kHz is re-encoded at 48 kHz
+00:00 +212: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob a remux spec has no encoder settings and estimates the source size
+00:00 +213: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: audio plan an unknown AAC profile is not assumed to be LC
+00:00 +214: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob a remux of a silent source sends audio mode none
+00:00 +215: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: audio plan high quality encodes stereo at 160 kbps
+00:00 +216: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob the result becomes a file output with info, warnings and encoder name
+00:00 +217: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob the result becomes a file output with info, warnings and encoder name
+00:00 +218: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolve the dominant teacher input: 4K60 HEVC HLG
+00:00 +219: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob cancellation reported by the platform becomes NormalizationCancelled
+00:00 +220: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: runJob cancellation reported by the platform becomes NormalizationCancelled
+00:00 +221: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolve high quality uses High profile, Level 4, encoder-default B-frames
+00:00 +222: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: outputs release deletes a managed temp file exactly once
+00:00 +223: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolve an SDR source is not marked for tone mapping
+00:00 +224: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: outputs release never deletes an output written to a caller destination
+00:00 +225: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolve every preset output fits its own H.264 level
+00:00 +226: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: outputs a skipped file source is its own output and is never deleted
+00:00 +227: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/encoder_settings_resolver_test.dart: resolve the size estimate is the bitrates times the duration plus overhead
+00:00 +228: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: outputs a skipped content URI has no path; the original input is exposed
+00:00 +229: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: outputs web-only members say so instead of pretending
+00:00 +230: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: other calls cancelJob, setMaxConcurrentJobs and cleanupTemporaryFiles are forwarded
+00:00 +231: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: other calls platformName is reported
+00:00 +232: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: progress events events are mapped; unknown stages are dropped; fractions are clamped
+00:00 +233: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/pigeon_video_normalizer_test.dart: progress events the same stream instance is returned every time
+00:01 +234: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: a generous target leaves the settings untouched
+00:01 +235: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: the bitrate is never raised above the preset to fill a large target
+00:01 +236: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: a tighter target lowers the bitrate and keeps the resolution
+00:01 +237: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: the planned bitrate follows the documented formula
+00:01 +238: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: the estimated output fits the target
+00:01 +239: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: below the floor the resolution steps down exactly one tier
+00:01 +240: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: portrait sources step down in portrait
+00:01 +241: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: when one tier down is still not enough, the request fails with the smallest size
+00:01 +242: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: the reported smallest size is achievable, and one byte less is not
+00:01 +243: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: never steps down two tiers
+00:01 +244: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: audio is accounted for: the same target leaves more for video without audio
+00:01 +245: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: a low-bitrate source lowers the floor, so a modest target still works
+00:01 +246: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: the lowest tier cannot step down
+00:01 +247: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: an unknown duration makes the target unreachable instead of guessing
+00:01 +248: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: the tier list is ordered and uses the documented sizes
+00:01 +249: All tests passed!

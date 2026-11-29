@@ -1,0 +1,34 @@
+﻿PASS  h264_1080p30_aac                         transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 3200117B
+FAIL  android_hevc_4k60                        output_validation_failed
+        - action: expected 'transcoded', got None
+PASS  iphone_hevc_hdr_portrait.default         hdr_conversion_unsupported
+FAIL  iphone_hevc_hdr_portrait.passthrough     transcoding_failed
+        - action: expected 'transcoded', got None
+PASS  h264_720p30_aac_compliant                skipped
+PASS  h264_720p30_aac_gps                      remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 4269492B
+PASS  h264_720p30_aac_gps.preserve             skipped
+PASS  vp9_1080p                                transcoded  1280x720 Main@L31 30.002fps bt709/bt709 audio=aac/LC/48000/2 dDur=-36.0ms faststart=True 3356616B
+PASS  vp8_720p                                 transcoded  1280x720 Main@L31 30.002fps bt709/bt709 audio=aac/LC/48000/2 dDur=-31.0ms faststart=True 3344852B
+FAIL  h264_720p_no_audio                       output_validation_failed
+        - action: expected 'transcoded', got None
+PASS  h264_720p_pcm_audio                      transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True 3362915B
+PASS  h264_720p_mono_44k1                      transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/44100/1 dDur=7.8ms faststart=True 3224966B
+PASS  h264_720p_aac51                          transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True 3363256B
+PASS  h264_vfr                                 transcoded  1280x720 Main@L31 22.5fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 3159968B
+PASS  h264_4x3                                 transcoded  960x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 2503413B
+PASS  h264_21x9                                transcoded  1280x540 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 2523947B
+PASS  h264_1080p_rotate90                      transcoded  720x1280 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 3193936B
+PASS  h264_1080p_rotate180                     transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 3193842B
+PASS  h264_720p30_aac_nofaststart              remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 4269492B
+PASS  empty                                    invalid_input
+PASS  notavideo                                invalid_input
+PASS  truncated                                invalid_input
+PASS  truncated_faststart                      invalid_input
+PASS  does_not_exist                           invalid_input
+PASS  destination_is_source                    invalid_input
+PASS  h264_720p30_aac_compliant.always         transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 3235538B
+PASS  h264_1080p30_aac.content_uri             transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True 3200117B
+FAIL  after_cancellation                       output_validation_failed
+        - action: expected 'transcoded', got None
+
+24 of 28 entries passed, 4 failed.

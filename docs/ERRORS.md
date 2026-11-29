@@ -53,7 +53,7 @@ Every exception carries:
 | `browser_capability_missing` | `BrowserCapabilityError` | The browser lacks something the web implementation needs. Raised before any processing starts; `missing` lists what. | no |
 | `worker_init_failed` | `WorkerInitFailed` | The web worker could not be started | yes |
 | `target_size_unreachable` | `TargetSizeUnreachable` | The requested target size cannot be met at an acceptable quality; `smallestAchievableBytes` says what can be | no |
-| `output_validation_failed` | `OutputValidationFailed` | The produced file does not match the resolved settings. It was deleted; `mismatches` lists each differing field with its expected and actual value. | no |
+| `output_validation_failed` | `OutputValidationFailed` | The produced file does not match the resolved settings. It was deleted; `mismatches` lists each differing field with its expected and actual value. On Android, `details['fastStart']` says why the index could not be moved to the front, and `details['engineFallback']` what Media3 changed on its own, when either is the cause. | no |
 | `cancelled` | `NormalizationCancelled` | `cancel(id)` was called | yes |
 | `timeout` | `NormalizationTimeout` | The request's `timeout` elapsed; the job was cancelled and cleaned up | yes |
 | `internal` | `InternalError` | Anything unmapped. Always a bug worth reporting; `details['stackTrace']` holds the native stack, which is also logged. | no |
@@ -113,7 +113,7 @@ nothing is ever substituted silently:
 | `hdr_not_tone_mapped` | HDR was encoded without tone mapping because `HdrFallback.passThrough` was requested and no tone-mapping path exists |
 | `downscaled_for_target_size` | The resolution was lowered by one tier to reach the target size |
 | `target_size_exceeded` | The output is larger than the target; encoder rate control is approximate |
-| `output_larger_than_source` | The output is larger than the source |
+| `output_larger_than_source` | The output is more than 1 % larger than the source |
 | `audio_passthrough_unavailable` | Compliant audio had to be re-encoded |
 | `metadata_not_fully_removable` | Some metadata could not be removed on this platform |
 

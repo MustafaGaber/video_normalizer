@@ -44,9 +44,14 @@ class VideoNormalizationWarning {
   static const String audioPassthroughUnavailable =
       'audio_passthrough_unavailable';
 
-  /// The output is larger than the source. This can happen for short or
-  /// already heavily compressed sources.
+  /// The output is more than [sizeGrowthTolerance] larger than the source.
+  /// This can happen for short or already heavily compressed sources.
   static const String outputLargerThanSource = 'output_larger_than_source';
+
+  /// The relative growth above which [outputLargerThanSource] is reported:
+  /// one percent. Rewriting a file's index alone changes its size by a few
+  /// hundred bytes in either direction.
+  static const double sizeGrowthTolerance = 0.01;
 
   /// A stable, machine-readable identifier; one of the constants above.
   final String code;

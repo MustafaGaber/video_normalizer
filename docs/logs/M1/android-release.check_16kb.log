@@ -1,0 +1,21 @@
+﻿SDK:          C:\Users\HP\AppData\Local\Android\Sdk
+llvm-readelf: C:\Users\HP\AppData\Local\Android\Sdk\ndk\29.0.14206865\toolchains\llvm\prebuilt\windows-x86_64\bin\llvm-readelf.exe
+zipalign:     C:\Users\HP\AppData\Local\Android\Sdk\build-tools\36.1.0\zipalign.exe
+
+D:\projects2\clipshrink\packages\video_normalizer\example\build\app\outputs\flutter-apk\app-release.apk  (APK)
+  OK   lib/arm64-v8a/libapp.so                        2,229,208 B  LOAD align 0x10000,0x10000,0x10000  stored, zip offset aligned
+         from: the app's own Dart code, compiled ahead of time by Flutter
+  OK   lib/arm64-v8a/libflutter.so                   11,346,352 B  LOAD align 0x10000,0x10000,0x10000  stored, zip offset aligned
+         from: Flutter engine (io.flutter:<abi>_<mode>)
+  OK   lib/armeabi-v7a/libapp.so                      2,572,872 B  LOAD align 0x4000,0x4000,0x4000  stored, zip offset aligned
+         from: the app's own Dart code, compiled ahead of time by Flutter
+  OK   lib/armeabi-v7a/libflutter.so                  8,458,404 B  LOAD align 0x10000,0x10000,0x10000  stored, zip offset aligned
+         from: Flutter engine (io.flutter:<abi>_<mode>)
+  OK   lib/x86_64/libapp.so                           2,360,280 B  LOAD align 0x10000,0x10000,0x10000  stored, zip offset aligned
+         from: the app's own Dart code, compiled ahead of time by Flutter
+  OK   lib/x86_64/libflutter.so                      12,467,088 B  LOAD align 0x10000,0x10000,0x10000  stored, zip offset aligned
+         from: Flutter engine (io.flutter:<abi>_<mode>)
+  zipalign.exe -c -P 16 -v 4 app-release.apk -> exit 0: Verification successful
+  => PASS
+
+Overall: PASS

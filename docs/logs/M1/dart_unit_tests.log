@@ -1,0 +1,7 @@
+$ flutter test   (in packages/video_normalizer_platform_interface)
+00:01 +255: D:/projects2/clipshrink/packages/video_normalizer_platform_interface/test/target_size_planner_test.dart: the tier list is ordered and uses the documented sizes
+00:01 +256: All tests passed!
+
+$ flutter test   (in packages/video_normalizer)
+00:00 +66: D:/projects2/clipshrink/packages/video_normalizer/test/video_normalizer_test.dart: other facade calls the shared instance exists
+00:00 +67: All tests passed!

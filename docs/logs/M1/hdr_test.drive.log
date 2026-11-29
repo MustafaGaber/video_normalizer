@@ -1,0 +1,28 @@
+﻿$ flutter drive --driver=./test_driver/integration_test.dart --target=./integration_test/hdr_test.dart -d emulator-5554 --keep-app-running --dart-define=OUTPUT_LABEL=android --android-project-arg=kotlin.incremental=false   (in packages/video_normalizer/example)
+Resolving dependencies in `D:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `D:\projects2\clipshrink`!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                             ٢٩٫٤s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬٣٩٧ms
+I/flutter (24117): The Dart VM service is listening on http://127.0.0.1:34181/yTPWglcihXo=/
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:21392/1zZ7pD7QuOM=/
+VMServiceFlutterDriver: Isolate found with number: 1831758355852751
+VMServiceFlutterDriver: Isolate 1831758355852751 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (24117): 00:00 +0: (setUpAll)
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter (24117): 00:00 +1: iphone_hevc_hdr_portrait: HDR to SDR
+I/flutter (24117): 00:13 +2: vp9_hlg_10bit: HDR to SDR
+I/flutter (24117): 00:45 +3: (tearDownAll)
+I/flutter (24117): 00:45 +4: All tests passed!
+All tests passed.
+Leaving the application running.

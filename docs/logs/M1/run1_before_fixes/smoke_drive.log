@@ -1,0 +1,27 @@
+﻿Resolving dependencies in `d:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `d:\projects2\clipshrink`!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                             ١٥٫٣s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬١٨٦ms
+I/flutter ( 3676): The Dart VM service is listening on http://127.0.0.1:33613/vzC7vwQSQ9w=/
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:51300/KqLugunHdFY=/
+VMServiceFlutterDriver: Isolate found with number: 5250921899251823
+VMServiceFlutterDriver: Isolate 5250921899251823 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 3676): 00:00 +0: capabilities
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter ( 3676): 00:00 +1: transcode 1080p
+I/flutter ( 3676): 00:24 +2: skip compliant
+I/flutter ( 3676): 00:25 +3: remux gps
+I/flutter ( 3676): 00:40 +4: (tearDownAll)
+I/flutter ( 3676): 00:40 +5: All tests passed!
+All tests passed.

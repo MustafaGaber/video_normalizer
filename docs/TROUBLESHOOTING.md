@@ -41,8 +41,9 @@ and in 48 s with it.
 
 ## "Could not close incremental caches ... this and base files have different roots"
 
-**Symptom.** A debug build fails in a *third-party* plugin's Kotlin compile
-task, for example `:android_file_picker:compileDebugKotlin`:
+**Symptom.** A debug or release build fails in a *third-party* plugin's
+Kotlin compile task, for example `:android_file_picker:compileDebugKotlin` or
+`:video_player_android:compileReleaseKotlin`:
 
 ```
 java.lang.Exception: Could not close incremental caches in ...\caches-jvm\jvm\kotlin
@@ -61,11 +62,21 @@ drives. With AGP 9's built-in Kotlin the failure is fatal.
 kotlin.incremental=false
 ```
 
+or, without editing the project, on the command line:
+
+```
+flutter build apk --release --android-project-arg=kotlin.incremental=false
+```
+
 or keep the project and the pub cache (`PUB_CACHE`) on the same drive.
 `video_normalizer_android` is not affected itself; any Kotlin plugin from the
-pub cache is.
+pub cache is. The scripts in `tool/` pass the command-line form by themselves
+when they detect two drives, which is how the unmodified template in
+`example_agp9_kgp` is built here.
 
-**Evidence.** `docs/logs/M1/smoke_drive_incremental_cache_failure.log`.
+**Evidence.** `docs/logs/M1/smoke_drive_incremental_cache_failure.log` (debug,
+built-in Kotlin) and `docs/logs/M1/build_agp9_kgp_incremental_cache_failure.log`
+(release, Kotlin Gradle Plugin).
 
 ## `flutter build` keeps adding `android.builtInKotlin=false` to gradle.properties
 
@@ -104,3 +115,65 @@ With a regional format that uses non-ASCII digits, `avdmanager` writes values
 such as `hw.ramSize=٢G` into the AVD's `config.ini`. Edit the file and replace
 them with ASCII digits (`hw.ramSize=2048`, `disk.dataPartition.size=4G`,
 `sdcard.size=512 MB`, `vm.heapSize=256`).
+
+## A release build cannot reach a server on the development machine
+
+**Symptom.** `SocketException: Connection failed (OS Error: Operation not
+permitted, errno = 1), address = 10.0.2.2`. The same code works in a debug
+build.
+
+**Cause.** Flutter's Android template grants `android.permission.INTERNET`
+only in `src/debug` and `src/profile`. A release build has no network access
+unless the app's main manifest asks for it. `video_normalizer` needs none; an
+app that uploads the normalized video obviously does.
+
+**In this repository.** The release check
+(`tool/run_android_release_check.ps1`) downloads fixtures from the development
+machine. The example merges a manifest that adds the permission only when the
+build is given `-PvnReleaseCheck=true`, so the ordinary example stays without
+it (D-040).
+
+## `flutter drive` ends with "getIsolate: (112) Service has disappeared"
+
+**Symptom.** On a Google APIs emulator image with 2 GB of RAM the app is
+installed and started, then the driver loses its connection. `logcat` is full
+of `lowmemorykiller` lines.
+
+**Cause.** The image's own apps fill the memory; the system is killing
+processes while the test starts.
+
+**Fix.** Give the AVD more memory (`emulator -avd <name> -memory 3072`), or use
+a `default` (AOSP) image, which is what `vn_api34` is.
+
+## The emulator refuses to start: "Your device does not have enough disk space to run avd"
+
+**Cause.** The emulator checks free space on the drive that holds the AVD
+before it boots. A Google APIs system image takes almost 4 GB and its AVD
+another 4 GB after the first boot.
+
+**Fix.** Free space, or move the AVD with `avdmanager create avd ... -p
+<directory on another drive>`.
+
+## A 30 fps WebM file is reported as 30.3 fps
+
+Fixed in M1; recorded because the cause is general. WebM stores timestamps in
+whole milliseconds, so a 30 fps track has frame intervals of 33 and 34 ms. A
+frame rate derived from the median interval (33 ms) is 30.3 fps, which is
+above a 30 fps limit. `FrameRateEstimator` uses the mean interval whenever all
+intervals lie within 2 ms of each other (D-034).
+
+## An output is larger than its source
+
+The result then carries the warning `output_larger_than_source`. Three causes
+were seen on the emulator:
+
+* The source is already below what the preset would spend. The bitrate is
+  capped at the source's (D-018, D-044), but an encoder's rate control is not
+  exact, and software encoders in particular do not go below a certain
+  bitrate for a given picture.
+* The audio had to be re-encoded at a higher bitrate than the source's
+  (Opus or HE-AAC to AAC-LC).
+* `SkipPolicy.alwaysTranscode` was used on a file that was compliant already.
+
+If size matters more than uniformity, compare `result.statistics.outputSize`
+with `sourceSize` and upload the source instead.

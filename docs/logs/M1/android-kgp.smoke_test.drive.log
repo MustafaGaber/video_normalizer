@@ -1,0 +1,42 @@
+﻿$ flutter drive --driver=../packages/video_normalizer/example/test_driver/integration_test.dart --target=../packages/video_normalizer/example/integration_test/smoke_test.dart -d emulator-5554 --keep-app-running --dart-define=OUTPUT_LABEL=android-kgp --android-project-arg=kotlin.incremental=false   (in example_agp9_kgp)
+Resolving dependencies in `D:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `D:\projects2\clipshrink`!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                             ١٨٫٠s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬١٦٣ms
+I/flutter (28412): The Dart VM service is listening on http://127.0.0.1:45629/V_2zjBFkKuM=/
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:40435/oJSbtMG5rDU=/
+VMServiceFlutterDriver: Isolate found with number: 7058454107125411
+VMServiceFlutterDriver: Isolate 7058454107125411 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (28412): 00:00 +0: capabilities
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter (28412): 00:01 +1: the example app starts and shows the capabilities
+I/flutter (28412): 00:04 +2: transcode 1080p
+I/flutter (28412): 00:32 +3: skip compliant
+I/flutter (28412): 00:34 +4: remux gps
+I/flutter (28412): 00:52 +5: (tearDownAll)
+I/flutter (28412): Warning: integration_test plugin was not detected.
+I/flutter (28412): 
+I/flutter (28412): If you're running the tests with `flutter drive`, please make sure your tests
+I/flutter (28412): are in the `integration_test/` directory of your package and use
+All tests passed.
+I/flutter (28412): `flutter test $path_to_test` to run it instead.
+I/flutter (28412): 
+I/flutter (28412): If you're running the tests with Android instrumentation or XCTest, this means
+I/flutter (28412): that you are not capturing test results properly! See the following link for
+I/flutter (28412): how to set up the integration_test plugin:
+I/flutter (28412): 
+I/flutter (28412): https://docs.flutter.dev/testing/integration-tests
+I/flutter (28412): 
+I/flutter (28412): 00:52 +6: All tests passed!
+Leaving the application running.

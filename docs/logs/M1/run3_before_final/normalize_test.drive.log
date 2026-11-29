@@ -1,0 +1,62 @@
+﻿Resolving dependencies in `D:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `D:\projects2\clipshrink`!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                             ١٥٫٣s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬٣٤٢ms
+I/flutter ( 7552): The Dart VM service is listening on http://127.0.0.1:38121/JvzJ6IQPVrQ=/
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:14734/gY5OWahZBfE=/
+VMServiceFlutterDriver: Isolate found with number: 3904988302669983
+VMServiceFlutterDriver: Isolate 3904988302669983 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 7552): 00:00 +0: (setUpAll)
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter ( 7552): 00:00 +1: capabilities the platform reports an H.264 and an AAC encoder
+I/flutter ( 7552): 00:00 +2: P0 fixtures, Compatibility preset h264_1080p30_aac: resolution reduction only
+I/flutter ( 7552): 00:29 +3: P0 fixtures, Compatibility preset android_hevc_4k60: 4K and frame-rate reduction
+I/flutter ( 7552): 01:48 +4: P0 fixtures, Compatibility preset iphone_hevc_hdr_portrait: HDR to SDR
+I/flutter ( 7552): 01:59 +5: P0 fixtures, Compatibility preset vp9_hlg_10bit: HDR to SDR
+I/flutter ( 7552): 02:40 +6: P0 fixtures, Compatibility preset h264_720p30_aac_compliant: Smart Skip skips
+I/flutter ( 7552): 02:43 +7: P0 fixtures, Compatibility preset h264_720p30_aac_gps: remuxed without the location atom
+I/flutter ( 7552): 03:04 +8: P0 fixtures, Compatibility preset h264_720p30_aac_gps with MetadataPolicy.preserve is skipped
+I/flutter ( 7552): 03:06 +9: P1 fixtures, Compatibility preset vp9_1080p.webm
+I/flutter ( 7552): 03:55 +10: P1 fixtures, Compatibility preset vp8_720p.webm
+I/flutter ( 7552): 04:24 +11: P1 fixtures, Compatibility preset h264_720p_no_audio: stays without audio
+I/flutter ( 7552): 04:47 +12: P1 fixtures, Compatibility preset h264_720p_pcm_audio.mov: PCM becomes AAC-LC
+I/flutter ( 7552): 05:12 +13: P1 fixtures, Compatibility preset h264_720p_mono_44k1: mono 44.1 kHz is kept
+I/flutter ( 7552): 05:36 +14: P1 fixtures, Compatibility preset h264_720p_aac51: 5.1 is mixed down to stereo
+I/flutter ( 7552): 06:02 +15: P1 fixtures, Compatibility preset h264_vfr: variable frame rate keeps its timing
+I/flutter ( 7552): 06:23 +16: P1 fixtures, Compatibility preset h264_4x3: 1440x1080 becomes 960x720
+I/flutter ( 7552): 06:57 +17: P1 fixtures, Compatibility preset h264_21x9: 2560x1080 becomes 1280x540
+I/flutter ( 7552): 07:34 +18: P1 fixtures, Compatibility preset h264_1080p_rotate90: upright 720x1280
+I/flutter ( 7552): 08:01 +19: P1 fixtures, Compatibility preset h264_1080p_rotate180: upright 1280x720
+I/flutter ( 7552): 08:29 +20: P1 fixtures, Compatibility preset h264_720p30_aac_nofaststart: remuxed to fast-start
+I/flutter ( 7552): 08:46 +21: long recordings h264_240p_8min: remuxed, the large index is at the front
+I/flutter ( 7552): 09:23 +22: long recordings h264_240p_8min: transcoded, the large index is at the front
+I/flutter ( 7552): 12:05 +23: error fixtures raise the documented typed error empty.mp4 -> invalid_input (empty)
+I/flutter ( 7552): 12:05 +24: error fixtures raise the documented typed error notavideo.mp4 -> invalid_input (not_a_video)
+I/flutter ( 7552): 12:05 +25: error fixtures raise the documented typed error truncated.mp4 -> invalid_input (truncated)
+I/flutter ( 7552): 12:06 +26: error fixtures raise the documented typed error truncated_faststart.mp4 -> invalid_input (truncated)
+I/flutter ( 7552): 12:07 +27: error fixtures raise the documented typed error a missing file -> invalid_input (not_found)
+I/flutter ( 7552): 12:07 +28: error fixtures raise the documented typed error a destination equal to the source is refused
+I/flutter ( 7552): 12:11 +29: skip policies analyzeOnly decides and produces nothing
+I/flutter ( 7552): 12:18 +30: skip policies alwaysTranscode re-encodes a compliant source
+I/flutter ( 7552): 12:40 +31: files a caller-supplied destination is used and never deleted by release()
+I/flutter ( 7552): 12:47 +32: files cleanupTemporaryFiles removes leftovers but not live outputs
+I/flutter ( 7552): 12:49 +33: files content:// URIs are read without a path
+I/flutter ( 7552): 13:05 +34: cancellation cancelling mid-transcode stops within 2 s and leaves no file
+I/flutter ( 7552): 13:54 +35: scheduling two concurrent requests report separate progress
+I/flutter ( 7552): 14:13 +36: scheduling with one slot, requests run first-in first-out
+I/flutter ( 7552): 14:35 +37: resources 20 sequential transcodes succeed and leave nothing behind
+I/flutter ( 7552): 18:15 +38: (tearDownAll)
+I/flutter ( 7552): 18:15 +39: All tests passed!
+All tests passed.
+Leaving the application running.

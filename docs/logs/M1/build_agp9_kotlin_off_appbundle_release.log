@@ -1,0 +1,12 @@
+﻿$ flutter build appbundle --release --android-project-arg=android.builtInKotlin=false --android-project-arg=android.newDsl=false --android-project-arg=kotlin.incremental=false   (in packages/video_normalizer/example)
+Running Gradle task 'bundleRelease'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (D:\projects2\clipshrink\packages\video_normalizer\example\android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (D:\projects2\clipshrink\packages\video_normalizer\example\android/build.gradle) by the ext.kotlin_version property.
+
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 1716 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'bundleRelease'...                             ٣٩٫٢s
+√ Built build\app\outputs\bundle\release\app-release.aab (47.4MB)

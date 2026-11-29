@@ -13,9 +13,9 @@ for how to use the package, and [`docs/STATUS.md`](docs/STATUS.md) for what has
 actually been built and tested.
 
 **Where it stands:** the Dart core and the Android implementation are done and
-integration-tested on emulators (milestone M1). iOS (M2) and Web (M3) are
-skeletons: their packages exist, but the app-facing package does not list
-those platforms yet.
+integration-tested on emulators (milestone M1). The iOS implementation is
+written but has never been compiled or run (M2): there is no Mac here. Web
+(M3) is a skeleton.
 
 ## Layout
 
@@ -48,7 +48,7 @@ docs/                                   documentation, handoff plans, logs
 | `docs/WEB_BROWSERS.md` | Browser support and limits (written in M3) |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Problems that were actually hit, and their fixes |
 | [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) | The machine everything was built and tested on |
-| [`docs/handoff/`](docs/handoff/) | Step-by-step test plans for what could not be run here: physical Android devices now; iOS and other browsers with M2 and M3 |
+| [`docs/handoff/`](docs/handoff/) | Step-by-step test plans for what could not be run here: iOS (everything), physical Android devices; other browsers with M3 |
 
 ## Working on it
 

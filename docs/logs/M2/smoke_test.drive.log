@@ -1,0 +1,30 @@
+﻿$ flutter drive --driver=./test_driver/integration_test.dart --target=./integration_test/smoke_test.dart -d emulator-5554 --keep-app-running --dart-define=OUTPUT_LABEL=android --android-project-arg=kotlin.incremental=false   (in packages/video_normalizer/example)
+Resolving dependencies in `D:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `D:\projects2\clipshrink`!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                             ٣١٫٣s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬٥١٣ms
+I/flutter (25255): The Dart VM service is listening on http://127.0.0.1:42339/VTFMBIciDX0=/
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:56209/kLKTRtH3m64=/
+VMServiceFlutterDriver: Isolate found with number: 2155276897603287
+VMServiceFlutterDriver: Isolate 2155276897603287 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (25255): 00:00 +0: capabilities
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter (25255): 00:01 +1: the example app starts and shows the capabilities
+I/flutter (25255): 00:04 +2: transcode 1080p
+I/flutter (25255): 00:34 +3: skip compliant
+I/flutter (25255): 00:36 +4: remux gps
+I/flutter (25255): 00:55 +5: (tearDownAll)
+I/flutter (25255): 00:55 +6: All tests passed!
+All tests passed.
+Leaving the application running.

@@ -1,0 +1,60 @@
+{
+  "platform": "android",
+  "osVersion": "34",
+  "backend": "media3-transformer 1.11.1",
+  "canEncodeH264": true,
+  "canEncodeAac": true,
+  "maxEncodeWidth": 2048,
+  "maxEncodeHeight": 2048,
+  "hasHardwareH264Encoder": false,
+  "supportsHdrToSdrToneMapping": false,
+  "hdrToneMappingDetail": "The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.",
+  "encoders": [
+    {
+      "name": "c2.android.avc.encoder",
+      "codec": "h264",
+      "hardware": false,
+      "maxWidth": 2048,
+      "maxHeight": 2048,
+      "maxBitrate": 12000000,
+      "maxInstances": 32,
+      "levels": {
+        "baseline": "5",
+        "main": "5"
+      }
+    },
+    {
+      "name": "OMX.google.h264.encoder",
+      "codec": "h264",
+      "hardware": false,
+      "maxWidth": 2048,
+      "maxHeight": 2048,
+      "maxBitrate": 12000000,
+      "maxInstances": 32,
+      "levels": {
+        "baseline": "5",
+        "main": "5"
+      }
+    },
+    {
+      "name": "c2.android.aac.encoder",
+      "codec": "aac",
+      "hardware": false,
+      "maxWidth": null,
+      "maxHeight": null,
+      "maxBitrate": 510000,
+      "maxInstances": 32,
+      "levels": {}
+    },
+    {
+      "name": "OMX.google.aac.encoder",
+      "codec": "aac",
+      "hardware": false,
+      "maxWidth": null,
+      "maxHeight": null,
+      "maxBitrate": 510000,
+      "maxInstances": 32,
+      "levels": {}
+    }
+  ]
+}

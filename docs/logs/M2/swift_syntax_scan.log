@@ -1,0 +1,26 @@
+$ python tool/swift_syntax_scan.py packages/video_normalizer_ios packages/video_normalizer/example/ios/RunnerTests
+(tree-sitter 0.27.0, tree-sitter-swift 0.7.4; a grammar-level check, not a compiler)
+
+Package.swift: 28 lines, 0 problem(s)
+AssetTranscoder.swift: 402 lines, 0 problem(s), 1 known false alarm(s)
+CapabilityProbe.swift: 110 lines, 0 problem(s)
+CodecConfigParser.swift: 204 lines, 0 problem(s)
+EncoderSettings.swift: 153 lines, 0 problem(s)
+ErrorMapper.swift: 162 lines, 0 problem(s)
+FileByteSource.swift: 33 lines, 0 problem(s)
+HostApiImpl.swift: 77 lines, 0 problem(s), 1 known false alarm(s)
+InputSource.swift: 111 lines, 0 problem(s)
+JobRegistry.swift: 144 lines, 0 problem(s)
+MediaAnalyzer.swift: 422 lines, 0 problem(s)
+Mp4BoxScanner.swift: 555 lines, 0 problem(s)
+NormalizationJob.swift: 315 lines, 0 problem(s)
+NormalizerError.swift: 88 lines, 0 problem(s)
+OutputValidator.swift: 221 lines, 0 problem(s)
+PassthroughRemuxer.swift: 138 lines, 0 problem(s), 1 known false alarm(s)
+ProgressEmitter.swift: 71 lines, 0 problem(s)
+TempFileManager.swift: 145 lines, 0 problem(s)
+VideoNormalizerPlugin.swift: 31 lines, 0 problem(s)
+RunnerTests.swift: 713 lines, 0 problem(s)
+
+20 files, 4123 lines, 0 problem(s).
+exit code: 0

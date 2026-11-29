@@ -97,6 +97,11 @@ void declareHdrTests(
   Timeout timeout = const Timeout(Duration(minutes: 20)),
 }) {
   for (final HdrSource source in hdrSources) {
+    if (source.container == VideoContainer.webm && !io.readsWebm) {
+      // This platform cannot open the container at all; the suite covers
+      // that with its own test.
+      continue;
+    }
     testWidgets('${source.name}: HDR to SDR', (WidgetTester tester) async {
       final VideoInfo info = await harness.normalizer.inspect(
         await io.loadFixture(fixtureServer, source.fixture),

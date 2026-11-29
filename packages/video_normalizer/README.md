@@ -12,7 +12,7 @@ the file once, on the device that recorded it, so that every viewer can play it.
 | Platform | Engine | Status |
 |---|---|---|
 | Android 7.0+ (API 24) | Jetpack Media3 Transformer | Integration tested on emulators (API 34; the release build also on API 35 with 16 KB pages). Not tested on physical devices |
-| iOS 15+ | AVFoundation (`AVAssetReader` / `AVAssetWriter`) | Not available yet |
+| iOS 15+ | AVFoundation (`AVAssetReader` / `AVAssetWriter`) | Implemented, **never compiled or run**: see below |
 | Web, Chromium-based browsers | WebCodecs in a dedicated worker | Not available yet |
 
 Read [`docs/COMPATIBILITY.md`](../../docs/COMPATIBILITY.md) for exactly what
@@ -183,9 +183,15 @@ on emulators, which have software codecs only; HDR tone mapping could not be
 run there at all. [`docs/handoff/ANDROID_DEVICES.md`](../../docs/handoff/ANDROID_DEVICES.md)
 is the test plan for real phones.
 
-**iOS and Web.** Not available yet. On those platforms `normalize()`,
-`inspect()` and `capabilities()` currently fail with an `InternalError` that
-says no implementation is registered.
+**iOS.** The Swift implementation was written on Windows against Apple's
+documentation and has **never been compiled or run**. Treat it as unverified
+until someone has executed [`docs/handoff/IOS.md`](../../docs/handoff/IOS.md)
+on a Mac; expect the first build to need small fixes. WebM sources fail with
+`unsupported_container` there, because AVFoundation does not read them.
+
+**Web.** Not available yet. `normalize()`, `inspect()` and `capabilities()`
+currently fail with an `InternalError` that says no implementation is
+registered.
 
 ## License
 

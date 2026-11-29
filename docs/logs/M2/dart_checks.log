@@ -1,0 +1,13 @@
+$ flutter analyze   (workspace root; the app-facing package now lists android and ios)
+Analyzing clipshrink...                                         
+No issues found! (ran in 3.0s)
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 58 files (0 changed) in 0.49 seconds.
+exit code: 0
+
+$ flutter test   (in packages/video_normalizer_platform_interface)
+00:01 +256: All tests passed!
+
+$ flutter test   (in packages/video_normalizer)
+00:00 +67: All tests passed!

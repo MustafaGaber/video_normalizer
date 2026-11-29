@@ -162,18 +162,31 @@ initializing ─► analyzing ─► preparing ─► transcoding │ remuxing �
 * Dependencies: `media3-transformer`, `media3-effect`, `media3-common` only.
   Media3 1.11.1 ships **no native libraries** (verified by listing the AARs).
 
-### iOS — AVFoundation (compile-ready, not testable on this machine)
+### iOS — AVFoundation (implemented, never compiled or run)
 
-* `AVAssetReader` + `AVAssetWriter` on a serial `DispatchQueue`;
-  `AVAssetReaderVideoCompositionOutput` with an `AVMutableVideoComposition`
-  that applies `preferredTransform` and the resolved render size, so the output
-  is upright with an identity transform.
+* `AVAssetReader` + `AVAssetWriter`, each job on its own serial
+  `DispatchQueue` (D-049); `AVAssetReaderVideoCompositionOutput` with an
+  `AVMutableVideoComposition` that applies `preferredTransform` and the
+  resolved render size, so the output is upright with an identity transform.
+* Frame times are taken from the source track
+  (`sourceTrackIDForFrameTiming`); frame-rate reduction drops frames at the
+  reader output and never resamples (D-046).
 * Writer settings carry the resolved profile/level, average bitrate, 2 s
   keyframe interval, frame reordering off where the preset asks for zero
-  B-frames, and BT.709 colour properties (which is what performs HDR → SDR).
+  B-frames, and BT.709 colour properties. The composition is given the same
+  colour properties, which is what converts HDR to SDR.
+* Settings are confirmed with `AVAssetWriter.canApply` before reading starts.
+* Audio: `AVAssetReaderAudioMixOutput` to PCM and an AAC writer input, or
+  compressed samples straight through (`nil` settings on both sides).
+* Fast-start through `shouldOptimizeForNetworkUse`.
 * Remux through `AVAssetExportSession` with
-  `AVAssetExportPresetPassthrough`.
+  `AVAssetExportPresetPassthrough`, after checking that MP4 is among the
+  compatible file types.
+* Analysis through `AVURLAsset` and a Swift port of the Android box scanner
+  and codec-configuration parser, so both platforms describe a file alike.
 * Same Pigeon contract as Android, generated from the same definition file.
+* What could not be verified is listed in `handoff/IOS.md`, together with an
+  item-by-item comparison with Android.
 
 ### Web — WebCodecs in a dedicated worker (Chromium only)
 

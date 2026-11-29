@@ -13,6 +13,9 @@ const String platformLabel = String.fromEnvironment(
   defaultValue: 'web',
 );
 
+/// Whether the platform's own reader opens WebM files.
+bool get readsWebm => true;
+
 Never _unsupported(String what) =>
     throw UnsupportedError('$what is not available on the web.');
 

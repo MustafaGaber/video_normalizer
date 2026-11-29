@@ -7,12 +7,13 @@ import 'package:video_player/video_player.dart';
 
 import 'test_io.dart' as io;
 
+const String _fixtureServerOverride = String.fromEnvironment('FIXTURE_SERVER');
+
 /// Where the fixture server runs. Override with
 /// `--dart-define=FIXTURE_SERVER=http://host:port`.
-const String fixtureServer = String.fromEnvironment(
-  'FIXTURE_SERVER',
-  defaultValue: io.defaultFixtureServer,
-);
+final String fixtureServer = _fixtureServerOverride.isNotEmpty
+    ? _fixtureServerOverride
+    : io.defaultFixtureServer;
 
 /// What an output is expected to be. Used twice: for assertions made in the
 /// test with the platform's own reader, and, through the manifest, for the

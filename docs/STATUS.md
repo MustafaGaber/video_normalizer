@@ -209,3 +209,54 @@ Each run of the full suite was kept, because the failures are the useful part.
 * **A Google APIs emulator image needs more than 2 GB of RAM** to run a debug
   Flutter app under `flutter drive`; with 2 GB the low-memory killer takes the
   debug connection down.
+
+---
+
+## M2 — iOS (compile-ready) — 2026-11-29
+
+```
+Built:      Nothing was built for iOS. This machine has no macOS, no Xcode and no Swift compiler
+            for Apple platforms; the Swift sources have never been compiled or linked.
+            Dart side, with ios added to the app-facing package's platforms:
+              flutter analyze (workspace, 8 packages)            -> "No issues found!"
+              dart format --output=none --set-exit-if-changed .  -> 58 files, 0 changed
+Tested:     flutter test (video_normalizer_platform_interface)  256 passed, 0 failed, 0 skipped
+            flutter test (video_normalizer)                      67 passed, 0 failed, 0 skipped
+              The Dart logic is shared and unchanged; this says nothing about iOS.
+            Android regression after the test harness was made platform-aware:
+              smoke_test.dart on the API 34 emulator             5 passed, 0 failed; ffprobe 3 of 3
+            iOS: none of the 38 XCTests and none of the Dart integration tests was run.
+Verified:   Syntax, grammar-level only: tool/swift_syntax_scan.py (tree-sitter-swift 0.7.4) parses
+              all 20 Swift files, 4 123 lines, without a syntax error. Its three reports are the
+              valid idiom `.success(())`. This is not a compiler: it sees no type error, no
+              misspelt API, no availability problem.
+            Review: every native behaviour was compared with the Android implementation that
+              passed on the emulator; the table (29 rows) is in docs/handoff/IOS.md. Seven
+              differences are deliberate and documented: WebM is unsupported_container; no
+              lower-level fallback; HDR conversion is never reported as unsupported; the nominal
+              frame rate is approximated; capabilities carry less detail; one queue per job;
+              the partial file is named <id>.part.mp4.
+            API facts that the code relies on were read from Apple's documentation on 2026-11-29
+              (availability of load(_:), sourceTrackIDForFrameTiming, the colour properties,
+              the profile-level constants, forSharing(), the deprecations in iOS 18 and 26).
+Not tested: Everything iOS -> docs/handoff/IOS.md:
+              the build with Swift Package Manager and with CocoaPods (steps 2 and 3)
+              XCTest, 38 tests, 7 of them with the P0 fixtures (step 4)
+              the Dart integration suite on a simulator, with ffprobe on the host (step 5)
+              an iPhone: HDR recordings by eye, the Files picker, backgrounding (step 6)
+            The handoff lists nine assumptions in the order in which they are most likely to fail.
+Blocked:    Nothing new. That Swift for iOS cannot be compiled here is the environment the brief
+            describes, so it is "Not tested", not "Blocked".
+Decisions:  D-045 .. D-053. The ones a reviewer should read first:
+              D-046  frame times come from the source track; frames are dropped, never resampled
+              D-045  AVMutableVideoComposition although the iOS 26 SDK deprecates it (floor: iOS 15)
+              D-048  no lower H.264 level to fall back to on iOS
+              D-052  metadata: nothing written on transcode, forSharing() on remux, checked by
+                     validation
+Next:       M3 - Web (Chromium): capability detection, a dedicated worker with WebCodecs,
+            demux and mux through a TypeScript library (mediabunny first), Blob output,
+            Chrome integration tests with ffprobe on the host.
+```
+
+The status of the iOS implementation is **Implemented, Not tested**, and stays
+that until someone has executed `docs/handoff/IOS.md` on a Mac.

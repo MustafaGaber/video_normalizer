@@ -221,7 +221,26 @@ void main() {
   });
 
   group('P1 fixtures, Compatibility preset', () {
-    testWidgets('vp9_1080p.webm', (WidgetTester tester) async {
+    // AVFoundation does not read WebM. There, the same fixtures must fail
+    // with a typed error instead of being transcoded.
+    if (!io.readsWebm) {
+      for (final String fixture in <String>[
+        'vp9_1080p.webm',
+        'vp8_720p.webm',
+      ]) {
+        testWidgets('$fixture is refused as an unsupported container', (
+          WidgetTester tester,
+        ) async {
+          final VideoNormalizationException error = await harness
+              .runExpectingError(fixture, 'unsupported_container');
+          expect(error, isA<UnsupportedContainer>());
+        }, timeout: _long);
+      }
+    }
+
+    testWidgets('vp9_1080p.webm', skip: !io.readsWebm, (
+      WidgetTester tester,
+    ) async {
       await harness.run(
         'vp9_1080p.webm',
         const Expectation(
@@ -238,7 +257,9 @@ void main() {
       );
     }, timeout: _long);
 
-    testWidgets('vp8_720p.webm', (WidgetTester tester) async {
+    testWidgets('vp8_720p.webm', skip: !io.readsWebm, (
+      WidgetTester tester,
+    ) async {
       await harness.run(
         'vp8_720p.webm',
         const Expectation(

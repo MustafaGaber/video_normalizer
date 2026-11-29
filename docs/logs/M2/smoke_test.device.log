@@ -1,0 +1,8 @@
+﻿smoke capabilities: VideoCapabilities(android 34, media3-transformer 1.11.1, h264: true, aac: true, max 2048x2048, hdrToSdr: false, missing: [])
+  encoder c2.android.avc.encoder h264 hw=false max=2048x2048 levels={H264Profile.baseline: H264Level.level5, H264Profile.main: H264Level.level5}
+  encoder OMX.google.h264.encoder h264 hw=false max=2048x2048 levels={H264Profile.baseline: H264Level.level5, H264Profile.main: H264Level.level5}
+  encoder c2.android.aac.encoder aac hw=false max=nullxnull levels={}
+  encoder OMX.google.aac.encoder aac hw=false max=nullxnull levels={}
+smoke_1080p: transcoded in 11.909 s, 7116940 -> 2810503 bytes, warnings []
+smoke_compliant: skipped in 0.123 s, 3879483 -> 3879483 bytes, warnings []
+smoke_gps: remuxed in 1.057 s, 3879513 -> 3879886 bytes, warnings []

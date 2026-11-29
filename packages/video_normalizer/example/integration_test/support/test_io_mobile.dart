@@ -4,17 +4,24 @@ import 'dart:io';
 import 'package:video_normalizer/video_normalizer.dart';
 import 'package:video_player/video_player.dart';
 
-/// The fixture server as seen from the Android emulator: 10.0.2.2 is the
-/// development machine's loopback interface.
-const String defaultFixtureServer = 'http://10.0.2.2:8765';
+/// The fixture server as seen from the device. On the Android emulator
+/// 10.0.2.2 is the development machine's loopback interface; an iOS simulator
+/// shares the Mac's network, so it is simply localhost.
+String get defaultFixtureServer =>
+    Platform.isIOS ? 'http://localhost:8765' : 'http://10.0.2.2:8765';
+
+const String _outputLabel = String.fromEnvironment('OUTPUT_LABEL');
 
 /// The directory under test_outputs/ on the host that receives the outputs.
 /// Override with `--dart-define=OUTPUT_LABEL=<name>` to keep the results of
 /// another device or another consumer project apart.
-const String platformLabel = String.fromEnvironment(
-  'OUTPUT_LABEL',
-  defaultValue: 'android',
-);
+String get platformLabel => _outputLabel.isNotEmpty
+    ? _outputLabel
+    : (Platform.isIOS ? 'ios' : 'android');
+
+/// Whether the platform's own reader opens WebM files. AVFoundation does
+/// not; such a source must fail with `unsupported_container` there.
+bool get readsWebm => !Platform.isIOS;
 
 final HttpClient _client = HttpClient()
   ..connectionTimeout = const Duration(seconds: 10);

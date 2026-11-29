@@ -10,10 +10,16 @@ so that the outputs can be inspected with ffprobe on the host.
     PUT  /outputs/<platform>/<name>   -> saved to ./test_outputs/<platform>/<name>
     POST /log/<platform>              -> appended to ./test_outputs/<platform>/device.log
 
-The server binds to 127.0.0.1 only. The emulator reaches it as 10.0.2.2,
-which Android maps to the host's loopback interface.
+The server binds to 127.0.0.1 unless told otherwise. The Android emulator
+reaches it as 10.0.2.2, which Android maps to the host's loopback interface;
+an iOS simulator as localhost; a physical Android device through
+`adb reverse tcp:8765 tcp:8765`.
 
-    python tool/fixture_server.py [--port 8765] [--fixtures DIR] [--outputs DIR]
+A physical iPhone has no such tunnel. For that case only, `--host 0.0.0.0`
+makes the server reachable from the local network. It has no authentication
+and accepts uploads, so use it on a trusted network and stop it afterwards.
+
+    python tool/fixture_server.py [--port 8765] [--host 127.0.0.1] [--fixtures DIR] [--outputs DIR]
 """
 
 from __future__ import annotations
@@ -172,6 +178,7 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--host", default="127.0.0.1", help="the interface to bind to (default: loopback only)")
     parser.add_argument("--fixtures", type=Path, default=ROOT / "fixtures")
     parser.add_argument("--outputs", type=Path, default=ROOT / "test_outputs")
     parser.add_argument("--clean", action="store_true", help="empty the outputs directory first")
@@ -186,8 +193,8 @@ def main() -> int:
 
     Handler.fixtures = args.fixtures
     Handler.outputs = args.outputs
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"fixture_server: http://127.0.0.1:{args.port}  fixtures={args.fixtures}  outputs={args.outputs}", flush=True)
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    print(f"fixture_server: http://{args.host}:{args.port}  fixtures={args.fixtures}  outputs={args.outputs}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -747,3 +747,146 @@ bitrate minus the audio is never below the video's own.
 emulator's software encoder does not go below about 2.1 Mbps for the 720p test
 pattern whatever it is asked for, so those two outputs are still larger than
 their sources and carry `output_larger_than_source`.
+
+---
+
+## iOS implementation (M2)
+
+None of what follows has been compiled or run. Each entry says what was
+chosen and why; `handoff/IOS.md` says how to find out whether it holds.
+
+### D-045 — `AVMutableVideoComposition`, although the iOS 26 SDK deprecates it
+
+**Decision.** The reader's video composition is an `AVMutableVideoComposition`
+with one instruction and one layer instruction, built by hand.
+
+**Rejected.** `AVVideoComposition.Configuration`, the replacement the iOS 26
+SDK names; `AVMutableVideoComposition(propertiesOf:)` (deprecated in iOS 18)
+and its async successor (iOS 16).
+
+**Why.** The package's floor is iOS 15, and the replacement exists on iOS 26
+only. Building the composition by hand uses nothing newer than iOS 11. The
+price is deprecation warnings when building with a current Xcode. The same
+reasoning selects `exportAsynchronously(completionHandler:)` for the remux
+(deprecated in iOS 18; its successor entered the SDK with Xcode 16).
+
+### D-046 — Frame times come from the source track; frames are dropped, never resampled
+
+**Decision.** `sourceTrackIDForFrameTiming` is set to the video track, so the
+composition renders every source frame once, at its own presentation time.
+Frame-rate reduction happens after that, in `FrameSelector`: keep every n-th
+frame, or drop a frame that comes sooner than one frame interval of the cap
+after the last one kept.
+
+**Rejected.** Setting the composition's `frameDuration` to the target rate and
+letting AVFoundation resample.
+
+**Why.** The brief asks for dropping at the reader output while preserving
+presentation times. Resampling would give a variable-frame-rate recording a
+constant rate, duplicate or drop frames at its discretion, and make the frame
+count unpredictable, which is the one exact thing validation can check
+(D-036). The two rules are the ones Android applies, so a 60 fps recording
+loses the same frames on both platforms.
+
+### D-047 — The nominal frame rate on iOS is approximated
+
+**Decision.** `frameRate` is one over the track's `minFrameDuration`, unless
+that is within 5 % of the average frame rate, in which case the average is
+reported. `averageFrameRate` is exact: the sample count from `stsz` divided by
+the track duration, as on Android.
+
+**Rejected.** Reading the first 240 sample times as Android does (D-034).
+`AVSampleCursor` would allow it, but only from iOS 16; reading the samples
+with an `AVAssetReader` would read megabytes of media data in `inspect()`.
+
+**Why.** For a constant frame rate the shortest frame duration differs from
+the average only by timestamp jitter, and the average is the better number.
+When frames were skipped, the shortest duration is the rate the recording runs
+at otherwise, which is what "nominal" means. The 5 % line is a judgement, not
+a measurement; `h264_vfr` (30 fps nominal, 22.7 average) and the 60 fps
+fixture are on either side of it.
+
+### D-048 — No lower level to fall back to on iOS
+
+**Decision.** The writer's settings are confirmed with
+`AVAssetWriter.canApply(outputSettings:forMediaType:)` before reading starts.
+If they are refused, the job fails with `encoder_configuration_unsupported`.
+
+**Rejected.** Trying the next lower H.264 level, as Android does with a
+warning.
+
+**Why.** On Android the encoder publishes the highest level it supports, so
+"the highest supported level below the target" is a fact that can be read. On
+iOS `AVVideoProfileLevelKey` takes one of a fixed set of strings and the
+writer answers yes or no; walking down the levels would be guessing at a
+configuration nobody asked for. Every iPhone that runs iOS 15 encodes Main 3.1
+and High 4.0, so the case is theoretical; when it happens, it is reported.
+
+### D-049 — One serial queue per job, partial files named `<id>.part.mp4`
+
+**Decision.** Each job owns a serial `DispatchQueue` on which its state
+machine and the reader and writer callbacks run. The registry is guarded by a
+lock. The partial file keeps the `.mp4` extension.
+
+**Why.** Android binds every job to one looper thread because Media3 requires
+a looper. AVFoundation requires nothing of the sort, and with two jobs allowed
+at once a shared serial queue would make one job's sample pump wait for the
+other's. The guarantee that matters is unchanged: per job, nothing runs
+concurrently, so a cancellation cannot interleave with a sample being
+appended. The extension stays because `AVAssetExportSession` checks it against
+the output file type.
+
+### D-050 — What iOS reports about its encoders
+
+**Decision.** `capabilities()` reports whether an MP4 writer accepts H.264 and
+AAC settings (asked of `AVAssetWriter`), and the names of the H.264 encoders
+(from `VTCopyVideoEncoderList`). The largest picture size and the highest
+level per profile are reported as unknown. HDR to SDR conversion is reported
+as supported.
+
+**Why.** AVFoundation offers no query for the limits, and a value that cannot
+be read is null (the Dart side then skips its early check and leaves the
+decision to the writer). VideoToolbox is used for the names only, which is the
+"hardware-encoder probing" the brief allows it for. "Supported" for HDR is the
+documented behaviour of a video composition with explicit colour properties;
+it is the first thing to verify on a device.
+
+### D-051 — WebM is `unsupported_container` on iOS
+
+**Decision.** When AVFoundation cannot open a file and the box scanner
+recognises it as WebM or Matroska, the error is `unsupported_container`, not
+`invalid_input`.
+
+**Why.** "Not a video" would be untrue, and the difference matters to an app:
+the same file works on Android. This is the one input class where the two
+mobile platforms differ; the integration suite expects the typed error on iOS.
+
+### D-052 — Metadata on iOS
+
+**Decision.** A transcode writes no metadata (`AVAssetWriter.metadata` is
+empty) when location is to be stripped, and the source's metadata otherwise.
+A remux applies `AVMetadataItemFilter.forSharing()` when location is to be
+stripped. In both cases validation requires the result to contain neither
+location nor device entries.
+
+**Why.** `forSharing()` is the only filter the export session offers. Apple
+documents it as removing user-identifying items "such as location"; whether it
+also removes make, model and software is not stated. If it does not, the job
+fails with `output_validation_failed` naming `hasDeviceMetadata`, which is the
+honest outcome and is listed in the handoff as something to watch for.
+
+### D-053 — The XCTests live in the example's existing test file
+
+**Decision.** All iOS unit tests are in
+`packages/video_normalizer/example/ios/RunnerTests/RunnerTests.swift`. Fixture
+tests find their files through the environment variable `VN_FIXTURES`.
+
+**Rejected.** Several test files; a test target inside the Swift package;
+fixtures as bundle resources.
+
+**Why.** Adding files or resources to an Xcode target means editing
+`project.pbxproj`, which cannot be done reliably without Xcode. The one file
+that is already in the target needs no project change. The package itself
+depends on the Flutter framework, so `swift test` cannot build it alone. On a
+simulator a test can read the Mac's disk, so a path is enough.
+

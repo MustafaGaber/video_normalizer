@@ -3,6 +3,8 @@ description: >-
   Android implementation of the video_normalizer plugin, built on Jetpack
   Media3 Transformer. No bundled FFmpeg and no native libraries.
 version: 0.1.0
+repository: https://github.com/MustafaGaber/video_normalizer/tree/main/packages/video_normalizer_android
+issue_tracker: https://github.com/MustafaGaber/video_normalizer/issues
 
 topics:
   - video

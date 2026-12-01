@@ -51,7 +51,7 @@ CocoaPods podspec is next to it (`ios/video_normalizer_ios.podspec`).
 ## Step 1: fetch, resolve, make the fixtures
 
 ```
-git clone <repository> && cd <repository>
+git clone https://github.com/MustafaGaber/video_normalizer.git && cd video_normalizer
 flutter pub get
 tool/make_fixtures.sh                 # writes ./fixtures, about 200 MB
 ```

@@ -44,8 +44,8 @@ only), and for B1–B5 a chromedriver whose version matches the browser
 (<https://googlechromelabs.github.io/chrome-for-testing/>).
 
 ```
-git clone <repository>
-cd <repository>
+git clone https://github.com/MustafaGaber/video_normalizer.git
+cd video_normalizer
 flutter pub get
 python tool/make_fixtures.py                # creates ./fixtures (about 200 MB)
 python tool/fixture_server.py --clean       # leave running in its own terminal

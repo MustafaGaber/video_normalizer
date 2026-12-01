@@ -4,6 +4,8 @@ description: >-
   models, the decision engine, the encoder-settings resolver and the contract
   every platform implementation fulfils.
 version: 0.1.0
+repository: https://github.com/MustafaGaber/video_normalizer/tree/main/packages/video_normalizer_platform_interface
+issue_tracker: https://github.com/MustafaGaber/video_normalizer/issues
 
 topics:
   - video

@@ -4,6 +4,8 @@ description: >-
   720p30 or lower) that plays on current and older Android and iOS devices.
   Local processing only, no FFmpeg.
 version: 0.1.0
+repository: https://github.com/MustafaGaber/video_normalizer/tree/main/packages/video_normalizer
+issue_tracker: https://github.com/MustafaGaber/video_normalizer/issues
 
 topics:
   - video

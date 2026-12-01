@@ -3,6 +3,8 @@ description: >-
   iOS implementation of the video_normalizer plugin, built on AVFoundation
   (AVAssetReader and AVAssetWriter).
 version: 0.1.0
+repository: https://github.com/MustafaGaber/video_normalizer/tree/main/packages/video_normalizer_ios
+issue_tracker: https://github.com/MustafaGaber/video_normalizer/issues
 
 topics:
   - video

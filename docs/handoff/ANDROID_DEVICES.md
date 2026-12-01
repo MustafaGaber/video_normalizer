@@ -36,8 +36,8 @@ Prerequisites on the development machine: Flutter 3.50+, the Android SDK, Python
 3.9+, and ffmpeg/ffprobe (development tools only).
 
 ```
-git clone <repository>
-cd <repository>
+git clone https://github.com/MustafaGaber/video_normalizer.git
+cd video_normalizer
 flutter pub get
 python tool/make_fixtures.py                # creates ./fixtures (about 200 MB)
 ```

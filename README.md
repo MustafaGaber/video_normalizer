@@ -16,7 +16,10 @@ actually been built and tested.
 integration-tested on emulators (milestone M1). The iOS implementation is
 written but has never been compiled or run (M2): there is no Mac here. The
 web implementation is done and verified in Chrome 158 on Windows (M3); other
-browsers and machines are a handoff plan.
+browsers and machines are a handoff plan. The extensions (target size,
+presets, metadata privacy, batches) ran on the Android emulator and in Chrome
+(M4). [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) is the summary of all of
+it.
 
 ## Layout
 

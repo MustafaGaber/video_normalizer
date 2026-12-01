@@ -452,3 +452,48 @@ Findings of this milestone:
 * **Two expectations of the new tests were wrong, not the code:** a MOV with
   compliant streams is transcoded (the brief's precedence), and the tier
   below 720p is 852x480 for a 16:9 picture.
+
+---
+
+## M5 — Release preparation — 2026-12-01
+
+```
+Built:      dart pub publish --dry-run, clean tree, each of the five packages:
+              video_normalizer_platform_interface   69 KB   1 warning
+              video_normalizer_android              64 KB   1 warning
+              video_normalizer_ios                  48 KB   1 warning
+              video_normalizer_web                 218 KB   1 warning
+              video_normalizer                     148 KB   1 warning
+            The warning is the same everywhere: no "repository" or "homepage" in the pubspec.
+            The address is the owner's to give and was not invented. On a throwaway branch with a
+            placeholder URL all five ended with "Package has 0 warnings", exit code 0.
+            dart doc --dry-run, each package                      -> "Found 0 warnings and 0 errors."
+            flutter analyze                                       -> "No issues found!"
+            dart format --output=none --set-exit-if-changed .     -> 74 files, 0 changed
+Tested:     Android release build (R8) at the final code, API 34 emulator:
+              11 of 11 steps; ffprobe 6 of 6; 0 load failures or crashes; 16 KB static check passes
+            Unit tests unchanged since M4: 256 + 83 + 30 Dart, 56 Kotlin, 11 TypeScript
+Verified:   Nothing new in a browser or on a device.
+Not tested: The three Android consumer configurations (AGP 9 with built-in Kotlin, with the Kotlin
+              Gradle Plugin, with built-in Kotlin switched off) were built at M1 and not rebuilt at
+              the final commit: the project drive has 3.8 GB left. No Gradle script and no consumer
+              project changed since; two Kotlin files did, and the release build above covers them.
+            Everything listed as Not tested in M1 to M4.
+Blocked:    Nothing new. Still blocked: AGP 8 with Flutter 3.50.1; HDR tone mapping on the Android
+              emulator; flutter test --platform chrome on this machine.
+Decisions:  None new. Open, for the owner:
+              the repository URL for the five pubspecs;
+              whether iOS (never built) and the web (verified on one machine) should be listed in
+              "platforms:" of a first published version or go out as previews.
+Next:       Outside this machine: the three handoff plans, in the order given in
+            docs/FINAL_REPORT.md, section 15.
+```
+
+Written in this milestone: `CHANGELOG.md` and the five package changelogs,
+pub.dev topics, [`DEPENDENCIES.md`](DEPENDENCIES.md) (every dependency with
+its version and a licence read from its own files), and
+[`FINAL_REPORT.md`](FINAL_REPORT.md).
+
+The acceptance criterion "dart pub publish --dry-run passes for every package"
+is **not met as the tree stands** (one warning each, exit code 65) and is met
+as soon as the real repository URL is filled in.

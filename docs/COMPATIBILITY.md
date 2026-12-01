@@ -13,8 +13,8 @@ provided) · **Blocked** (attempted and stopped by something outside this
 project).
 
 This document is updated at the end of every milestone. It currently reflects
-**M4: extensions, on top of M3 (web), M2 (iOS written) and M1 (Dart core +
-Android)**. Raw output of every
+**M5: release preparation, on top of M4 (extensions), M3 (web), M2 (iOS
+written) and M1 (Dart core + Android)**. Raw output of every
 command is under `docs/logs/`.
 
 ## 1. Platforms

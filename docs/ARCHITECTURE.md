@@ -76,6 +76,7 @@ exposed, even if the Flutter engine that started the job has gone away.
 | Responsibility | Dart | Android (Kotlin) | iOS (Swift) | Web |
 |---|---|---|---|---|
 | Public facade | `VideoNormalizer` | – | – | – |
+| Batches | `VideoNormalizationBatch` | – | – | – |
 | Configuration and presets | `VideoNormalizationConfiguration`, `VideoPreset` | – | – | – |
 | Input / output abstraction | `VideoInput`, `VideoOutput` | `InputSource` | `InputSource` | `WebVideoOutput` |
 | Platform contract | `VideoNormalizerPlatform` | `HostApiImpl` | `HostApiImpl` | `VideoNormalizerWeb` |

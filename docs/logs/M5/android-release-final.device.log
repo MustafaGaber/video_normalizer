@@ -1,0 +1,13 @@
+--- release check on android sdk_phone64_x86_64-userdebug 14 UE1A.230829.036.A1 11228894 test-keys (3.14.0) ---
+capabilities: OK in 516 ms - media3-transformer 1.11.1, 4 encoders, tone mapping false
+cleanupTemporaryFiles: OK in 8 ms
+inspect: OK in 7907 ms - hevc 3840x2160 59.99880002399952 fps, aac
+transcode h264_1080p30_aac: OK in 12764 ms - transcoded 7116940 -> 2810503 bytes, h264 main L31 1280x720, 37 progress events, warnings []
+transcode android_hevc_4k60: OK in 35936 ms - transcoded 20052191 -> 2836968 bytes, h264 main L31 1280x720, 96 progress events, warnings []
+transcode h264_1080p_rotate90: OK in 13065 ms - transcoded 7116940 -> 2804322 bytes, h264 main L31 720x1280, 35 progress events, warnings []
+remux h264_720p30_aac_gps: OK in 4077 ms - remuxed 3879513 -> 3879886 bytes, h264 main L31 1280x720, 4 progress events, warnings []
+skip h264_720p30_aac_compliant: OK in 1808 ms - reasons []
+error notavideo: OK in 24 ms - invalid_input (not_a_video)
+cancel mid-transcode: OK in 35096 ms - cancelled in 86 ms
+manifest: OK in 10 ms - 6 entries
+DONE pass=11 fail=0

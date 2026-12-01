@@ -1,0 +1,14 @@
+{
+  "backend": "media3-transformer 1.11.1",
+  "platform": "android",
+  "osVersion": "34",
+  "supportsHdrToSdrToneMapping": false,
+  "maxEncodeWidth": 2048,
+  "maxEncodeHeight": 2048,
+  "encoders": [
+    "c2.android.avc.encoder (h264)",
+    "OMX.google.h264.encoder (h264)",
+    "c2.android.aac.encoder (aac)",
+    "OMX.google.aac.encoder (aac)"
+  ]
+}

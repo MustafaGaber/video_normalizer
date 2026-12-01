@@ -1,0 +1,54 @@
+dart pub publish --dry-run, clean tree at 804f567, Dart 3.14.0
+
+=== packages/video_normalizer_platform_interface   exit code 65
+Total compressed archive size: 69 KB.
+Package validation found the following potential issue:
+* It's strongly recommended to include a "homepage" or "repository" field in your pubspec.yaml
+Package has 1 warning.
+
+=== packages/video_normalizer_android   exit code 65
+Total compressed archive size: 64 KB.
+Package validation found the following potential issue:
+* It's strongly recommended to include a "homepage" or "repository" field in your pubspec.yaml
+Package has 1 warning.
+
+=== packages/video_normalizer_ios   exit code 65
+Total compressed archive size: 48 KB.
+Package validation found the following potential issue:
+* It's strongly recommended to include a "homepage" or "repository" field in your pubspec.yaml
+Package has 1 warning.
+
+=== packages/video_normalizer_web   exit code 65
+Total compressed archive size: 218 KB.
+Package validation found the following potential issue:
+* It's strongly recommended to include a "homepage" or "repository" field in your pubspec.yaml
+Package has 1 warning.
+
+=== packages/video_normalizer   exit code 65
+Total compressed archive size: 148 KB.
+Package validation found the following potential issue:
+* It's strongly recommended to include a "homepage" or "repository" field in your pubspec.yaml
+Package has 1 warning.
+
+--- The same on a throwaway branch with 'repository: https://example.com/placeholder/video_normalizer'
+    in every pubspec (a placeholder, not committed to the working branch):
+
+=== packages/video_normalizer_platform_interface   exit code 0
+Total compressed archive size: 69 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_android   exit code 0
+Total compressed archive size: 64 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_ios   exit code 0
+Total compressed archive size: 48 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_web   exit code 0
+Total compressed archive size: 218 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer   exit code 0
+Total compressed archive size: 148 KB.
+Package has 0 warnings.

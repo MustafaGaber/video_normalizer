@@ -46,7 +46,7 @@ pre-existing template (`flutter create --org com.kidgenix`).
 **Why.** It is the only organisation identifier the project owner has
 expressed.
 
-### D-004 — Minimum SDK: Dart 3.14, Flutter 3.50
+### D-004 — Minimum SDK: Dart 3.14, Flutter 3.50 (superseded by D-072 in 0.1.1)
 
 **Decision.** Every package declares `sdk: ^3.14.0` and `flutter: ">=3.50.0"`.
 
@@ -1163,3 +1163,27 @@ reported as `muxing_failed` (the container could not be completed), or as
 tier below 720p is "at most 854x480"; aspect ratio is preserved and
 dimensions are rounded down to even numbers, so a 16:9 picture becomes
 852x480, not 854x480.
+
+## After the first release
+
+### D-072 — Minimum SDK lowered to Flutter 3.47.6 / Dart 3.13 (0.1.1)
+
+**Decision.** At the owner's request the five packages declare
+`sdk: ^3.13.0` and `flutter: ">=3.47.6"` from version 0.1.1 on. No code
+changed. Supersedes D-004.
+
+**How it was decided.** D-004 refused a lower floor because no older SDK had
+been run. So Flutter 3.47.6 (which ships Dart 3.13.5) was fetched next to the
+installed 3.50.1, and the packages were analyzed, unit-tested and
+smoke-tested with it on the web and on Android before anything was
+published (`COMPATIBILITY.md`, section 2.3). The floor is the version that
+was run, not a rounder number below it.
+
+**What the floor does not promise.** The full suites were run with Flutter
+3.50.1 only. Flutter versions between 3.47.6 and 3.50.1 were not run at all;
+they are admitted by the constraint on the strength of both ends working.
+
+**Finding.** The repository's example app cannot be built for Android with
+Flutter 3.47.6, because its Gradle project was created by Flutter 3.50.1
+(AGP 9.5.3, new DSL). The plugin was therefore tested from an app created by
+Flutter 3.47.6 itself, which is also what a user of that Flutter has.

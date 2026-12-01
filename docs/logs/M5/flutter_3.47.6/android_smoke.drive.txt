@@ -1,0 +1,14 @@
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                           ٢٠٠٣٫٤s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬٥٦٤ms
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:57921/_Adg22p4N1I=/
+VMServiceFlutterDriver: Isolate found with number: 3954915514077551
+VMServiceFlutterDriver: Isolate 3954915514077551 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+VMServiceFlutterDriver: Connected to Flutter application.
+All tests passed.

@@ -29,9 +29,9 @@ command is under `docs/logs/`.
 
 | Component | Version used | Status |
 |---|---|---|
-| Flutter | 3.50.1, channel stable. Also the floor: `flutter: ">=3.50.0"` | **Built**, **Integration tested** |
-| Dart | 3.14.0 (`sdk: ^3.14.0`) | **Unit tested** (256 + 83 + 30 tests) |
-| Older Flutter or Dart | – | **Unsupported** (D-004): nothing older was installed or tried |
+| Flutter | 3.50.1, channel stable: everything in this document unless it says otherwise. The floor since 0.1.1 is `flutter: ">=3.47.6"` | 3.50.1: **Built**, **Integration tested**. 3.47.6: **Unit tested** and smoke suites **Integration tested**, section 2.3. Versions in between: **Not tested** |
+| Dart | 3.14.0; since 0.1.1 the floor is `sdk: ^3.13.0` | **Unit tested** (256 + 83 + 30 tests) with Dart 3.14.0 and with Dart 3.13.5 |
+| Flutter older than 3.47.6, Dart older than 3.13 | – | **Unsupported** (D-072): nothing older was tried |
 | JDK | JetBrains Runtime 21.0.8 runs Gradle; the plugin compiles at Java 17 source and target level | **Built** |
 | Pigeon | 30.0.4, development dependency of the platform interface only | **Built** |
 | Media3 | 1.11.1: `media3-transformer`, `media3-effect`, `media3-common` | **Integration tested** |
@@ -83,6 +83,26 @@ Build times, artifact sizes and the exact command of every build are in
 | Native libraries (`.so`) | **None.** Neither the plugin nor any Media3 1.11.1 artifact contains one |
 | Permissions | None |
 | R8 / ProGuard rules | None needed. **Integration tested**: the R8-shrunk release build passes the release check |
+
+### 2.3 The lower floor: Flutter 3.47.6 / Dart 3.13.5
+
+Version 0.1.1 lowers the minimum SDK without changing code. What was run with
+Flutter 3.47.6 (a second SDK, next to the installed 3.50.1), on 2026-12-01
+and 12-02; logs in `docs/logs/M5/flutter_3.47.6/`:
+
+| Check | Result | Status |
+|---|---|---|
+| `flutter pub get` with `sdk: ^3.13.0`, `flutter: ">=3.47.6"` | resolves; no direct dependency had to change | **Built** |
+| `flutter analyze`, `dart format --set-exit-if-changed` | no issues; 74 files, 0 changed | **Built** |
+| Unit tests | 256 + 83 + 30 passed, 0 failed | **Unit tested** |
+| Web, release build (dart2js), smoke suite in Chrome 158 | 5 of 5 tests; ffprobe 3 of 3 | **Verified on device/browser** |
+| Web, debug build (DDC), smoke suite in Chrome 158 | 5 of 5 tests; ffprobe 3 of 3 | **Verified on device/browser** |
+| Android, a fresh `flutter create` app of Flutter 3.47.6 (AGP 9.1.0, Gradle 9.3.1, Kotlin Gradle Plugin 2.4.0, built-in Kotlin off), debug, smoke suite on the API 34 emulator | 5 of 5 tests; ffprobe 3 of 3 | **Integration tested** |
+| The repository's own example app on Android | does not build with Flutter 3.47.6: its Gradle project uses AGP 9.5.3 with the new DSL, which that Flutter's Gradle plugin rejects. A property of the example, not of the plugin | **Blocked** for this example; the fresh app above is the evidence |
+| `flutter drive -d chrome` of Flutter 3.47.6 with Chrome 158 | builds, but no test starts in the browser; the built apps were opened in Chrome directly instead | **Blocked** (tooling) |
+| Full suite, extensions suite, HDR suite, release (R8) check, 16 KB check | – | **Not tested** with Flutter 3.47.6 |
+| iOS | – | **Not tested**, as with every version |
+| Flutter 3.47.7 to 3.49.x | – | **Not tested** |
 
 ## 3. Devices the implementations ran on
 

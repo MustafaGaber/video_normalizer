@@ -1,3 +1,10 @@
+## 0.1.1
+
+* Lower minimum SDK: Flutter 3.47.6 and Dart 3.13 (was Flutter 3.50 and
+  Dart 3.14). No code change. Analysis, all unit tests and the smoke suite
+  (Chrome, and an Android emulator from a fresh Flutter 3.47.6 app) were run
+  with Flutter 3.47.6; the full suites were run with Flutter 3.50.1 only.
+
 ## 0.1.0
 
 First development version.

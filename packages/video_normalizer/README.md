@@ -27,8 +27,12 @@ dependencies:
 
 No permissions, no Gradle or Podfile edits, no native libraries.
 
-Requirements: Flutter 3.50 / Dart 3.14 or newer. On Android that means AGP 9.1.1+
-and Gradle 9.3.1+, which are Flutter 3.50's own minimums.
+Requirements: Flutter 3.47.6 / Dart 3.13 or newer. On Android the plugin is
+built with whatever Gradle set-up your Flutter version creates: AGP 9.1.0,
+Gradle 9.3.1 and the Kotlin Gradle Plugin 2.4.0 with Flutter 3.47.6; AGP 9.1.1
+or newer with Flutter 3.50. Everything in this README was tested with Flutter
+3.50.1; with Flutter 3.47.6 only the analysis, the unit tests and a smoke
+suite were run (see [`docs/COMPATIBILITY.md`](../../docs/COMPATIBILITY.md)).
 
 ## Use
 

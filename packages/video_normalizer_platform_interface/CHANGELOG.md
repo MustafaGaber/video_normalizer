@@ -1,3 +1,8 @@
+## 0.1.1
+
+* Lower minimum SDK: Flutter 3.47.6 and Dart 3.13 (was Flutter 3.50 and
+  Dart 3.14). No code change; the 256 unit tests pass with both.
+
 ## 0.1.0
 
 First development version.

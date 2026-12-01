@@ -1,0 +1,6 @@
+smoke capabilities: VideoCapabilities(web Chromium 158, webcodecs (mediabunny 1.66.5), h264: true, aac: true, max 1920x1080, hdrToSdr: true, missing: [])
+  encoder WebCodecs VideoEncoder h264 hw=true max=1920x1080 levels={H264Profile.baseline: H264Level.level4, H264Profile.main: H264Level.level4, H264Profile.high: H264Level.level4}
+  encoder WebCodecs AudioEncoder aac hw=null max=nullxnull levels={}
+smoke_1080p: transcoded in 2.078 s, 7116940 -> 2767944 bytes, warnings [h264_level_declaration_corrected]
+smoke_compliant: skipped in 0.051 s, 3879483 -> 3879483 bytes, warnings []
+smoke_gps: remuxed in 0.208 s, 3879513 -> 3873680 bytes, warnings []

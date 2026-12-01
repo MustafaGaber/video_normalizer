@@ -3,7 +3,7 @@ description: Workspace root for the video_normalizer federated plugin. Not publi
 publish_to: none
 
 environment:
-  sdk: ^3.14.0
+  sdk: ^3.13.0
 
 # Pub workspace: one resolution and one lockfile for every package below.
 # https://dart.dev/tools/pub/workspaces

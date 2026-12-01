@@ -95,6 +95,13 @@ environment variables, no existing AVD, and no existing cache was touched.
 | npm packages of the worker: mediabunny 1.66.5, esbuild 0.28.2, typescript 7.0.2 and their dependencies | `packages/video_normalizer_web/worker/node_modules` (ignored by git) | Building and testing the worker; development only |
 | Swift 6.4.3 toolchain for Windows | installed with winget for the M2 addendum (`swiftc -parse`) and **uninstalled again** the same day | A real Swift parser for the iOS sources. Empty folders remain under `%LOCALAPPDATA%\Programs\Swift` |
 
+For version 0.1.1 a second Flutter SDK, 3.47.6 (Dart 3.13.5), was fetched
+with `git clone --branch 3.47.6` into `C:\Users\HP\.vn_tools\flutter_3.47.6`,
+used for the checks of `COMPATIBILITY.md` section 2.3, and deleted again
+together with the test app and the working copy next to it. The installed
+Flutter 3.50.1 was not touched. Building with that SDK left Gradle 9.3.1 in
+the Gradle wrapper cache.
+
 Nothing else was installed, and no system setting was changed. Firefox 161.0
 (`C:\Program Files\Mozilla Firefox`) was already on the machine.
 

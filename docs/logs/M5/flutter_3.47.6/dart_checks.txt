@@ -1,0 +1,24 @@
+$ flutter --version
+Flutter 3.47.6 • channel [user-branch] • https://github.com/flutter/flutter.git
+Framework • revision 5fc346839b (9 weeks ago) • 2026-09-30 15:02:49 -0700
+Engine • hash b8c8d3d8d5d0095127057f8a29ca8cc53da2167c (revision 692136cb65) (2 months ago) • 2026-09-30 00:56:59.000Z
+Tools • Dart 3.13.5 • DevTools 2.60.0
+
+$ flutter pub get
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+$ flutter analyze
+No issues found! (ran in 73.8s)
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 74 files (0 changed) in 0.59 seconds.
+
+$ flutter test   (packages/video_normalizer_platform_interface)
+passed 256, failed 0, skipped 0
+
+$ flutter test   (packages/video_normalizer)
+passed 83, failed 0, skipped 0
+
+$ flutter test   (packages/video_normalizer_web)
+passed 30, failed 0, skipped 0

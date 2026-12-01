@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'video_normalizer_ios'
-  s.version          = '0.1.0'
+  s.version          = '0.1.1'
   s.summary          = 'iOS implementation of the video_normalizer Flutter plugin.'
   s.description      = <<-DESC
 Normalizes videos into a standard H.264 + AAC-LC MP4 with AVAssetReader and

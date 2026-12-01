@@ -321,7 +321,7 @@ The full matrix is [`COMPATIBILITY.md`](COMPATIBILITY.md). In brief:
 
 | | Minimum | Toolchain used | Run on |
 |---|---|---|---|
-| Flutter / Dart | 3.50.0 / 3.14.0 | 3.50.1 / 3.14.0 | – |
+| Flutter / Dart | 3.47.6 / 3.13 since 0.1.1 (3.50.0 / 3.14.0 in 0.1.0) | 3.50.1 / 3.14.0 for everything; 3.47.6 / 3.13.5 for analysis, unit tests and smoke suites | – |
 | Android | API 24 | AGP 9.3.1 to 9.5.3, Gradle 9.5.0 to 9.6.0, JDK 21, Media3 1.11.1, `compileSdk` 36 | emulators: API 34, API 35 (16 KB). API 24 to 33: **Not tested** |
 | iOS | 15.0 | Swift tools 5.9; Xcode: none here | nothing |
 | Web | a browser with the features of `WEB_BROWSERS.md` section 2 | Chrome 158, Edge 158, Firefox 161; mediabunny 1.66.5 | Chrome 158 and Edge 158 on Windows 11 |
@@ -347,7 +347,8 @@ with a hardware decoder in Chrome), VP8, VP9; AAC, PCM, Opus, Vorbis, AAC 5.1.
   re-encoded (up to 29 ms; within tolerance).
 * Jobs live in the app's process: no foreground service, no wake lock.
 * Sources of 30 minutes or 2 GB were never run, on any platform.
-* AGP 8 and Flutter older than 3.50 are **Unsupported**.
+* AGP 8 and Flutter older than 3.47.6 are **Unsupported**. With Flutter 3.47.6 only the
+  analysis, the unit tests and the smoke suites were run.
 
 ## 13. Dependencies and licences
 
@@ -418,3 +419,13 @@ In order of what it would change most:
 6. Decide whether iOS and the web should stay listed in `platforms:` of a
    first published version, or be published as previews: one is unverified,
    the other verified on one machine.
+
+## 16. After the report: version 0.1.1
+
+Added on 2026-12-02. Version 0.1.1 lowers the minimum SDK to Flutter 3.47.6
+and Dart 3.13, at the owner's request, with no code change. Before it was
+published, the packages were analyzed, unit-tested (256 + 83 + 30 passed) and
+smoke-tested with Flutter 3.47.6 in Chrome (debug and release builds) and on
+the Android emulator from an app created by that Flutter version. The table
+is in [`COMPATIBILITY.md`](COMPATIBILITY.md), section 2.3; the decision is
+D-072. Everything else in this report was measured with Flutter 3.50.1.

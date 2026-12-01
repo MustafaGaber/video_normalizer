@@ -1,3 +1,10 @@
+## 0.1.1
+
+* Lower minimum SDK: Flutter 3.47.6 and Dart 3.13 (was Flutter 3.50 and
+  Dart 3.14). No code change. Built and smoke-tested on an emulator from an
+  app created with Flutter 3.47.6 (AGP 9.1.0, Gradle 9.3.1, Kotlin Gradle
+  Plugin 2.4.0).
+
 ## 0.1.0
 
 First development version.

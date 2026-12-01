@@ -4,8 +4,8 @@ publish_to: none
 version: 0.1.0+1
 
 environment:
-  sdk: ^3.14.0
-  flutter: ">=3.50.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.6"
 
 resolution: workspace
 
@@ -14,7 +14,7 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
-  video_normalizer: ^0.1.0
+  video_normalizer: ^0.1.1
   video_player: ^2.14.1
   web: ^1.1.0
 
@@ -27,8 +27,8 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   # Only the web-only integration suite reaches below the public API.
-  video_normalizer_platform_interface: ^0.1.0
-  video_normalizer_web: ^0.1.0
+  video_normalizer_platform_interface: ^0.1.1
+  video_normalizer_web: ^0.1.1
 
 flutter:
   uses-material-design: true

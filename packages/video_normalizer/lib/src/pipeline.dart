@@ -163,20 +163,28 @@ class NormalizationPipeline {
       );
     }
 
+    // Jobs reach the engine in the order in which normalize() was called,
+    // however long each source took to analyze.
+    await task.turn;
     task.throwIfCancelled();
-    task.engineJobStarted = true;
-    final EngineJobResult engineResult = await platform.runJob(
-      EngineJob(
-        requestId: id,
-        input: request.input,
-        action: decision.action,
-        sourceInfo: info,
-        settings: settings,
-        stripLocationMetadata:
-            request.metadataPolicy == MetadataPolicy.stripLocation,
-        destination: request.destination,
+    final Future<EngineJobResult> running = Future<EngineJobResult>.sync(
+      () => platform.runJob(
+        EngineJob(
+          requestId: id,
+          input: request.input,
+          action: decision.action,
+          sourceInfo: info,
+          settings: settings,
+          stripLocationMetadata:
+              request.metadataPolicy == MetadataPolicy.stripLocation,
+          destination: request.destination,
+        ),
       ),
     );
+    // runJob() has taken its place in the engine's queue by the time it
+    // returns its future.
+    task.markHandedOver();
+    final EngineJobResult engineResult = await running;
 
     // A cancellation that arrived while the engine was finishing still wins:
     // after cancel() the caller must not be handed a result.

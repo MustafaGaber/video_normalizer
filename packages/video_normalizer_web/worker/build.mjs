@@ -1,7 +1,7 @@
 // Bundles the worker into ../assets/video_normalizer_worker.js.
 // Run with `npm run build` after changing anything under src/.
 import { build } from 'esbuild';
-import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 const outfile = '../assets/video_normalizer_worker.js';
 const mediabunny = JSON.parse(readFileSync('node_modules/mediabunny/package.json', 'utf8'));
@@ -24,5 +24,4 @@ await build({
   },
 });
 const size = statSync(outfile).size;
-writeFileSync('../assets/video_normalizer_worker.size.txt', `${size} bytes, mediabunny ${mediabunny.version}\n`);
 console.log(`${outfile}: ${size} bytes (mediabunny ${mediabunny.version})`);

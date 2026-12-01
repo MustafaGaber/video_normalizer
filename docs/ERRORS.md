@@ -109,6 +109,7 @@ nothing is ever substituted silently:
 | Code | Meaning |
 |---|---|
 | `encoder_level_lowered` | The encoder does not support the requested H.264 level; its highest lower level was used |
+| `h264_level_declaration_corrected` | Web: the browser's encoder declared a higher H.264 level than requested; the stream was checked against the requested level's limits and its declaration set to that level (D-058) |
 | `rotation_metadata_used` | The encoder rejected the upright portrait size; the video was encoded in landscape with rotation metadata and still plays upright |
 | `hdr_not_tone_mapped` | HDR was encoded without tone mapping because `HdrFallback.passThrough` was requested and no tone-mapping path exists |
 | `downscaled_for_target_size` | The resolution was lowered by one tier to reach the target size |

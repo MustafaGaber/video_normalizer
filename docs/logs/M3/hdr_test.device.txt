@@ -1,0 +1,9 @@
+﻿--- HDR run started: tone mapping true (HDR frames are drawn to an sRGB canvas; the browser converts them. The conversion is not tunable.) ---
+iphone_hevc_hdr_portrait: source hevc main10 10-bit hlg
+iphone_hevc_hdr_portrait: transcoded in 3.425 s, 6079932 -> 2883704 bytes, warnings [h264_level_declaration_corrected]
+iphone_hevc_hdr_portrait: tone-mapped to SDR
+vp9_hlg_10bit: source vp9 profile2 10-bit hlg
+vp9_hlg_10bit: transcoded in 2.905 s, 2300545 -> 2301171 bytes, warnings [h264_level_declaration_corrected]
+vp9_hlg_10bit: tone-mapped to SDR
+--- HDR run finished ---
+

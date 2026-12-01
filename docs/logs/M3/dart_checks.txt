@@ -1,0 +1,18 @@
+$ flutter analyze   (workspace)
+Analyzing clipshrink...                                         
+No issues found! (ran in 3.2s)
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 71 files (0 changed) in 0.52 seconds.
+
+$ flutter test   (packages/video_normalizer_platform_interface)
+00:00 +256: All tests passed!
+passed 256, failed 0, skipped 0
+
+$ flutter test   (packages/video_normalizer)
+00:00 +70: All tests passed!
+passed 70, failed 0, skipped 0
+
+$ flutter test   (packages/video_normalizer_web)
+00:00 +30: All tests passed!
+passed 30, failed 0, skipped 0

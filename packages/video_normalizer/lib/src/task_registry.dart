@@ -24,6 +24,8 @@ class NormalizationTask {
   final VideoNormalizationRequest request;
 
   final Completer<void> _finished = Completer<void>();
+  final Completer<void> _handedOver = Completer<void>();
+  Future<void> _predecessors = Future<void>.value();
 
   /// Whether `cancel()` was called for this task.
   bool cancelRequested = false;
@@ -41,6 +43,23 @@ class NormalizationTask {
   /// Whether the task has finished.
   bool get isFinished => _finished.isCompleted;
 
+  /// Completes when every request that was submitted before this one has
+  /// been handed to the platform engine, or has finished without needing it.
+  ///
+  /// Requests are analyzed concurrently, and analysis takes a different time
+  /// for each source. Waiting here keeps the engine's queue in the order in
+  /// which `normalize()` was called.
+  Future<void> get turn => _predecessors;
+
+  /// Records that this request's job was passed to the engine, so that the
+  /// requests submitted after it may follow.
+  void markHandedOver() {
+    engineJobStarted = true;
+    if (!_handedOver.isCompleted) {
+      _handedOver.complete();
+    }
+  }
+
   /// Throws [NormalizationCancelled] when cancellation was requested.
   void throwIfCancelled() {
     if (cancelRequested) {
@@ -53,6 +72,11 @@ class NormalizationTask {
   }
 
   void _finish() {
+    // A request that ends without a job (skipped, failed, analyze-only,
+    // cancelled early) must not hold back the ones behind it.
+    if (!_handedOver.isCompleted) {
+      _handedOver.complete();
+    }
     if (!_finished.isCompleted) {
       _finished.complete();
     }
@@ -66,6 +90,7 @@ class NormalizationTask {
 /// cancellation was requested, and when a request has fully settled.
 class TaskRegistry {
   final Map<String, NormalizationTask> _tasks = <String, NormalizationTask>{};
+  Future<void> _lastHandedOver = Future<void>.value();
 
   /// The ids of all active requests.
   List<String> get activeIds => List<String>.unmodifiable(_tasks.keys);
@@ -84,7 +109,9 @@ class TaskRegistry {
         'Request ids must be unique among active requests.',
       );
     }
-    final NormalizationTask task = NormalizationTask(request);
+    final NormalizationTask task = NormalizationTask(request)
+      .._predecessors = _lastHandedOver;
+    _lastHandedOver = task._handedOver.future;
     _tasks[request.id] = task;
     return task;
   }

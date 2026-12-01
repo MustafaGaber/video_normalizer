@@ -13,7 +13,7 @@ the file once, on the device that recorded it, so that every viewer can play it.
 |---|---|---|
 | Android 7.0+ (API 24) | Jetpack Media3 Transformer | Integration tested on emulators (API 34; the release build also on API 35 with 16 KB pages). Not tested on physical devices |
 | iOS 15+ | AVFoundation (`AVAssetReader` / `AVAssetWriter`) | Implemented, **never compiled or run**: see below |
-| Web, Chromium-based browsers | WebCodecs in a dedicated worker | Not available yet |
+| Web, Chromium-based browsers | WebCodecs in a dedicated Web Worker | Verified in Chrome 158 on Windows 11 (all suites) and Edge 158 (smoke suite). Other browsers, systems and phones: not tested. A browser that lacks a required feature is refused up front (verified with Firefox 161) |
 
 Read [`docs/COMPATIBILITY.md`](../../docs/COMPATIBILITY.md) for exactly what
 was built and tested, on what, and what was not.
@@ -189,9 +189,20 @@ until someone has executed [`docs/handoff/IOS.md`](../../docs/handoff/IOS.md)
 on a Mac; expect the first build to need small fixes. WebM sources fail with
 `unsupported_container` there, because AVFoundation does not read them.
 
-**Web.** Not available yet. `normalize()`, `inspect()` and `capabilities()`
-currently fail with an `InternalError` that says no implementation is
-registered.
+**Web.** WebCodecs in a dedicated Web Worker; no FFmpeg, no WebAssembly, no
+server. The input is a `Blob` or `File` (`VideoInput.blob`,
+`VideoInput.webFile`), the output a `Blob` (`result.output!.blob`), with
+`objectUrl()`, `download(fileName)` and `release()`. The page must be served
+over HTTPS (or from `localhost`). A browser that lacks a required feature
+gets `BrowserCapabilityError` before anything is read; `error.missing` says
+what. In practice that means Chromium-based browsers on systems with an
+H.264 and an AAC encoder: Firefox on Windows, for one, has no AAC encoder and
+is refused. HEVC sources need a hardware HEVC decoder. The largest output is
+1920x1080, and a `destination` path is not accepted. Everything was verified
+on one Windows machine; read
+[`docs/WEB_BROWSERS.md`](../../docs/WEB_BROWSERS.md) before relying on it,
+and [`docs/handoff/BROWSERS.md`](../../docs/handoff/BROWSERS.md) for the test
+plan for other browsers. The worker script adds about 585 kB to the app.
 
 ## License
 

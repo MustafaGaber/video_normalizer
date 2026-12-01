@@ -1,0 +1,12 @@
+$ flutter build web   (packages/video_normalizer/example, release)
+Use --no-wasm-dry-run to disable these warnings.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 1552 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib\main.dart for the Web...                             ٥٥٫٨s
+√ Built build\web
+
+$ ls -l build/web/assets/packages/video_normalizer_web/assets/
+total 572
+-rw-r--r-- 1 HP 197121 584988 Dec  1 07:39 video_normalizer_worker.js
+
+main.dart.js: 2435231 bytes
+the worker in the build is byte-identical to the package asset

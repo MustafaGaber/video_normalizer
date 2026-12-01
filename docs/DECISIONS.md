@@ -890,3 +890,207 @@ that is already in the target needs no project change. The package itself
 depends on the Flutter framework, so `swift test` cannot build it alone. On a
 simulator a test can read the Mac's disk, so a path is enough.
 
+## Web implementation (M3)
+
+### D-054 — mediabunny reads and writes the containers
+
+**Decision.** The worker uses mediabunny 1.66.5 (MPL-2.0) to demux MP4, MOV,
+WebM and Matroska and to mux MP4. The version is pinned exactly in
+`worker/package.json` and `package-lock.json`; the bundle is checked in.
+
+**Rejected.** mp4box.js with mp4-muxer: mp4box.js reads ISO files only, so
+WebM sources would need a third library, and mp4-muxer's own README points to
+mediabunny as its successor. Writing a demuxer and a muxer by hand.
+
+**Why.** One maintained library (last release 2026-11-26, three days before
+this evaluation) covers every container the fixtures use, reads a `Blob` in
+slices, and writes through a stream target. MPL-2.0 is a file-level copyleft:
+shipping the unmodified library inside a bundle is allowed, with a notice and
+a pointer to its source (`THIRD_PARTY_NOTICES.md`). The bundle is 584 988
+bytes, of which the package's own code is a small part; rebuilding it from a
+clean `npm ci` gave the identical file (same SHA-256).
+
+### D-055 — The package drives `VideoEncoder` itself
+
+**Decision.** Decoding goes through mediabunny's `VideoSampleSink`; encoding
+uses a `VideoEncoder` that the worker creates and configures, whose chunks
+are handed to mediabunny's `EncodedVideoPacketSource`. Audio encoding uses
+mediabunny's `AudioSampleSource`.
+
+**Rejected.** mediabunny's `Conversion` and its `VideoSampleSource`.
+
+**Why.** The brief fixes the encoder configuration, including an explicit
+`framerate`. `VideoSampleSource` takes the frame rate only from the output
+track's `frameRate` metadata, and that field also snaps every timestamp to a
+grid, which would change the timing of variable-frame-rate sources. Owning
+the encoder gives the exact configuration (it is reported back and asserted
+in the Chrome tests), the same object for `isConfigSupported()` and
+`configure()`, and exact counts of frames created and closed. Exact
+timestamps survive the encoder's microsecond rounding through a table keyed
+by the rounded value.
+
+### D-056 — One worker per request, terminated afterwards
+
+**Decision.** `inspect()` and every job start their own worker and terminate
+it when the answer has arrived, on failure, and on cancellation. Cancelling
+first asks the worker to stop (at most two seconds) and then terminates it.
+
+**Rejected.** One long-lived worker for all requests.
+
+**Why.** Termination is the one operation that is certain to release every
+decoder, encoder, frame and buffer, whatever state the job was in. It makes
+"no leak across jobs" true by construction, and a second concurrent job needs
+no shared state. The cost is loading the script again, which the browser
+serves from its cache. The output is a `Blob`; it lives in the browser's blob
+storage and stays valid after its worker is gone.
+
+### D-057 — The output is assembled as a Blob; the index is moved by recomposition
+
+**Decision.** The muxer writes with `fastStart: false` (media first, index
+last) into a stream target in chunks of 4 MiB. Each chunk becomes a `Blob`
+at once. When the muxer has finished, the index is read, its chunk offsets
+are shifted, and the output is composed as `[ftyp][moov][mdat]` from slices.
+
+**Rejected.** mediabunny's `fastStart: 'in-memory'`, which keeps all encoded
+media in the worker's heap until the end; `'reserve'`, which needs the packet
+counts in advance and leaves padding; a fragmented MP4, which older players
+handle less well.
+
+**Why.** Slicing and concatenating Blobs copies nothing, so moving the index
+costs only the index. The media never sits in the JavaScript heap as a whole.
+The layout is the one Android produces. Limit: chunk offsets stay 32-bit, so
+an output above 4 GiB fails with `muxing_failed` rather than being written
+wrongly.
+
+### D-058 — A level the encoder over-declares is corrected after verification
+
+**Finding.** On this machine Chrome 158's hardware H.264 encoder declares
+Level 4.1 in the SPS whatever was requested (asked for `avc1.4D001F`, also at
+426x240), while `decoderConfig.codec` repeats the requested string. Chrome's
+software encoder declares the requested level.
+
+**Decision.** The worker parses the SPS of the first encoded chunk. When the
+declared level is higher than the requested one, it checks the stream against
+the requested level's limits from Table A-1: frame size, macroblocks per
+second at the configured frame rate, bitrate, and the decoded picture buffer
+(`max_num_ref_frames`, and `max_dec_frame_buffering` when the VUI has it).
+If all hold, `level_idc` is set to the requested level in the `avcC` record
+and in any in-band SPS, and the result carries the warning
+`h264_level_declaration_corrected`. If one does not hold, the job fails with
+`encoder_configuration_unsupported`.
+
+**Rejected.** Failing validation on such machines, which would make the web
+implementation unusable on common hardware. Forcing the software encoder,
+which contradicts the configuration the brief fixes and is slower. Leaving
+4.1 in the stream, which breaks the output specification and makes decoders
+that trust the declaration refuse a stream they could play.
+
+**Why.** `level_idc` is a statement about limits, one byte at a fixed
+position, not part of the coded pictures. Correcting it to a level whose
+limits the stream demonstrably meets makes the statement true. Nothing is
+substituted silently: the check is explicit and the result says so.
+
+### D-059 — Colour on the web
+
+**Findings.** The H.264 streams Chrome's encoders produce carry no colour
+description in the SPS; players read the MP4 `colr` box, which the muxer
+writes from the encoder's metadata. A frame made from a canvas is tagged
+sRGB there (`iec61966-2-1`). Measured against the source with ffmpeg, the
+encoder converts RGB to Y'CbCr with the BT.709 matrix in limited range
+(RGB PSNR 30.1 dB assuming BT.709, 22.5 dB assuming BT.601, for a 2.5 Mbit/s
+encode of a test pattern).
+
+**Decision.** A decoded frame goes to the encoder untouched only when it is
+upright, of the output size, and tagged BT.709 limited range. Every other
+frame is drawn to an `OffscreenCanvas`, where the browser converts it to
+sRGB. The output's colour description is always written as BT.709 primaries,
+transfer and matrix, limited range.
+
+**Why.** Both paths deliver BT.709 pixels, so one description is true for
+both. sRGB and BT.709 share primaries; their transfer curves differ slightly,
+and tagging canvas output as BT.709 is the common practice (it is what
+players assume for untagged HD video). Sending SD BT.601 or full-range
+sources through the canvas costs speed and keeps the colours right.
+
+### D-060 — HDR on the web goes through the canvas
+
+**Decision.** HDR sources are always drawn to the sRGB canvas, and
+`supportsHdrToSdrToneMapping` is true wherever `OffscreenCanvas` exists.
+
+**Why.** Chrome converts HDR video frames when it draws them to an SDR
+canvas. This is the only conversion a browser offers without a hand-written
+shader. Verified here: the outputs of an HEVC Main10 HLG and a VP9 Profile 2
+HLG source are 8-bit, tagged BT.709, and validate. Not verified: how the
+picture looks. The conversion cannot be tuned, and a browser may clip rather
+than tone-map highlights.
+
+### D-061 — Capabilities are detected by feature; nothing above 1080p is probed
+
+**Decision.** A browser is refused for what it lacks, never for its name.
+`isChromium` is reported for information. Encoder limits are probed at
+1920x1080 (Level 4) and 1280x720 (Level 3.1) per profile.
+
+**Finding.** Asking Chrome 158 on Windows `VideoEncoder.isConfigSupported()`
+for 3840x2160 from inside a Flutter page froze the page for minutes
+(chromedriver: "Timed out receiving message from renderer"); the same query
+from a plain page answers in 0.2 s.
+
+**Why.** User-agent sniffing breaks with every browser release, and the
+brief's own list of requirements is a list of features. A browser that has
+all of them but was never tested still has its output validated before it is
+returned. The 4K query is not needed by any preset, so it is not made; the
+reported maximum of the web implementation is therefore 1920x1080.
+
+### D-062 — Metadata on the web
+
+**Decision.** The web implementation writes no descriptive metadata at all,
+for transcodes and remuxes alike, whatever the `MetadataPolicy`.
+
+**Why.** The muxer starts from an empty file; nothing is carried over unless
+it is copied on purpose. Location and device entries are therefore absent by
+construction, and validation still checks. With `MetadataPolicy.preserve`
+"whatever the engine carries over" is nothing on this platform, which is
+documented.
+
+### D-063 — What the web implementation does about audio
+
+**Findings.** Chrome 158 on Windows encodes AAC-LC at 44.1 and 48 kHz only,
+with 1, 2 or 6 channels, at 96, 128, 160 or 192 kbit/s. It decodes AAC (LC,
+HE, HE v2), Opus, Vorbis, MP3, FLAC and PCM, and not AC-3, E-AC-3, AMR or
+ALAC.
+
+**Decision.** The audio plan of the shared resolver (44.1 or 48 kHz, mono at
+96 kbit/s or stereo at 128 or 160) is used unchanged; all its combinations
+are among those the encoder accepts. The worker confirms the exact
+configuration with `AudioEncoder.isConfigSupported()` before decoding; a
+custom configuration outside the encoder's set fails with
+`encoder_configuration_unsupported`. A source whose audio the browser cannot
+decode fails with `unsupported_audio_codec`. A browser without an AAC encoder
+is refused up front with `browser_capability_missing`.
+
+**Rejected.** mediabunny's optional AAC encoder package: it is FFmpeg's
+encoder compiled to WebAssembly, which the brief excludes.
+
+### D-064 — Time on the web
+
+**Decision.** The output starts at the earliest presented sample of the
+tracks that are used; samples with negative timestamps are not presented and
+are left out. The reported duration is the end of the last sample minus that
+start. Kept frames keep their exact timestamps. A frame kept by decimation
+gets the duration of the frames it stands for. Capping admits frames on a
+grid of 1/cap with two milliseconds of slack for rounded container
+timestamps, so the long-run rate never exceeds the cap.
+
+### D-065 — How the web implementation is tested
+
+**Decision.** Three layers. The worker's pure modules: `node --test`
+(TypeScript, no browser). The Dart package: `flutter test` on the VM for the
+pure parts and `flutter test --platform chrome` for the parts that need a
+browser. End to end: the example app's integration suite under
+`flutter drive -d chrome --headless` with chromedriver, the same fixture
+server and the same ffprobe validation on the host as for Android.
+
+**Why headless.** It is `flutter drive`'s default for browsers, needs no
+desktop session, and headless Chrome 158 uses the same GPU process: the
+hardware encoder and the hardware HEVC decoder were both available in it. A
+visible window was not tested.

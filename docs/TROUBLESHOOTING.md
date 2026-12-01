@@ -177,3 +177,78 @@ were seen on the emulator:
 
 If size matters more than uniformity, compare `result.statistics.outputSize`
 with `sourceSize` and upload the source instead.
+
+## Web: the page freezes during the capability check
+
+**Symptom.** A Flutter page stops responding; under `flutter drive`
+chromedriver reports "Timed out receiving message from renderer: 300.000".
+
+**Cause.** `VideoEncoder.isConfigSupported()` for a 3840x2160 H.264
+configuration, asked from inside a Flutter page in Chrome 158 on Windows. The
+same query answers in 0.2 s on a plain page.
+
+**Fix.** The plugin does not ask about anything above 1920x1080 (D-061). If
+you add your own probes, keep them at or below that.
+
+## Web: `RangeError: max must be in range 0 < max ≤ 2^32, was 0`
+
+**Cause.** `1 << 32` is 0 when Dart is compiled to JavaScript, where shifts
+are 32-bit. It was in the request-id generator (`Random().nextInt(1 << 32)`)
+and only showed up in the first browser run. Fixed in M3 with a literal.
+Shared code that shifts by 32 or more needs the same care.
+
+## Web: `flutter test --platform chrome` never starts a test
+
+**Symptom.** "Test suite ... timed out after 3 minutes (stalled CanvasKit
+WASM fetch or unresponsive browser)", with the diagnosis "Iframe JS Execution
+Stalled", for every test file of every package, also with `--wasm`.
+
+**Cause.** Not found. It is specific to this machine's combination of
+Flutter 3.50.1 and Chrome 158; the same Chrome runs `flutter drive` suites.
+
+**Workaround.** Tests that need a browser are in the example's
+`integration_test/web_unit_test.dart` and run under `flutter drive`. Pure
+Dart tests run on the VM with `flutter test`.
+
+## Web: jobs start in a different order than they were submitted
+
+Fixed in M3. `normalize()` analyzes sources concurrently, and on the web each
+analysis runs in its own worker and takes a different time, so jobs reached
+the queue in the order their analyses finished. The shared layer now hands
+jobs to the engine in submission order on every platform
+(`NormalizationTask.turn`).
+
+## Web: the output says Level 4.1 although 3.1 was requested
+
+It no longer does; see D-058. The hardware H.264 encoder Chrome uses on some
+machines declares a level of its own choosing. The worker verifies the
+stream against the requested level and corrects the declaration; the result
+carries the warning `h264_level_declaration_corrected`. If the stream does
+not fit, the job fails with `encoder_configuration_unsupported` and says
+which limit was exceeded.
+
+## Web: `browser_capability_missing` in a browser that has WebCodecs
+
+Having the WebCodecs classes is not enough: the browser must also have the
+encoders. Firefox 161 on Windows has `VideoEncoder` and `AudioEncoder` and an
+H.264 encoder, and no AAC encoder; `error.missing` then says
+`AudioEncoder support for AAC-LC (mp4a.40.2)`. Chrome on Linux is expected
+to behave the same way. Offer the user the original file, or another
+browser.
+
+## Web: Chrome's memory grows from job to job
+
+Measured with `tool/web_soak.mjs`: the browser process grows by about the
+size of one output per job, and falls back after a garbage collection. A
+`Blob` that was released is freed when the page's collector runs; there is
+no API to free it at once. Call `release()` as soon as the upload is done,
+and do not keep `VideoNormalizationResult` objects around.
+
+## Web: `flutter drive` cannot start Edge
+
+With msedgedriver and `--browser-name=edge`: "session not created: No
+matching capabilities found". With chromedriver and
+`--chrome-binary=...\msedge.exe`: "unrecognized Chrome version: Edg/158".
+Build the test as an app (`flutter build web --profile -t
+integration_test/<file>`), serve `build/web`, open it in Edge and read the
+test report in the console; see `handoff/BROWSERS.md`.

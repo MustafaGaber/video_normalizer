@@ -1,0 +1,1 @@
+﻿Chrome memory, 15 samples: total working set median 749 MB, peak 767 MB; largest single process peak 190 MB

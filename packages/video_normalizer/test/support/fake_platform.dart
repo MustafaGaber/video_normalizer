@@ -41,6 +41,11 @@ class FakePlatform extends VideoNormalizerPlatform {
   /// When set, [inspect] waits for it before answering.
   Completer<void>? inspectGate;
 
+  /// Per-input gates: [inspect] of that input waits for its gate, so a test
+  /// can let analyses finish in any order.
+  final Map<String, Completer<void>> inspectGateByInput =
+      <String, Completer<void>>{};
+
   /// When true, a job completes as soon as it is run. When false, the test
   /// completes it with [completeJob] or [failJob].
   bool autoCompleteJobs = true;
@@ -73,6 +78,10 @@ class FakePlatform extends VideoNormalizerPlatform {
     final Completer<void>? gate = inspectGate;
     if (gate != null) {
       await gate.future;
+    }
+    final Completer<void>? ownGate = inspectGateByInput[input.description];
+    if (ownGate != null) {
+      await ownGate.future;
     }
     final Object? error = inspectError;
     if (error != null) {

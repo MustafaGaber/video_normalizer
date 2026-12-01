@@ -1,0 +1,12 @@
+﻿--- web run started ---
+no-webcodecs browser: browser_capability_missing, missing [VideoDecoder, VideoEncoder, AudioEncoder]
+web_worker_1080p: transcoded in 4.089 s, 7116940 -> 2767944 bytes, warnings [h264_level_declaration_corrected]
+web_worker_1080p statistics: {videoFramesDecoded: 300, videoFramesEncoded: 300, videoFramesDropped: 0, videoPacketsWritten: 300, audioSamplesDecoded: 0, audioPacketsWritten: 469, openVideoFrames: 0, openAudioSamples: 0, usedCanvas: true, videoEncoderConfig: {codec: avc1.4D001F, width: 1280, height: 720, bitrate: 2211840, bitrateMode: variable, framerate: 29.999998744769925, latencyMode: quality, hardwareAcceleration: no-preference, avc: {format: avc}}, audioEncoderConfig: null, peakJsHeapBytes: null, indexBytes: 4479, mediabunnyVersion: 1.66.5}
+web_pcm_audio: transcoded in 3.495 s, 5406555 -> 2952700 bytes, warnings [h264_level_declaration_corrected]
+web_pcm_audio audio encoder: {codec: mp4a.40.2, numberOfChannels: 2, sampleRate: 48000, bitrate: 128000, bitrateMode: null, aac: {format: aac}}
+web_2min: transcoded in 17.816 s, 85945613 -> 33180729 bytes, warnings [h264_level_declaration_corrected]
+web_2min: 18398 ms, page heap before 214276700, peak 214580509 (36 samples), statistics {videoFramesDecoded: 3600, videoFramesEncoded: 3600, videoFramesDropped: 0, videoPacketsWritten: 3600, audioSamplesDecoded: 0, audioPacketsWritten: 5625, openVideoFrames: 0, openAudioSamples: 0, usedCanvas: true, videoEncoderConfig: {codec: avc1.4D001F, width: 1280, height: 720, bitrate: 2211840, bitrateMode: variable, framerate: 29.999998744769925, latencyMode: quality, hardwareAcceleration: no-preference, avc: {format: avc}}, audioEncoderConfig: null, peakJsHeapBytes: null, indexBytes: 40255, mediabunnyVersion: 1.66.5}
+web cancel: stopped in 7 ms
+web_destination: invalid_input (destination_unsupported): A destination path cannot be used on the web: the output is a Blob.
+--- web run finished ---
+

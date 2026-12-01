@@ -1,0 +1,2 @@
+gate: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0; chromium false; secure true; workers true; webcodecs true; h264 true; aac false; missing [AudioEncoder support for AAC-LC (mp4a.40.2)]
+gate: refused with browser_capability_missing before any work: This browser cannot run video_normalizer. Missing: AudioEncoder support for AAC-LC (mp4a.40.2).

@@ -79,16 +79,16 @@ exposed, even if the Flutter engine that started the job has gone away.
 | Configuration and presets | `VideoNormalizationConfiguration`, `VideoPreset` | – | – | – |
 | Input / output abstraction | `VideoInput`, `VideoOutput` | `InputSource` | `InputSource` | `WebVideoOutput` |
 | Platform contract | `VideoNormalizerPlatform` | `HostApiImpl` | `HostApiImpl` | `VideoNormalizerWeb` |
-| Capability detection | `VideoCapabilities` | `CapabilityProbe` | `CapabilityProbe` | `capabilities.ts` + `WebCapabilityProbe` |
-| Media analysis | `VideoInfo` | `MediaAnalyzer`, `Mp4BoxScanner`, `CodecConfigParser`, `FrameRateEstimator` | `MediaAnalyzer` | demuxer track info in the worker |
+| Capability detection | `VideoCapabilities` | `CapabilityProbe` | `CapabilityProbe` | `CapabilityDetector`, `BrowserEnvironment` |
+| Media analysis | `VideoInfo` | `MediaAnalyzer`, `Mp4BoxScanner`, `CodecConfigParser`, `FrameRateEstimator` | `MediaAnalyzer` | `analyze.ts`, `boxes.ts`, `codec_config.ts`, `frames.ts` (worker) |
 | Decision engine | `DecisionEngine` | – | – | – |
-| Encoder-settings resolver | `EncoderSettingsResolver`, `TargetSizePlanner` | `EncoderSettingsVerifier` (live encoder check) | `EncoderSettingsVerifier` | `isConfigSupported` checks |
-| Transcoding engine | – | `TransformerEngine` | `AssetTranscoder`, `PassthroughRemuxer` | `transcode.ts` |
+| Encoder-settings resolver | `EncoderSettingsResolver`, `TargetSizePlanner` | `EncoderSettingsVerifier` (live encoder check) | `EncoderSettingsVerifier` | `isConfigSupported` checks in `pipeline.ts` (worker) |
+| Transcoding engine | – | `TransformerEngine` | `AssetTranscoder`, `PassthroughRemuxer` | `pipeline.ts`, `sps.ts` (worker) |
 | Progress events | `ProgressHub`, `VideoProcessingProgress` | `ProgressEmitter` | `ProgressEmitter` | worker messages |
-| Task registry / cancellation | `TaskRegistry` | `JobRegistry` (process-wide), `NormalizationJob` | `JobRegistry`, `NormalizationJob` | `WorkerJobRunner` |
-| Fast-start | – | `FastStartRelocator` | `AVAssetWriter.shouldOptimizeForNetworkUse` | the muxer's fast-start mode |
-| Output validation | – | `OutputValidator` | `OutputValidator` | re-demux in the worker |
-| Temp-file management | – | `TempFileManager` | `TempFileManager` | OPFS / Blob lifecycle |
+| Task registry / cancellation | `TaskRegistry` | `JobRegistry` (process-wide), `NormalizationJob` | `JobRegistry`, `NormalizationJob` | `JobQueue`, `WorkerSession` |
+| Fast-start | – | `FastStartRelocator` | `AVAssetWriter.shouldOptimizeForNetworkUse` | `faststart.ts`, `blob_sink.ts` (worker) |
+| Output validation | – | `OutputValidator` | `OutputValidator` | re-read in the worker, compared by `OutputValidator` (Dart) |
+| Temp-file management | – | `TempFileManager` | `TempFileManager` | none: `WebVideoOutput` owns a `Blob` |
 | Error mapping | `VideoNormalizationException.fromCode` | `ErrorMapper` | `ErrorMapper` | `errors.ts` |
 
 There is no single "plugin class that does everything": the plugin entry point
@@ -190,12 +190,19 @@ initializing ─► analyzing ─► preparing ─► transcoding │ remuxing �
 
 ### Web — WebCodecs in a dedicated worker (Chromium only)
 
-* One dedicated Web Worker does all media work; the Dart side posts messages
-  and receives progress and results.
-* Demux and mux with a maintained library (mediabunny is evaluated first in M3;
-  mp4box.js + mp4-muxer is the alternative). No FFmpeg.wasm.
-* Non-Chromium browsers receive `browser_capability_missing` before any work
-  starts.
+* One dedicated Web Worker per request does all media work; the Dart side
+  posts messages and receives progress and results. The worker is terminated
+  when its request is answered, fails or is cancelled (D-056).
+* The worker is TypeScript (`packages/video_normalizer_web/worker`), bundled
+  with esbuild into one package asset. Containers are read and written with
+  mediabunny (D-054); the video encoder is driven directly, so that its
+  configuration is exactly the documented one (D-055). No FFmpeg.wasm.
+* The output is a `Blob`, assembled from 4 MiB pieces; the index is moved to
+  the front by recomposing the Blob (D-057).
+* A browser without the required features receives
+  `browser_capability_missing` before any work starts. The check is made on
+  features, not on the browser's name (D-061).
+* What was verified, in which browser, is in `WEB_BROWSERS.md`.
 
 ## 6. Output specification
 

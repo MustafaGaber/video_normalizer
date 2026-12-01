@@ -1,0 +1,4 @@
+﻿gate: Chromium 158; chromium true; secure true; workers true; webcodecs true; h264 true; aac true; missing []
+gate_1080p: transcoded in 2.319 s, 7116940 -> 2767944 bytes, warnings [h264_level_declaration_corrected]
+gate: supported; a 1080p source was normalized
+

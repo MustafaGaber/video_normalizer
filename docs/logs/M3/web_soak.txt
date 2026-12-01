@@ -1,0 +1,13 @@
+40 transcodes of h264_720p_no_audio.mp4; megabytes of working set per Chrome process type
+after   0 jobs: browser 139  gpu 71  renderers 272  utility 56  total 538
+after   5 jobs: browser 171  gpu 147  renderers 292  utility 57  total 667
+after  10 jobs: browser 164  gpu 146  renderers 176  utility 58  total 544
+after  15 jobs: browser 180  gpu 151  renderers 176  utility 58  total 565
+after  20 jobs: browser 194  gpu 145  renderers 176  utility 57  total 572
+after  25 jobs: browser 209  gpu 151  renderers 174  utility 57  total 591
+after  30 jobs: browser 226  gpu 150  renderers 174  utility 57  total 607
+after  35 jobs: browser 242  gpu 143  renderers 177  utility 57  total 619
+after  40 jobs: browser 257  gpu 149  renderers 177  utility 57  total 640
+frames or samples left open over all jobs: 0
+after a garbage collection: browser 154  gpu 96  renderers 176  utility 57  total 483
+ten seconds later:          browser 154  gpu 96  renderers 176  utility 57  total 483

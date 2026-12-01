@@ -14,8 +14,9 @@ actually been built and tested.
 
 **Where it stands:** the Dart core and the Android implementation are done and
 integration-tested on emulators (milestone M1). The iOS implementation is
-written but has never been compiled or run (M2): there is no Mac here. Web
-(M3) is a skeleton.
+written but has never been compiled or run (M2): there is no Mac here. The
+web implementation is done and verified in Chrome 158 on Windows (M3); other
+browsers and machines are a handoff plan.
 
 ## Layout
 
@@ -45,10 +46,10 @@ docs/                                   documentation, handoff plans, logs
 | [`docs/PRESETS.md`](docs/PRESETS.md) | The output specification and the rules behind it |
 | [`docs/ERRORS.md`](docs/ERRORS.md) | Every error code and when it is raised |
 | [`docs/ANDROID_BUILD.md`](docs/ANDROID_BUILD.md) | Gradle integration, AGP generations, 16 KB page sizes |
-| `docs/WEB_BROWSERS.md` | Browser support and limits (written in M3) |
+| [`docs/WEB_BROWSERS.md`](docs/WEB_BROWSERS.md) | The web implementation: what a browser must provide, what was verified where, limits, hosting |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Problems that were actually hit, and their fixes |
 | [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) | The machine everything was built and tested on |
-| [`docs/handoff/`](docs/handoff/) | Step-by-step test plans for what could not be run here: iOS (everything), physical Android devices; other browsers with M3 |
+| [`docs/handoff/`](docs/handoff/) | Step-by-step test plans for what could not be run here: iOS (everything), physical Android devices, other browsers and machines |
 
 ## Working on it
 

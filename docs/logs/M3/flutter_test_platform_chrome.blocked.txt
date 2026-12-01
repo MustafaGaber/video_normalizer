@@ -1,0 +1,22 @@
+$ flutter test --platform chrome test/job_queue_test.dart        (packages/video_normalizer_web; Flutter 3.50.1, Chrome 158)
+(trimmed; the same happens with --wasm and with a test of video_normalizer_platform_interface that touches no browser API)
+
+00:00 +0: loading .../packages/video_normalizer_web/test/job_queue_test.dart
+[BROWSER CONSOLE] [log]: Dart test runner browser host running
+[BROWSER CONSOLE] [log]: Starting suite http://localhost:57511/job_queue_test.html
+[BROWSER EXCEPTION]: Uncaught (in promise), http://localhost:57511/flutter.js, 4, 1, object null
+[BROWSER CONSOLE] [info]: DDC is about to load 1008/1008 scripts with pool size = 1000
+[BROWSER CONSOLE] [log]: Starting application from main method in: org-dartlang-app:///main.dart.
+[BROWSER EXCEPTION]: Uncaught (in promise), http://localhost:57511/dart_sdk.js, 9, 73240, object null
+[flutter_tools] --- Chrome Web Test Timeout Diagnostic ---
+  WebSocket Traffic: Active (Last message received 0s ago)
+  Chrome Host CDP Responsiveness: Responsive
+  Diagnosis: [Iframe JS Execution Stalled]
+[flutter_tools] Hard timeout of 3 minutes reached for test suite test\job_queue_test.dart.
+  Failed to load ".../test/job_queue_test.dart": Test suite test\job_queue_test.dart timed out after 3 minutes
+  (stalled CanvasKit WASM fetch or unresponsive browser). Exiting to prevent LUCI bot hanging.
+00:00 +0 -1: Some tests failed.
+
+Result: Blocked on this machine. The runner stalls before any test code runs, for every
+package. The same test files run on the Dart VM (flutter test), and browser_test.dart runs
+in Chrome through flutter drive (integration_test/web_unit_test.dart of the example).

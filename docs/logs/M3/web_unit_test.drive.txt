@@ -1,0 +1,4 @@
+Launching integration_test/web_unit_test.dart on Chrome in debug mode...
+Waiting for connection from debug service on Chrome...             ١٤٫٣s
+All tests passed.
+Application finished.

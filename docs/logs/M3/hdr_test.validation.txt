@@ -1,0 +1,4 @@
+PASS  iphone_hevc_hdr_portrait                 transcoded  720x1280 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4479B 2883704B
+PASS  vp9_hlg_10bit                            transcoded  1280x720 Main@L31 29.988fps bt709/bt709 audio=aac/LC/48000/2 dDur=18.7ms faststart=True [ftyp moov mdat] moov=6160B 2301171B
+
+2 of 2 entries passed, 0 failed.

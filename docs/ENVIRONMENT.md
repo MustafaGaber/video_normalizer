@@ -85,6 +85,19 @@ environment variables, no existing AVD, and no existing cache was touched.
   `JAVA_HOME` pointing at the JBR 21 above, set per command, so that Gradle 8.13
   (which does not run on Java 24) and Gradle 9.x use the same JDK.
 
+## Added for the web milestone (M3)
+
+| Change | Where | Why |
+|---|---|---|
+| ChromeDriver 158.0.8127.37 | `.tools/chromedriver/` in the repository (ignored by git), from `storage.googleapis.com/chrome-for-testing-public` | `flutter drive -d chrome` needs a driver that matches the installed Chrome |
+| geckodriver 0.37.1 | `.tools/geckodriver/`, from the project's GitHub releases | One run of the capability gate in the Firefox 161.0 that was already installed |
+| Microsoft Edge WebDriver 158.0.4370.45 | `.tools/edgedriver/`, from `msedgedriver.microsoft.com` | Tried for Edge; Flutter's driver could not open a session with it, so it ended up unused |
+| npm packages of the worker: mediabunny 1.66.5, esbuild 0.28.2, typescript 7.0.2 and their dependencies | `packages/video_normalizer_web/worker/node_modules` (ignored by git) | Building and testing the worker; development only |
+| Swift 6.4.3 toolchain for Windows | installed with winget for the M2 addendum (`swiftc -parse`) and **uninstalled again** the same day | A real Swift parser for the iOS sources. Empty folders remain under `%LOCALAPPDATA%\Programs\Swift` |
+
+Nothing else was installed, and no system setting was changed. Firefox 161.0
+(`C:\Program Files\Mozilla Firefox`) was already on the machine.
+
 ## Emulators
 
 | AVD | Image | Config | Status |
@@ -141,8 +154,8 @@ AVDs took it to 0.36 GB, at which point the emulator refused to start
 
 | Tier | Scope |
 |---|---|
-| A — verified here | Dart analysis/format/tests; Android Gradle builds; Android emulator runs; Chrome builds and integration tests; ffprobe validation; 16 KB ELF/zip alignment checks |
-| B — cannot be verified here | Anything iOS; physical Android devices; Firefox and Safari; battery and thermal behaviour |
+| A — verified here | Dart analysis/format/tests; Android Gradle builds; Android emulator runs; Chrome builds and integration tests (and, as it turned out, one check each in the installed Edge and Firefox); ffprobe validation; 16 KB ELF/zip alignment checks |
+| B — cannot be verified here | Anything iOS; physical Android devices; Safari; browsers on other operating systems and machines; battery and thermal behaviour |
 
 Tier B items are delivered as human-executable plans under `docs/handoff/` and
 are marked **Not tested** everywhere they appear.

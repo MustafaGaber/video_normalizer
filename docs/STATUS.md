@@ -280,3 +280,104 @@ Not tested: Everything else iOS, unchanged -> docs/handoff/IOS.md
 The toolchain was installed only for this check and removed again afterwards.
 The iOS status stays **Implemented, Not tested**.
 
+---
+
+## M3 — Web (Chromium) — 2026-12-01
+
+```
+Built:      Worker (TypeScript -> one script), packages/video_normalizer_web/worker:
+              npm run check (tsc --noEmit, TypeScript 7.0.2)      -> clean
+              npm run build (esbuild 0.28.2)                      -> 584 988 bytes, mediabunny 1.66.5 inside
+              npm ci && npm run build again                       -> byte-identical (same SHA-256)
+            Example app for the web:
+              flutter build web (release, dart2js)                -> built; worker asset identical to the package's
+              flutter build web --profile -t integration_test/... -> built (used for the Edge run)
+              flutter drive -d chrome (debug, DDC)                -> built, every suite
+            Workspace:
+              flutter analyze                                     -> "No issues found!"
+              dart format --output=none --set-exit-if-changed .   -> 71 files, 0 changed
+Tested:     Unit tests, no browser:
+              worker, node --test                                 11 passed, 0 failed
+              flutter test (video_normalizer_web)                 30 passed, 0 failed
+              flutter test (video_normalizer_platform_interface) 256 passed, 0 failed
+              flutter test (video_normalizer)                     70 passed, 0 failed   (3 new: submission order)
+            Simulated browser without WebCodecs, in Chrome:
+              browser_capability_missing naming VideoDecoder, VideoEncoder, AudioEncoder;
+              stages initializing -> failed; no worker created; no encoder queried
+            Android regression after the shared-code changes (API 34 emulator, debug, full suite):
+              "+40: All tests passed!" in 11:58 min; ffprobe 33 of 33; codecs held afterwards: 0;
+              three jobs with one slot again ran in submission order   (docs/logs/M3/android/)
+Verified:   Chrome 158.0.8127.37, headless, Windows 11 x64 (hardware H.264 encoder, hardware HEVC decoder):
+              normalize_test.dart   38 tests passed (5 have nothing to check on the web); ffprobe 28 of 28
+              web_test.dart          6 tests passed; ffprobe 4 of 4
+              web_unit_test.dart     9 tests passed
+              hdr_test.dart          2 tests passed; ffprobe 2 of 2
+              browser_gate_test.dart 1 test passed; ffprobe 1 of 1
+              smoke_test.dart, release build: 5 tests passed; ffprobe 3 of 3
+            What those runs showed:
+              every transcode: H.264 Main <= L3.1, <= 1280x720, <= 30 fps, yuv420p, BT.709, AAC-LC or
+                no audio, upright, [ftyp moov mdat]; duration +0.0 ms (copied audio) to +23.7 ms (WebM)
+              one worker per job, terminated afterwards; worker count 0 after every job and after cancel
+              frames: 300/300 (10 s) and 3 600/3 600 (2 min) decoded/encoded; 0 VideoFrame and
+                0 AudioData left open
+              encoder configured as specified: avc1.4D001F, latencyMode quality, hardwareAcceleration
+                no-preference, avc.format avc, explicit bitrate and framerate; audio mp4a.40.2
+              2-minute 1080p source: 18.4 s; page JS heap +0.3 MB (ceiling 96 MB)
+              cancel() returned after 4 and 7 ms; two jobs overlapped with separate progress;
+                three jobs with one slot ran in submission order; 20 transcodes in a row succeeded
+              every output played to its end in a <video> element
+              HEVC Main10 HLG and VP9 Profile 2 HLG sources come out 8-bit, BT.709
+            Memory, 40 transcodes through the worker alone (tool/web_soak.mjs):
+              GPU process 143-151 MB and renderers 174-177 MB from job 10 to job 40;
+              browser process 164 -> 257 MB, back to 154 MB after a garbage collection;
+              total after the collection (483 MB) below the total before the first job (538 MB)
+            Edge 158.0.4370.45, headless, same machine: smoke suite 5 of 5; ffprobe 3 of 3
+            Firefox 161.0, headless, same machine: has the WebCodecs classes and an H.264 encoder,
+              no AAC encoder; refused with browser_capability_missing before any work, as designed
+Not tested: Chrome on macOS, Linux, ChromeOS and Android; Safari; Firefox on other systems;
+              machines without a hardware H.264 encoder or HEVC decoder; phones; a visible or
+              background tab; sources of 30 minutes or 2 GB; AV1, HE-AAC, MP3, FLAC, AC-3 and AMR
+              sources; the Balanced and High Quality presets on the web (M4); how the HDR
+              conversion looks                                   -> docs/handoff/BROWSERS.md
+            CSP, a non-default base href, assets on another origin (documented, not run)
+Blocked:    flutter test --platform chrome: the runner stalls before any test code runs, for every
+              package of the workspace, also with --wasm (docs/logs/M3/flutter_test_platform_chrome.blocked.txt).
+              The tests that need a browser run under flutter drive instead (web_unit_test.dart).
+            flutter drive with Edge: no session with msedgedriver or with chromedriver. The Edge
+              run used the built test app and the DevTools protocol instead.
+Decisions:  D-054 .. D-065. The ones a reviewer should read first:
+              D-058  the hardware encoder declares Level 4.1; the declaration is corrected only
+                     after the stream has been checked against the requested level's limits
+              D-055  the package drives VideoEncoder itself, to get the exact configuration
+              D-057  the output is a Blob assembled from pieces; the index is moved by recomposition
+              D-059  colour: BT.709 on both paths; canvas output is tagged BT.709
+              D-061  capabilities by feature, never by browser name; nothing above 1080p is probed
+Next:       M4 - Extensions: target file size, metadata privacy, Balanced and High Quality presets,
+            batch/sequential queue; each unit tested, with an Android emulator run (and a Chrome
+            run) per feature.
+```
+
+Findings of this milestone that changed shared code or are worth knowing:
+
+* **Submission order.** Requests are analyzed concurrently; on the web each
+  analysis takes a different time, so jobs reached the engine's queue out of
+  order. The shared layer now hands jobs over in the order `normalize()` was
+  called, on every platform. Three unit tests cover it.
+* **`1 << 32` is 0 in JavaScript.** The request-id generator used it and threw
+  in the first browser run. Fixed with a literal.
+* **Chrome's hardware H.264 encoder declares Level 4.1** for anything it is
+  asked, and reports the requested codec string back all the same. Only
+  parsing the SPS shows it. See D-058.
+* **A 3840x2160 `isConfigSupported` query froze a Flutter page** in Chrome 158;
+  the plugin never asks above 1920x1080.
+* **Memory that looked like a leak was not one.** Chrome's total working set
+  rose by about 300 MB over 20 back-to-back transcodes in the test app. The
+  soak run separates the processes: nothing accumulates in the GPU process or
+  the renderers, and the browser process returns to its starting level after
+  a garbage collection. Released Blobs are freed on the collector's schedule.
+* **The index on the web is smaller than Android's** for the same 8-minute
+  source (157 kB against 445 kB), so the test's threshold for "a large index
+  is at the front" is now per platform.
+
+The status of the web implementation is **Verified on device/browser** for
+Chrome 158 on Windows 11, and **Not tested** everywhere else.

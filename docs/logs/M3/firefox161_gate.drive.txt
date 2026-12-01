@@ -1,0 +1,6 @@
+Launching integration_test/browser_gate_test.dart on Web Server in debug mode...
+Waiting for connection from debug service on Web Server...         ٢١٫٨s
+integration_test/browser_gate_test.dart is being served at http://localhost:18770
+The web-server device requires the Dart Debug Chrome extension for debugging. Consider using the Chrome or Edge devices for an improved development workflow.
+All tests passed.
+Application finished.

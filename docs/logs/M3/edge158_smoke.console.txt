@@ -1,0 +1,8 @@
+[debug] Injecting <script> tag. Using callback.
+[log] 00:00 +0: capabilities
+[log] 00:02 +1: the example app starts and shows the capabilities
+[log] 00:02 +2: transcode 1080p
+[log] 00:16 +3: skip compliant
+[log] 00:16 +4: remux gps
+[log] 00:26 +5: (tearDownAll)
+[log] 00:26 +6: All tests passed!

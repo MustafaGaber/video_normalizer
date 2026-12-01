@@ -1,0 +1,17 @@
+﻿flutter drive -d chrome --driver=test_driver/integration_test.dart --target=integration_test/normalize_test.dart --dart-define=OUTPUT_LABEL=web --headless
+Resolving dependencies in `D:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.12.0 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `D:\projects2\clipshrink`!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Launching integration_test/normalize_test.dart on Chrome in debug mode...
+Waiting for connection from debug service on Chrome...             ١٥٫٠s
+Debug service listening on ws://127.0.0.1:34723/eY-mfQBpHvc=/ws
+A Dart VM Service on Chrome is available at: http://127.0.0.1:34723/eY-mfQBpHvc=
+The Flutter DevTools debugger and profiler on Chrome is available at: http://127.0.0.1:34723/eY-mfQBpHvc=/devtools/?uri=ws://127.0.0.1:34723/eY-mfQBpHvc=/ws
+All tests passed.
+Application finished.

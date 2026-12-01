@@ -471,7 +471,11 @@ void main() {
     // while it fits into 400 000 bytes, about seven minutes of video. The
     // plugin moves the index itself, so fast-start must hold for any length.
     // Eight minutes at 426x240 produce an index well beyond that limit.
-    const int media3Reservation = 400000;
+    // Android: larger than the 400 000 bytes Media3 reserves for the index,
+    // which is the case the relocation exists for. The web muxer writes a
+    // more compact index (about 157 kB for these 14 400 frames); there the
+    // check is that an index of that size sits in front of the media.
+    const int largeIndex = kIsWeb ? 100000 : 400000;
 
     testWidgets('h264_240p_8min: remuxed, the large index is at the front', (
       WidgetTester tester,
@@ -483,7 +487,7 @@ void main() {
           width: 426,
           height: 240,
           frameRate: 30,
-          minIndexBytes: media3Reservation,
+          minIndexBytes: largeIndex,
           reasons: <NormalizationReason>[NormalizationReason.notFastStart],
         ),
       );
@@ -502,7 +506,7 @@ void main() {
           width: 426,
           height: 240,
           frameRate: 30,
-          minIndexBytes: media3Reservation,
+          minIndexBytes: largeIndex,
         ),
         label: 'h264_240p_8min.transcode',
         skipPolicy: SkipPolicy.alwaysTranscode,
@@ -975,7 +979,11 @@ void main() {
           (results[1].outputInfo!.width, results[1].outputInfo!.height),
           (960, 720),
         );
-        expect(results[0].output!.path, isNot(results[1].output!.path));
+        if (kIsWeb) {
+          expect(results[0].output!.blob, isNot(same(results[1].output!.blob)));
+        } else {
+          expect(results[0].output!.path, isNot(results[1].output!.path));
+        }
         for (final VideoNormalizationResult result in results) {
           await result.output!.release();
         }

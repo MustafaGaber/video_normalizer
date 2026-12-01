@@ -1,0 +1,6 @@
+PASS  web_worker_1080p                         transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4479B 2767944B
+PASS  web_pcm_audio                            transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=4468B 2952700B
+PASS  web_2min                                 transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=40255B 33180729B
+PASS  web_destination                          invalid_input
+
+4 of 4 entries passed, 0 failed.

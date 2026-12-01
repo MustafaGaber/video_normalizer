@@ -1,0 +1,27 @@
+$ npm run check   (tsc --noEmit, TypeScript 7.0.2)
+> video-normalizer-worker@0.1.0 check
+> tsc --noEmit
+
+
+$ npm test        (node --test, Node v22.20.0)
+ok 1 - SPS of the hardware encoder: Main, declared 4.1, 80x45 macroblocks
+ok 2 - SPS of the software encoder declares the requested level
+ok 3 - a stream that needs more than the level allows is reported
+ok 4 - the level is rewritten in the record and in-band, and nowhere else
+ok 5 - codec configuration records
+ok 6 - nominal frame rate: mean for rounded constant intervals, median for variable ones
+ok 7 - frame selection
+ok 8 - the synchronizer holds back the track that is ahead
+ok 9 - box scan: brands, tracks, metadata, layout
+ok 10 - fast start: the index moves to the front and the offsets follow
+ok 11 - blob sink: appends, overwrites, detects gaps
+# tests 11
+# pass 11
+# fail 0
+# skipped 0
+
+$ npm run build
+../assets/video_normalizer_worker.js: 584988 bytes (mediabunny 1.66.5)
+
+$ sha256sum ../assets/video_normalizer_worker.js
+dbd7b6d161885fe0f8cc15721930368086411fdcec4dce029665936338eb43fd *../assets/video_normalizer_worker.js

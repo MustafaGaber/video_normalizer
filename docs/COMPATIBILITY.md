@@ -13,7 +13,7 @@ provided) · **Blocked** (attempted and stopped by something outside this
 project).
 
 This document is updated at the end of every milestone. It currently reflects
-**M2: iOS written, on top of M1 (Dart core + Android)**. Raw output of every
+**M3: web, on top of M2 (iOS written) and M1 (Dart core + Android)**. Raw output of every
 command is under `docs/logs/`.
 
 ## 1. Platforms
@@ -22,14 +22,14 @@ command is under `docs/logs/`.
 |---|---|---|---|---|
 | Android | Jetpack Media3 Transformer 1.11.1; the index is moved to the front of the file by the plugin itself (`FastStartRelocator`, D-039) | Android 7.0 (API 24) | none | **Integration tested** on emulators: API 34 (debug and release builds) and API 35 with 16 KB pages (release build). Physical devices: **Not tested**, see [`handoff/ANDROID_DEVICES.md`](handoff/ANDROID_DEVICES.md) |
 | iOS | AVFoundation: `AVAssetReader` + `AVAssetWriter` with a video composition; `AVAssetExportSession` pass-through for remuxing | iOS 15.0 | none | **Implemented**, **Not tested**. Written on Windows; never compiled, linked or run. See section 8 and [`handoff/IOS.md`](handoff/IOS.md) |
-| Web | WebCodecs in a dedicated worker | Chromium-based browsers | none | Milestone M3. Nothing is claimed yet; the app-facing package does not list the platform |
+| Web | The browser's WebCodecs in a dedicated Web Worker; containers read and written with mediabunny 1.66.5; the index is moved to the front by recomposing the output `Blob` (D-054 to D-057) | A browser with the features listed in [`WEB_BROWSERS.md`](WEB_BROWSERS.md), section 2 | none (no WebAssembly either) | **Verified on device/browser** in Chrome 158 on Windows 11: every suite. Edge 158: smoke suite. Firefox 161: refused up front, as designed. Everything else: **Not tested**, see [`handoff/BROWSERS.md`](handoff/BROWSERS.md) |
 
 ## 2. Toolchain
 
 | Component | Version used | Status |
 |---|---|---|
 | Flutter | 3.50.1, channel stable. Also the floor: `flutter: ">=3.50.0"` | **Built**, **Integration tested** |
-| Dart | 3.14.0 (`sdk: ^3.14.0`) | **Unit tested** (256 + 67 tests) |
+| Dart | 3.14.0 (`sdk: ^3.14.0`) | **Unit tested** (256 + 70 + 30 tests) |
 | Older Flutter or Dart | – | **Unsupported** (D-004): nothing older was installed or tried |
 | JDK | JetBrains Runtime 21.0.8 runs Gradle; the plugin compiles at Java 17 source and target level | **Built** |
 | Pigeon | 30.0.4, development dependency of the platform interface only | **Built** |
@@ -39,6 +39,11 @@ command is under `docs/logs/`.
 | Swift | tools version 5.9 (`Package.swift`), Swift 5 language mode | **Implemented**, **Not tested**: no Swift compiler for Apple platforms here |
 | Xcode | the version Flutter 3.50 requires | **Not tested** |
 | iOS integration | Swift Package Manager (primary), CocoaPods podspec | **Implemented**, **Not tested** |
+| mediabunny | 1.66.5, MPL-2.0, bundled unmodified into the worker; pinned exactly | **Verified on device/browser** (Chrome 158) |
+| Worker build | Node.js 22.20.0, npm 11.0.0, esbuild 0.28.2, TypeScript 7.0.2: development only. The bundle (584 988 bytes) is checked in; using the plugin needs none of them | **Built**; a clean rebuild is byte-identical |
+| `package:web` | ^1.1.0, with `dart:js_interop`; no `dart:html`, no `dart:js` | **Built** (DDC, dart2js profile and release) |
+| Browsers | Chrome 158.0.8127.37, Edge 158.0.4370.45, Firefox 161.0; ChromeDriver 158.0.8127.37, geckodriver 0.37.1 | section 3 |
+| WebAssembly build of the app (`flutter build web --wasm`) | – | **Not tested**; Flutter's dry run reported no obstacle |
 | Host | Windows 11 Pro 10.0.26200, x64 | see [`ENVIRONMENT.md`](ENVIRONMENT.md) |
 
 ### 2.1 Android consumer configurations
@@ -90,6 +95,10 @@ Build times, artifact sizes and the exact command of every build are in
 | Physical devices; hardware encoders and decoders; real camera recordings | – | – | **Not tested** → [`handoff/ANDROID_DEVICES.md`](handoff/ANDROID_DEVICES.md) |
 | Battery, temperature, low-memory killer | – | – | **Not tested** → same document, T4 and T8 |
 | Any iOS simulator or device | – | – | **Not tested** → [`handoff/IOS.md`](handoff/IOS.md) |
+| Chrome 158.0.8127.37, headless, Windows 11 x64; hardware H.264 encoder and hardware HEVC decoder | Debug build: full suite (38 tests), web-only suite (6), browser unit tests (9), HDR suite (2), capability gate (1). Release build: smoke suite (5) | All passed. ffprobe on the host: 28 of 28, 4 of 4, 2 of 2, 1 of 1 and 3 of 3. One worker per job, 0 afterwards; 0 frames left open; details in [`WEB_BROWSERS.md`](WEB_BROWSERS.md), section 6 | **Verified on device/browser** |
+| Edge 158.0.4370.45, headless, same machine | Profile build, smoke suite | 5 of 5 tests; ffprobe 3 of 3 | **Verified on device/browser** (smoke only) |
+| Firefox 161.0, headless, same machine | Capability gate | Refused with `browser_capability_missing` (no AAC encoder) before any work | **Verified on device/browser** (the refusal only) |
+| Other browsers, operating systems and machines; phones | – | – | **Not tested** → [`handoff/BROWSERS.md`](handoff/BROWSERS.md) |
 
 "Integration tested" on an emulator means software codecs on a desktop CPU.
 It says nothing about a vendor's hardware encoder.
@@ -173,7 +182,7 @@ every output to its end with ExoPlayer (`video_player`).
 | `cleanupTemporaryFiles()`, `VideoOutput.release()` | **Integration tested** | suite, "files" |
 | Storage pre-check (1.5 × estimate) | **Implemented**, **Not tested** on a full disk | handoff T4 |
 | HDR: detection; typed failure when the device cannot tone-map; explicit pass-through | **Integration tested** | suite, `hdr_test.dart` |
-| HDR to SDR tone mapping | **Blocked** on this machine | section 9; handoff T2 |
+| HDR to SDR tone mapping | **Blocked** on this machine | section 10; handoff T2 |
 | `MetadataPolicy.stripLocation` (default) and `preserve` | **Integration tested** | suite |
 | Fast-start for recordings of any length | **Unit tested**, **Integration tested** | `FastStartRelocatorTest`; suite, "long recordings" |
 | Target file size | **Unit tested** (Dart planner); emulator run is part of M4 | `target_size_planner_test.dart` |
@@ -224,7 +233,41 @@ reviewed against the Android behaviour item by item (the table is in
 | XCTest | 38 tests, 7 of them with the P0 fixtures | **Implemented**, **Not tested** |
 | Dart integration suite on iOS | The Android suite with three platform differences (WebM, `content://`, HDR expected to succeed) | **Implemented**, **Not tested** |
 
-## 9. Known limitations
+## 9. Web
+
+Verified in Chrome 158 on Windows 11 unless a row says otherwise. What a
+browser's codecs accept differs from machine to machine; every job therefore
+checks for itself and fails with a typed error where this machine succeeded.
+The measurements behind this table are in [`WEB_BROWSERS.md`](WEB_BROWSERS.md).
+
+| Area | Behaviour | Status |
+|---|---|---|
+| Inputs | `VideoInput.blob`, `VideoInput.webFile`; read in slices, never as a whole. Paths and URIs are refused with `invalid_input` | **Verified on device/browser** |
+| Containers | MP4, MOV, WebM, Matroska | MP4, MOV, WebM: **Verified on device/browser**; Matroska other than WebM: **Not tested** |
+| Video codecs in | H.264 up to 2560x1080; HEVC Main and Main10 up to 3840x2160 at 60 fps, with the hardware decoder; VP8; VP9 (8 and 10 bit) | **Verified on device/browser**. Larger H.264: **Not tested** |
+| AV1 in | Chrome reports a decoder; no fixture | **Not tested** |
+| Audio codecs in | AAC-LC (copied), PCM, AAC 5.1, Opus, Vorbis (re-encoded) | **Verified on device/browser** |
+| HE-AAC, MP3, FLAC in | Chrome reports decoders; no fixture | **Not tested** |
+| AC-3, E-AC-3, AMR, ALAC in | Chrome has no decoder: `unsupported_audio_codec` | **Not tested** (no fixture ran) |
+| Rejected inputs | empty, not a video, cut short (two layouts): `invalid_input` with a reason | **Verified on device/browser** |
+| `inspect()` | The same fields and tokens as Android, from a port of the Android box scanner and codec-record parser. Bit depth of VP9 is also reported | **Verified on device/browser** against the fixtures |
+| Output | MP4 `[ftyp moov mdat]`; H.264 Main up to Level 3.1 at up to 1280x720 and 30 fps, 8-bit, BT.709; AAC-LC 44.1 or 48 kHz, mono or stereo, or no audio; upright without rotation metadata; duration within 24 ms of the source | **Verified on device/browser** (ffprobe) |
+| Balanced and High Quality presets | Chrome reports High and Level 4 as encodable | **Not tested** (M4) |
+| Skip, remux, transcode, `analyzeOnly`, `alwaysTranscode` | As on Android | **Verified on device/browser** |
+| Frame-rate reduction | 60 to 30 fps by decimation; variable frame rate kept | **Verified on device/browser**; capping by timestamp: **Unit tested** |
+| HDR to SDR | Through the canvas; 8-bit BT.709 output | **Verified on device/browser**; how it looks: **Not tested** |
+| Location and device metadata | Never written; a source with a location atom is remuxed without it | **Verified on device/browser** |
+| Progress | Real fractions from the worker, at most four events per second | **Verified on device/browser** |
+| Cancellation | The worker is asked to stop and then terminated; 4 to 7 ms | **Verified on device/browser** |
+| Queue | One job at a time by default, two on request; submission order kept | **Verified on device/browser** |
+| Validation before returning | The worker reads the output back; a pure Dart comparison decides | **Verified on device/browser**; the comparison itself: **Unit tested** (10 tests) |
+| Capability gate | `browser_capability_missing` naming what is missing, before any work | **Verified on device/browser** with Firefox 161; **Integration tested** with a simulated browser |
+| `VideoOutput` | `blob`, lazy `objectUrl()`, `revokeObjectUrl()`, `download(fileName)` through a temporary anchor, `release()` | **Verified on device/browser** (a real save dialog was not driven; the click is intercepted in the test) |
+| H.264 level | Chrome's hardware encoder declares 4.1; corrected after verification, with a warning (D-058) | **Verified on device/browser** |
+| `destination` | Refused: `invalid_input` | **Verified on device/browser** |
+| Largest output | 1920x1080 (nothing larger is probed, D-061); 4 GiB | **Unit tested**; not reached in any run |
+
+## 10. Known limitations
 
 * **HDR tone mapping has never run.** Media3's OpenGL tone mapper needs
   `GL_EXT_YUV_target`. The Android emulator's GLES translator does not offer
@@ -256,6 +299,24 @@ reviewed against the Android behaviour item by item (the table is in
   of a job, the job is lost; `cleanupTemporaryFiles()` removes its partial file
   at the next start. Whether a long job survives backgrounding on a real phone
   is **Not tested** (handoff, T4).
+* **The web implementation was verified on one machine.** One GPU, one
+  operating system, three browsers of which two ran only one check. What a
+  browser's encoders accept, and what they write into the stream, differs
+  between machines; this machine's hardware encoder, for one, declares the
+  wrong level. The checks before and after every job are what makes that
+  safe, not the test results. [`handoff/BROWSERS.md`](handoff/BROWSERS.md).
+* **Web: no AAC encoder, no service.** Firefox on Windows has none and is
+  refused. Chrome on Linux usually has none either (**Not tested**). There is
+  no fallback, because the only ones available are FFmpeg builds.
+* **Web: HEVC needs a hardware decoder.** Chrome has no software HEVC
+  decoder. A machine without one gets `unsupported_video_codec` for iPhone
+  and many Android recordings. **Not tested** on such a machine.
+* **Web: a released output is freed by the browser's garbage collector**, not
+  at once (section 6.3 of `WEB_BROWSERS.md`). An app that normalizes many
+  videos in one page session sees the browser process grow by about one
+  output per job until the next collection.
+* **Web: the HDR conversion is the browser's.** It cannot be tuned and was
+  not judged by eye.
 * **API levels 24 to 33 were not run**, and no physical device was.
 * **iOS has never been built.** See section 8. Until the handoff has been
   executed, an app that lists iOS should treat this package as untested there.

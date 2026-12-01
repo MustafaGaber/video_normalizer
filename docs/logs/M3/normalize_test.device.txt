@@ -1,0 +1,41 @@
+﻿--- run started: 2026-12-01T07:49:56.243 ---
+capabilities: VideoCapabilities(web Chromium 158, webcodecs (mediabunny 1.66.5), h264: true, aac: true, max 1920x1080, hdrToSdr: true, missing: [])
+h264_1080p30_aac: transcoded in 2.362 s, 7116940 -> 2767944 bytes, warnings [h264_level_declaration_corrected]
+android_hevc_4k60: transcoded in 23.08 s, 20052191 -> 2664570 bytes, warnings [h264_level_declaration_corrected]
+iphone_hevc_hdr_portrait: source hevc main10 10-bit hlg
+iphone_hevc_hdr_portrait: transcoded in 3.684 s, 6079932 -> 2883704 bytes, warnings [h264_level_declaration_corrected]
+iphone_hevc_hdr_portrait: tone-mapped to SDR
+vp9_hlg_10bit: source vp9 profile2 10-bit hlg
+vp9_hlg_10bit: transcoded in 3.068 s, 2300545 -> 2301171 bytes, warnings [h264_level_declaration_corrected]
+vp9_hlg_10bit: tone-mapped to SDR
+h264_720p30_aac_compliant: skipped in 0.053 s, 3879483 -> 3879483 bytes, warnings []
+h264_720p30_aac_gps: remuxed in 0.194 s, 3879513 -> 3873680 bytes, warnings []
+h264_720p30_aac_gps.preserve: skipped in 0.055 s, 3879513 -> 3879513 bytes, warnings []
+vp9_1080p: transcoded in 7.211 s, 2606562 -> 2528160 bytes, warnings [h264_level_declaration_corrected]
+vp8_720p: transcoded in 2.406 s, 1904295 -> 1916430 bytes, warnings []
+h264_720p_no_audio: transcoded in 3.385 s, 3480656 -> 2790122 bytes, warnings [h264_level_declaration_corrected]
+h264_720p_pcm_audio: transcoded in 3.842 s, 5406555 -> 2952700 bytes, warnings [h264_level_declaration_corrected]
+h264_720p_mono_44k1: transcoded in 3.763 s, 3510217 -> 2813954 bytes, warnings [h264_level_declaration_corrected]
+h264_720p_aac51: transcoded in 3.21 s, 3577805 -> 2952700 bytes, warnings [h264_level_declaration_corrected]
+h264_vfr: transcoded in 2.501 s, 2998404 -> 2148524 bytes, warnings [h264_level_declaration_corrected]
+h264_4x3: transcoded in 1.787 s, 5432832 -> 2039860 bytes, warnings [h264_level_declaration_corrected]
+h264_21x9: transcoded in 2.209 s, 9346781 -> 2058375 bytes, warnings [h264_level_declaration_corrected]
+h264_1080p_rotate90: transcoded in 2.238 s, 7116940 -> 2764806 bytes, warnings [h264_level_declaration_corrected]
+h264_1080p_rotate180: transcoded in 2.124 s, 7116940 -> 2745403 bytes, warnings [h264_level_declaration_corrected]
+h264_720p30_aac_nofaststart: remuxed in 0.173 s, 3879483 -> 3873680 bytes, warnings []
+extra tracks: video 1, audio 2, other 2
+h264_720p_extra_tracks: transcoded in 3.215 s, 4042815 -> 2835987 bytes, warnings [h264_level_declaration_corrected]
+h264_240p_8min: remuxed in 0.512 s, 10464525 -> 10205397 bytes, warnings []
+h264_240p_8min.transcode: transcoded in 35.805 s, 10464525 -> 10946557 bytes, warnings [output_larger_than_source]
+empty: invalid_input (empty): The source is empty.
+notavideo: invalid_input (not_a_video): The file is not a readable video: its format was not recognised.
+truncated: invalid_input (truncated): The file is incomplete (it ends before its declared size).
+truncated_faststart: invalid_input (truncated): The file is incomplete (it ends before its declared size).
+h264_720p30_aac_compliant.always: transcoded in 3.22 s, 3879483 -> 2835987 bytes, warnings [h264_level_declaration_corrected]
+cancellation: cancel() returned true after 4 ms at 0.04055555555555555
+after_cancellation: transcoded in 2.782 s, 3480656 -> 2790122 bytes, warnings [h264_level_declaration_corrected]
+concurrent: both jobs overlapped and reported their own progress
+fifo order: [start fifo-0, end fifo-0, start fifo-1, end fifo-1, start fifo-2, end fifo-2]
+20 sequential transcodes, ms each: [3438, 3425, 3264, 3147, 3118, 3187, 3186, 3370, 3223, 3222, 3250, 3322, 3425, 3362, 3227, 3256, 3439, 3425, 3430, 3304]
+--- run finished: 28 records ---
+

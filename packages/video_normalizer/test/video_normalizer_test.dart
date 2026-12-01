@@ -903,6 +903,94 @@ void main() {
     });
   });
 
+  group('order of concurrent requests', () {
+    test(
+      'jobs reach the engine in submission order, however long analysis takes',
+      () async {
+        platform.autoCompleteJobs = false;
+        for (final String name in <String>['a', 'b', 'c']) {
+          platform.inspectGateByInput['/videos/$name.mov'] = Completer<void>();
+        }
+        final List<Future<VideoNormalizationResult>> futures =
+            <Future<VideoNormalizationResult>>[
+              for (final String name in <String>['a', 'b', 'c'])
+                normalizer.normalize(
+                  request(
+                    id: name,
+                    input: VideoInput.file('/videos/$name.mov'),
+                  ),
+                ),
+            ];
+        await pumpEventQueue();
+
+        // The analyses finish in reverse order.
+        platform.inspectGateByInput['/videos/c.mov']!.complete();
+        await pumpEventQueue();
+        platform.inspectGateByInput['/videos/b.mov']!.complete();
+        await pumpEventQueue();
+        expect(platform.jobs, isEmpty, reason: 'b and c wait for a');
+        platform.inspectGateByInput['/videos/a.mov']!.complete();
+        await pumpEventQueue();
+
+        expect(platform.jobs.map((EngineJob job) => job.requestId), <String>[
+          'a',
+          'b',
+          'c',
+        ]);
+        platform
+          ..completeJob('a')
+          ..completeJob('b')
+          ..completeJob('c');
+        await Future.wait(futures);
+      },
+    );
+
+    test('a request that needs no job does not hold back the next', () async {
+      platform.autoCompleteJobs = false;
+      platform.inspectGateByInput['/videos/a.mov'] = Completer<void>();
+      platform.infoByInput['/videos/a.mov'] = makeInfo();
+      final Future<VideoNormalizationResult> skipped = normalizer.normalize(
+        request(id: 'a', input: const VideoInput.file('/videos/a.mov')),
+      );
+      final Future<VideoNormalizationResult> second = normalizer.normalize(
+        request(id: 'b', input: const VideoInput.file('/videos/b.mov')),
+      );
+      await pumpEventQueue();
+      expect(platform.jobs, isEmpty, reason: 'b waits for a to be decided');
+
+      platform.inspectGateByInput['/videos/a.mov']!.complete();
+      expect((await skipped).action, VideoNormalizationAction.skipped);
+      await pumpEventQueue();
+      expect(platform.jobs.single.requestId, 'b');
+      platform.completeJob('b');
+      await second;
+    });
+
+    test(
+      'a request that fails in analysis does not hold back the next',
+      () async {
+        platform.autoCompleteJobs = false;
+        final Future<VideoNormalizationResult> failing = normalizer.normalize(
+          request(
+            id: 'a',
+            input: const VideoInput.file('/videos/a.mov'),
+            configuration: null,
+            targetSizeBytes: 1,
+          ),
+        );
+        unawaited(failing.then<void>((_) {}, onError: (Object _) {}));
+        final Future<VideoNormalizationResult> second = normalizer.normalize(
+          request(id: 'b', input: const VideoInput.file('/videos/b.mov')),
+        );
+        await expectLater(failing, throwsA(isA<TargetSizeUnreachable>()));
+        await pumpEventQueue();
+        expect(platform.jobs.single.requestId, 'b');
+        platform.completeJob('b');
+        await second;
+      },
+    );
+  });
+
   group('progress streams of concurrent requests', () {
     test('each request receives only its own events', () async {
       platform.autoCompleteJobs = false;

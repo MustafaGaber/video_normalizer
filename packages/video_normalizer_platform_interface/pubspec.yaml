@@ -5,6 +5,11 @@ description: >-
   every platform implementation fulfils.
 version: 0.1.0
 
+topics:
+  - video
+  - transcoding
+  - media
+
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.0"

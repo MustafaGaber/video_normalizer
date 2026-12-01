@@ -4,6 +4,12 @@ description: >-
   browsers, built on WebCodecs inside a dedicated Web Worker.
 version: 0.1.0
 
+topics:
+  - video
+  - transcoding
+  - media
+  - webcodecs
+
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.0"

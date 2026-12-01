@@ -4,6 +4,12 @@ description: >-
   (AVAssetReader and AVAssetWriter).
 version: 0.1.0
 
+topics:
+  - video
+  - transcoding
+  - media
+  - ios
+
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.0"

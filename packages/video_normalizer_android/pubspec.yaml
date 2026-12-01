@@ -4,6 +4,12 @@ description: >-
   Media3 Transformer. No bundled FFmpeg and no native libraries.
 version: 0.1.0
 
+topics:
+  - video
+  - transcoding
+  - media
+  - android
+
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.0"

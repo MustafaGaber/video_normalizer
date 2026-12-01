@@ -5,6 +5,13 @@ description: >-
   Local processing only, no FFmpeg.
 version: 0.1.0
 
+topics:
+  - video
+  - transcoding
+  - compression
+  - media
+  - mp4
+
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.0"

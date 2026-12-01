@@ -48,6 +48,8 @@ docs/                                   documentation, handoff plans, logs
 | [`docs/ANDROID_BUILD.md`](docs/ANDROID_BUILD.md) | Gradle integration, AGP generations, 16 KB page sizes |
 | [`docs/WEB_BROWSERS.md`](docs/WEB_BROWSERS.md) | The web implementation: what a browser must provide, what was verified where, limits, hosting |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Problems that were actually hit, and their fixes |
+| [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) | Every dependency, its version and its licence; what an app has to carry over |
+| [`CHANGELOG.md`](CHANGELOG.md) | What each version contains |
 | [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) | The machine everything was built and tested on |
 | [`docs/handoff/`](docs/handoff/) | Step-by-step test plans for what could not be run here: iOS (everything), physical Android devices, other browsers and machines |
 

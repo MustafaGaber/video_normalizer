@@ -1,0 +1,10 @@
+=== dart doc --dry-run  (packages/video_normalizer_platform_interface)
+Found 0 warnings and 0 errors.
+=== dart doc --dry-run  (packages/video_normalizer)
+Found 0 warnings and 0 errors.
+=== dart doc --dry-run  (packages/video_normalizer_web)
+Found 0 warnings and 0 errors.
+=== dart doc --dry-run  (packages/video_normalizer_android)
+Found 0 warnings and 0 errors.
+=== dart doc --dry-run  (packages/video_normalizer_ios)
+Found 0 warnings and 0 errors.

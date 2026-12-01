@@ -1,0 +1,26 @@
+﻿--- extensions run started: VideoCapabilities(web Chromium 158, webcodecs (mediabunny 1.66.5), h264: true, aac: true, max 1920x1080, hdrToSdr: true, missing: []) ---
+target_2000k: transcoded in 2.193 s, 7116940 -> 1901479 bytes, warnings []
+target_2000k: target 2000000, output 1901479 bytes (95.1 % of the target), video bitrate asked 1507467, 1280x720, warnings []
+target_1200k: transcoded in 1.861 s, 7116940 -> 1134523 bytes, warnings [downscaled_for_target_size]
+target_1200k: target 1200000, output 1134523 bytes (94.5 % of the target), video bitrate asked 893067, 852x480, warnings [downscaled_for_target_size]
+target_300k: target_size_unreachable (null): A target of 300000 bytes cannot be reached at an acceptable quality. The smallest achievable size is about 676153 bytes (852×480 at 490752 bit/s).
+target_300k: unreachable; smallest achievable 676153 bytes
+target_above_source: skipped in 0.047 s, 3879483 -> 3879483 bytes, warnings []
+target_below_compliant: transcoded in 3.169 s, 3879483 -> 2405002 bytes, warnings [h264_level_declaration_corrected]
+target_below_compliant: target 2500000, output 2405002 bytes (96.2 % of the target), video bitrate asked 1891467, 1280x720, warnings [h264_level_declaration_corrected]
+balanced_1080p: transcoded in 2.069 s, 7116940 -> 3393142 bytes, warnings [h264_level_declaration_corrected]
+balanced_1080p: asked 2764800 bit/s, output 3393142 bytes, measured 2691476 bit/s
+high_quality_skip: skipped in 0.048 s, 7116940 -> 7116940 bytes, warnings []
+high_quality_4k60: transcoded in 19.95 s, 20052191 -> 10414668 bytes, warnings [h264_level_declaration_corrected]
+high_quality_4k60: asked 8708946 bit/s, output 10414668 bytes, measured 8308692 bit/s, warnings [h264_level_declaration_corrected]
+main_1080p_4k60: transcoded in 19.782 s, 20052191 -> 10417138 bytes, warnings [h264_level_declaration_corrected]
+main_1080p_4k60: asked 8708946 bit/s, output 10417138 bytes, measured 8310672 bit/s, warnings [h264_level_declaration_corrected]
+metadata_remux: remuxed in 0.163 s, 3879934 -> 3873680 bytes, warnings []
+metadata_transcode: transcoded in 3.164 s, 3879934 -> 2835987 bytes, warnings [h264_level_declaration_corrected]
+metadata_preserve_skip: skipped in 0.048 s, 3879934 -> 3879934 bytes, warnings []
+metadata_preserve_transcode: output has location metadata: false, device metadata: false
+batch: [transcoded, skipped, invalid_input, remuxed], 20 progress events, at most 1 active request
+batch cancel: stopped in 7 ms; [cancelled, cancelled]
+after_batch_cancel: remuxed in 0.166 s, 3879513 -> 3873680 bytes, warnings []
+--- extensions run finished ---
+

@@ -1,0 +1,17 @@
+PASS  target_2000k                             transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4479B 1901479B
+PASS  target_1200k                             transcoded  852x480 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4479B 1134523B
+PASS  target_300k                              target_size_unreachable
+PASS  target_above_source                      skipped
+PASS  target_below_compliant                   transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4479B 2405002B
+PASS  balanced_1080p                           transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4479B 3393142B
+PASS  high_quality_skip                        skipped
+PASS  high_quality_4k60                        transcoded  1920x1080 High@L40 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4485B 10414668B
+PASS  main_1080p_4k60                          transcoded  1920x1080 Main@L40 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4480B 10417138B
+PASS  metadata_remux                           remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4482B 3873680B
+PASS  metadata_transcode                       transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4479B 2835987B
+PASS  metadata_preserve_skip                   skipped
+PASS  batch_1080p                              transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4479B 2767944B
+PASS  batch_gps                                remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4482B 3873680B
+PASS  after_batch_cancel                       remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=0.0ms faststart=True [ftyp moov mdat] moov=4482B 3873680B
+
+15 of 15 entries passed, 0 failed.

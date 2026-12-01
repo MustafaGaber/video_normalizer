@@ -1,0 +1,14 @@
+$ flutter analyze   (workspace)
+No issues found! (ran in 2.9s)
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 74 files (0 changed) in 1.18 seconds.
+
+$ flutter test   (packages/video_normalizer_platform_interface)
+passed 256, failed 0, skipped 0
+
+$ flutter test   (packages/video_normalizer)
+passed 83, failed 0, skipped 0
+
+$ flutter test   (packages/video_normalizer_web)
+passed 30, failed 0, skipped 0

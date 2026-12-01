@@ -115,6 +115,37 @@ been deleted and its codecs released; `normalize()` has then thrown
 `NormalizationCancelled`. Streams are per request id, deliver at most four
 events per second, and never mix events of different requests.
 
+### Several videos
+
+```dart
+final batch = VideoNormalizer.instance.normalizeAll([
+  for (final path in pickedPaths)
+    VideoNormalizationRequest(input: VideoInput.file(path)),
+]);
+
+batch.progress.listen((p) {
+  // p.finished of p.total, p.currentIndex, p.current (the running request's
+  // own progress), p.fraction for the batch as a whole
+});
+
+for (final item in await batch.done) {      // never throws
+  if (item.isSuccess) {
+    await upload(item.result!.output!);
+    await item.result!.output!.release();
+  } else {
+    report(item.request, item.error!);      // a VideoNormalizationException
+  }
+}
+
+await batch.cancel();   // stops the running request and skips the rest
+```
+
+A batch processes one video at a time, in the order given, and only looks
+at the next source when the previous one has finished. A video that fails
+does not stop the others unless `stopOnError: true` is passed. Calling
+`normalize()` several times instead also queues the work, but analyzes all
+sources up front.
+
 ### Inspecting and capabilities
 
 ```dart

@@ -1,0 +1,43 @@
+﻿$ flutter drive --driver=./test_driver/integration_test.dart --target=./integration_test/extensions_test.dart -d emulator-5554 --keep-app-running --dart-define=OUTPUT_LABEL=android --android-project-arg=kotlin.incremental=false   (in packages/video_normalizer/example)
+Resolving dependencies in `D:\projects2\clipshrink`...
+Downloading packages...
+  cross_file 0.3.5+5 (0.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.12.0 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `D:\projects2\clipshrink`!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+Running Gradle task 'assembleDebug'...                             ٣٥٫٢s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        ١٬٣٦٦ms
+I/flutter ( 2140): The Dart VM service is listening on http://127.0.0.1:42071/ohSoJ36ZVnU=/
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:57792/UV_KHRvd3Zc=/
+VMServiceFlutterDriver: Isolate found with number: 8042474377284227
+VMServiceFlutterDriver: Isolate 8042474377284227 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 2140): 00:00 +0: (setUpAll)
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter ( 2140): 00:00 +1: target file size a target the resolution can meet lowers only the bitrate
+I/flutter ( 2140): 00:26 +2: target file size a smaller target steps down one resolution tier
+I/flutter ( 2140): 00:47 +3: target file size an unreachable target fails and names the smallest size
+I/flutter ( 2140): 00:52 +4: target file size a compliant source below the target is left alone
+I/flutter ( 2140): 00:54 +5: target file size a compliant source above the target is re-encoded
+I/flutter ( 2140): 01:14 +6: presets Balanced: 720p Main with more bits than Compatibility
+I/flutter ( 2140): 01:37 +7: presets High Quality keeps a compliant 1080p source as it is
+I/flutter ( 2140): 01:40 +8: presets High Quality: 4K60 HEVC becomes 1080p30 High, or the encoder is reported as unable
+I/flutter ( 2140): 01:48 +9: presets the High Quality limits with the Main profile: 1080p30
+I/flutter ( 2140): 02:39 +10: metadata privacy device and location keys are found in the source
+I/flutter ( 2140): 02:40 +11: metadata privacy a remux removes them
+I/flutter ( 2140): 02:55 +12: metadata privacy a transcode removes them
+I/flutter ( 2140): 03:15 +13: metadata privacy MetadataPolicy.preserve leaves the source untouched
+I/flutter ( 2140): 03:17 +14: metadata privacy MetadataPolicy.preserve with a transcode: what this platform carries over is recorded
+I/flutter ( 2140): 03:26 +15: batch requests run in order; a bad file does not stop the batch
+I/flutter ( 2140): 03:42 +16: batch cancelling a batch stops the running request and skips the rest
+I/flutter ( 2140): 05:09 +17: (tearDownAll)
+I/flutter ( 2140): 05:09 +18: All tests passed!
+All tests passed.
+Leaving the application running.

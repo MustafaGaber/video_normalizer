@@ -259,6 +259,7 @@ class Harness {
     VideoInput? input,
     VideoNormalizationConfiguration? configuration,
     String? destination,
+    int? targetSizeBytes,
   }) async {
     final String name =
         label ?? fixture.replaceAll(RegExp(r'\.[A-Za-z0-9]+$'), '');
@@ -277,6 +278,7 @@ class Harness {
           : VideoPreset.custom,
       configuration: configuration,
       destination: destination,
+      targetSizeBytes: targetSizeBytes,
     );
     final List<VideoProcessingProgress> events = <VideoProcessingProgress>[];
     final StreamSubscription<VideoProcessingProgress> subscription = normalizer

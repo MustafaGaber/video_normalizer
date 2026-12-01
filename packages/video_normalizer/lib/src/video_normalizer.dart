@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:meta/meta.dart';
 import 'package:video_normalizer_platform_interface/video_normalizer_platform_interface.dart';
 
+import 'batch.dart';
 import 'pipeline.dart';
 import 'progress_hub.dart';
 import 'task_registry.dart';
@@ -103,6 +104,30 @@ class VideoNormalizer {
       _tasks.complete(task);
     }
   }
+
+  /// Normalizes [requests] one after the other, in the order given.
+  ///
+  /// Unlike calling [normalize] for each request at once, a batch analyzes
+  /// and processes one source at a time, whatever [setMaxConcurrentJobs]
+  /// says: the next request starts when the previous one has finished. That
+  /// keeps memory and storage use at what a single request needs.
+  ///
+  /// A request that fails does not stop the batch, unless [stopOnError] is
+  /// true; the requests after it then end with [NormalizationCancelled]
+  /// without being started. The returned batch reports every outcome, can be
+  /// cancelled, and has a progress stream for the batch as a whole.
+  ///
+  /// Throws an [ArgumentError] when two requests have the same id.
+  VideoNormalizationBatch normalizeAll(
+    List<VideoNormalizationRequest> requests, {
+    bool stopOnError = false,
+  }) => VideoNormalizationBatch(
+    requests: requests,
+    normalize: normalize,
+    progressOf: progress,
+    cancel: cancel,
+    stopOnError: stopOnError,
+  );
 
   /// The progress of the request with [requestId].
   ///

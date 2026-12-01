@@ -195,3 +195,69 @@ needs less than the floor:
 
 An unusable video is never produced to hit a number. A source that is already
 at or below the target and otherwise compliant is still skipped.
+
+A target is a request to the encoder's rate control, not a guarantee. When
+the output is larger than the target, the result says so with the warning
+`target_size_exceeded`; it is still a valid, validated video. What was
+measured with a 10-second 1080p source (M4):
+
+| Target | Resolution, bitrate asked | Chrome 158, hardware encoder | Android emulator, software encoder |
+|---|---|---|---|
+| 2 000 000 bytes | 1280x720, 1.5 Mbit/s | 1 901 479 bytes, 95 % of the target | 2 632 796 bytes, 132 %, `target_size_exceeded` |
+| 1 200 000 bytes | 852x480 (one tier down), 0.89 Mbit/s | 1 134 523 bytes, 95 % | 1 575 352 bytes, 131 %, `target_size_exceeded` |
+| 300 000 bytes | – | `target_size_unreachable`, smallest achievable 676 153 bytes | the same error, 677 587 bytes |
+
+The emulator's software encoder does not go below roughly 2 Mbit/s for this
+picture whatever it is asked, which is why it misses both targets. A phone's
+hardware encoder is expected to behave like the browser's, but that is **Not
+tested**.
+
+## Metadata privacy
+
+`MetadataPolicy.stripLocation` is the default. It removes what says where a
+recording was made and on which device, and keeps what a player needs.
+
+| | Removed | Kept |
+|---|---|---|
+| Location | `©xyz` and `loci` in `udta`; `com.apple.quicktime.location.*` keys | |
+| Device | `©mak`, `©mod`, `©swr`; the keys `com.apple.quicktime.make`, `.model`, `.software`, `com.android.manufacturer`, `.model`, `.version`; XMP packets (they routinely hold both kinds) | |
+| Needed for playback | | rotation, colour description, timing, track structure |
+
+A source that carries any of the removed entries is never skipped: it is
+remuxed when its streams are compliant (lossless, under a second), and
+transcoded otherwise. After every job the output is scanned again; an entry
+that survived fails the job with `output_validation_failed`.
+
+How each platform does it:
+
+| Platform | Mechanism | Status |
+|---|---|---|
+| Android | Media3 hands the plugin the complete set of metadata entries just before the file is written (`MetadataFilter`); identifying entries are dropped there. Nothing is scrubbed from a finished file | **Integration tested**: a location box (`©xyz`) is gone after a remux; `com.android.*` and `com.apple.quicktime.location.ISO6709` keys are gone after a remux and after a transcode; ffprobe and a box scan on the host agree |
+| iOS | Transcode: `AVAssetWriter.metadata` is left empty. Remux: `AVMetadataItemFilter.forSharing()` | **Implemented**, **Not tested** (D-052) |
+| Web | The muxer writes only what it is given, and it is given no descriptive metadata at all | **Verified on device/browser** (Chrome 158), same fixtures and checks as Android |
+
+What is not removable, on any platform: nothing that was found. What is not
+looked for: identifying information inside the pictures or the sound, and
+proprietary boxes this package does not know. The creation time in the MP4
+header is written by the muxers and is the time of processing, not of
+recording.
+
+`MetadataPolicy.preserve` means "do not process a file just because of its
+metadata": a compliant source with GPS coordinates is then skipped and stays
+byte for byte what it was (**Integration tested**, Android and Chrome). It
+does not promise that metadata survives processing. In the one case measured,
+a transcode with `preserve` of a source with the keys above, neither Android
+nor the web carried the location or the device keys into the output. Treat
+metadata as lost whenever a file is remuxed or transcoded.
+
+## What the presets were run with
+
+| Preset | Chrome 158 (hardware encoder) | Android emulator (software encoders) |
+|---|---|---|
+| Compatibility | every fixture (M3) | every fixture (M1) |
+| Balanced, 1080p source | 1280x720 Main, 2 764 800 bit/s asked, 2 691 476 measured | 1280x720 Main, 2 764 800 asked, 2 783 286 measured |
+| High Quality, 1080p High source | skipped: already compliant | skipped |
+| High Quality, 4K60 HEVC source | 1920x1080 High Level 4.0 at 30 fps, 8 708 946 bit/s asked, 8 308 692 measured | `encoder_configuration_unsupported`: the emulator has no High profile encoder. **Not tested** |
+| High Quality limits with the Main profile (custom) | 1920x1080 Main Level 4.0, 8 310 672 bit/s measured | 1920x1080 Main Level 4.0, 8 792 660 bit/s measured |
+
+All of these outputs passed the ffprobe checks on the host.

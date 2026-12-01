@@ -305,6 +305,28 @@ device, exactly as in T6 (the page size does not matter here):
 |---|---|---|---|
 | | | | |
 
+## T10 — The extensions: target size, presets, metadata, batches
+
+On the emulator the High Quality preset could not run (no High profile
+encoder), and the software encoder missed every target size by about 30 %.
+Both need a hardware encoder.
+
+```
+.\tool\run_android_integration.ps1 -Device <device id> -Label android-<name> ^
+    -Target extensions_test.dart -Manifest extensions_manifest.json ^
+    -FixtureServer http://127.0.0.1:8765 -LogDirectory docs/logs/devices
+```
+
+Then read `docs/logs/devices/extensions_test.device.log`:
+
+| Device | Tests passed / failed | `high_quality_4k60`: transcoded to 1920x1080 High, or the typed error? | `target_2000k` and `target_1200k`: output as % of the target, and was `target_size_exceeded` reported when above 100 %? | ffprobe validation |
+|---|---|---|---|---|
+| | | | | |
+
+A test in this suite never fails because an encoder cannot do something; it
+then expects the documented error and writes "NOT VERIFIED here" into the
+log. Report those lines.
+
 ## What to send back
 
 * `test_outputs/android/manifest.json`, `capabilities.json`, `device.log`

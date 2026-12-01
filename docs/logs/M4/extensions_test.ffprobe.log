@@ -1,0 +1,17 @@
+﻿PASS  target_2000k                             transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2632796B
+PASS  target_1200k                             transcoded  852x480 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 1575352B
+PASS  target_300k                              target_size_unreachable
+PASS  target_above_source                      skipped
+PASS  target_below_compliant                   transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2667360B
+PASS  balanced_1080p                           transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 3514105B
+PASS  high_quality_skip                        skipped
+PASS  high_quality_4k60                        encoder_configuration_unsupported
+PASS  main_1080p_4k60                          transcoded  1920x1080 Main@L40 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10395B 11025824B
+PASS  metadata_remux                           remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10402B 3879886B
+PASS  metadata_transcode                       transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2845924B
+PASS  metadata_preserve_skip                   skipped
+PASS  batch_1080p                              transcoded  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10394B 2810503B
+PASS  batch_gps                                remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10402B 3879886B
+PASS  after_batch_cancel                       remuxed  1280x720 Main@L31 30.0fps bt709/bt709 audio=aac/LC/48000/2 dDur=5.3ms faststart=True [ftyp moov mdat] moov=10402B 3879886B
+
+15 of 15 entries passed, 0 failed.

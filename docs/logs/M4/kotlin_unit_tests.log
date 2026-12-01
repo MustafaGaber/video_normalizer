@@ -1,0 +1,8 @@
+$ gradlew :video_normalizer_android:testDebugUnitTest --console=plain --rerun   (in packages/video_normalizer/example/android)
+BUILD SUCCESSFUL
+  CodecConfigParserTest        tests  16  failed 0  skipped 0
+  ErrorMapperTest              tests   4  failed 0  skipped 0
+  FastStartRelocatorTest       tests   8  failed 0  skipped 0
+  FrameRateEstimatorTest       tests   6  failed 0  skipped 0
+  Mp4BoxScannerTest            tests  22  failed 0  skipped 0
+total: tests 56, failed 0, skipped 0

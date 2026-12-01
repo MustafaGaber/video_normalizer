@@ -1094,3 +1094,72 @@ server and the same ffprobe validation on the host as for Android.
 desktop session, and headless Chrome 158 uses the same GPU process: the
 hardware encoder and the hardware HEVC decoder were both available in it. A
 visible window was not tested.
+
+## Extensions (M4)
+
+### D-066 — A batch is strictly sequential
+
+**Decision.** `VideoNormalizer.normalizeAll(requests)` processes one request
+at a time, in the order given, and starts analyzing the next source only when
+the previous request has finished, whatever `setMaxConcurrentJobs` says. It
+returns a `VideoNormalizationBatch` whose `done` future never fails: every
+request ends as an item with a result or an error. A failing request does not
+stop the batch unless `stopOnError` is set. `cancel()` stops the running
+request and ends the others with `NormalizationCancelled`.
+
+**Rejected.** Submitting all requests to the engine's queue at once, which
+`normalize()` already allows: every source is then analyzed up front (on the
+web each analysis is a worker), and one bad file needs handling in the
+caller's own loop. A concurrency parameter for batches: two encoders at once
+are already available through `normalize()` for those who measured that
+their devices can take it.
+
+**Why.** The brief's use case is a teacher picking several recordings on a
+phone. Sequential work keeps memory, storage and heat at the level of a
+single job, and the order of the results is the order of the list.
+
+### D-067 — The progress of a batch never goes backwards
+
+**Finding.** The first emulator run of the batch test failed: when a request
+left the transcoding stage for one that reports no fraction, the batch's
+fraction fell from 0.215 to 0.
+
+**Decision.** `VideoBatchProgress.currentFraction` is the highest fraction
+the running request has reported; `fraction` is built from it. The request's
+own stream is unchanged and still restarts per stage.
+
+### D-068 — What `MetadataPolicy.preserve` promises
+
+**Finding.** With `preserve` and a forced transcode, neither Media3 nor the
+web muxer carried the fixture's device and location keys into the output.
+
+**Decision.** `preserve` is documented as what it reliably is: metadata is
+no reason to process a file. A compliant source is skipped and stays
+untouched. Nothing is promised about metadata when a file is processed for
+other reasons; no code was added to copy metadata across.
+
+**Why.** Copying metadata would mean a third behaviour per platform to
+implement and verify, for a case the brief does not ask for. The privacy
+default is the one that matters, and it is verified.
+
+### D-069 — A non-MP4 container is transcoded, not remuxed
+
+**Decision.** Unchanged from the brief's precedence (compliant and nothing
+to strip: skip; compliant and metadata to strip: remux; otherwise:
+transcode), and recorded here because a test of mine assumed otherwise: a
+MOV file with compliant streams is transcoded. The metadata fixture was
+therefore rebuilt as an MP4, so that the remux path is the one under test.
+
+### D-070 — An I/O failure while the index is moved is `muxing_failed`
+
+**Decision.** On Android an `IOException` from `FastStartRelocator` is
+reported as `muxing_failed` (the container could not be completed), or as
+`insufficient_storage` when the cause is a full disk. Before, it was
+`internal`.
+
+### D-071 — The 480p tier is 852x480 for 16:9 sources
+
+**Decision.** Unchanged behaviour, recorded because it surprised a test: the
+tier below 720p is "at most 854x480"; aspect ratio is preserved and
+dimensions are rounded down to even numbers, so a 16:9 picture becomes
+852x480, not 854x480.

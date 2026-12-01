@@ -214,6 +214,23 @@ internal object ErrorMapper {
         return NormalizerException(code, "${exception.errorCodeName}: $text", details, exception)
     }
 
+    /**
+     * An I/O failure while the index of the finished file was being moved to
+     * the front: the container could not be completed.
+     */
+    fun fromRelocation(exception: IOException): NormalizerException =
+        if (isOutOfSpace(exception)) {
+            outOfSpace(exception)
+        } else {
+            NormalizerException(
+                ErrorCodes.MUXING_FAILED,
+                "The index could not be moved to the front of the file: " +
+                    (exception.message ?: exception.javaClass.simpleName),
+                mapOf("stage" to "finalizing"),
+                exception,
+            )
+        }
+
     private fun outOfSpace(cause: Throwable) =
         NormalizerException(
             ErrorCodes.INSUFFICIENT_STORAGE,

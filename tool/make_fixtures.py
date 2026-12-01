@@ -162,6 +162,25 @@ def h264_720p30_aac_gps(out: Path) -> None:
         temp.unlink(missing_ok=True)
 
 
+def h264_720p30_aac_device_metadata(out: Path) -> None:
+    # The compliant clip plus what a phone's camera writes next to the
+    # streams: who made the device, which model, which software version, and
+    # where the recording was made, as metadata keys.
+    temp = out.with_name(out.stem + ".tmp.mp4")
+    h264_720p30_aac_compliant(temp)
+    try:
+        run_ffmpeg([
+            "-i", str(temp), "-c", "copy", "-f", "mp4", "-movflags", "+faststart+use_metadata_tags",
+            "-metadata", "com.android.manufacturer=Example",
+            "-metadata", "com.android.model=Example Phone 15",
+            "-metadata", "com.android.version=15",
+            "-metadata", "com.apple.quicktime.location.ISO6709=+52.5200+013.4050+034.000/",
+            "-fflags", "+bitexact", str(out),
+        ])
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 # --------------------------------------------------------------------------
 # P1
 # --------------------------------------------------------------------------
@@ -363,6 +382,7 @@ FIXTURES = [
     Fixture("h264_1080p30_aac.mp4", "P0", "Resolution reduction only", h264_1080p30_aac),
     Fixture("h264_720p30_aac_compliant.mp4", "P0", "Main 3.1, fast-start: Smart Skip must skip", h264_720p30_aac_compliant),
     Fixture("h264_720p30_aac_gps.mp4", "P0", "Compliant plus a location box: remux path", h264_720p30_aac_gps),
+    Fixture("h264_720p30_aac_device_metadata.mp4", "P1", "Compliant plus device and location keys: metadata privacy, remux path", h264_720p30_aac_device_metadata),
     Fixture("vp9_1080p.webm", "P1", "Non-MP4 container, VP9 + Opus", vp9_1080p),
     Fixture("vp8_720p.webm", "P1", "Non-MP4 container, VP8 + Vorbis", vp8_720p),
     Fixture("vp9_hlg_10bit.webm", "P1", "VP9 Profile 2, 10-bit HLG BT.2020: an HDR source that software decoders handle", vp9_hlg_10bit),

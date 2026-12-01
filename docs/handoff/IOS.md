@@ -194,6 +194,15 @@ list `moov` before `mdat`. For `iphone_hevc_hdr_portrait.out.mp4` the same,
 with `width=720`, `height=1280`, and no rotation side data (`ffprobe
 -show_streams` must not print a `rotation` line).
 
+### The extensions suite
+
+After the full suite, run the suite of milestone M4 the same way, with
+`--target=integration_test/extensions_test.dart`, and validate with
+`--manifest extensions_manifest.json`. It covers target file size, the
+Balanced and High Quality presets, metadata privacy and batches. On Android
+(emulator) and in Chrome it passes; on iOS it has never run. Report the
+`target_...` and `high_quality_4k60` lines of `device.log`.
+
 ## Step 6: on an iPhone
 
 A phone cannot reach `localhost` on the Mac. Start the server on the local

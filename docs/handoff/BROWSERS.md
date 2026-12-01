@@ -59,10 +59,12 @@ cd packages/video_normalizer/example
 flutter drive -d chrome --headless --driver=test_driver/integration_test.dart --target=integration_test/normalize_test.dart
 flutter drive -d chrome --headless --driver=test_driver/integration_test.dart --target=integration_test/web_test.dart
 flutter drive -d chrome --headless --driver=test_driver/integration_test.dart --target=integration_test/hdr_test.dart
+flutter drive -d chrome --headless --driver=test_driver/integration_test.dart --target=integration_test/extensions_test.dart
 cd ../../..
 python tool/validate_output.py test_outputs/web --manifest manifest.json
 python tool/validate_output.py test_outputs/web --manifest web_manifest.json
 python tool/validate_output.py test_outputs/web --manifest hdr_manifest.json
+python tool/validate_output.py test_outputs/web --manifest extensions_manifest.json
 ```
 
 On Windows, `tool\run_web_integration.ps1 -Target <file> -Manifest <file>`
@@ -89,7 +91,10 @@ python tool/validate_output.py test_outputs/web-edge --manifest manifest.json
 | `normalize_test.dart` | "All tests passed" | |
 | `web_test.dart` | "All tests passed" | |
 | `hdr_test.dart` | "All tests passed", or skipped sources where the browser cannot decode HEVC | |
-| `validate_output.py`, three manifests | every entry PASS | |
+| `extensions_test.dart` (target size, Balanced and High Quality, metadata, batches) | "All tests passed" | |
+| `device.log`: the lines `target_2000k` and `target_1200k` | Note the percentages of the target | |
+| `device.log`: the line `high_quality_4k60` | Transcoded to 1920x1080 High, or "NOT VERIFIED here" with the typed error | |
+| `validate_output.py`, four manifests | every entry PASS | |
 | `test_outputs/web/device.log`: the line `web_worker_1080p statistics` | `openVideoFrames: 0`, `openAudioSamples: 0` | |
 | Same line: is `h264_level_declaration_corrected` among the warnings of the transcodes? | Either is fine; note which | |
 | The capabilities line at the top of `device.log` | Note it in full | |

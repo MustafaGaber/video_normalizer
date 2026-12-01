@@ -381,3 +381,74 @@ Findings of this milestone that changed shared code or are worth knowing:
 
 The status of the web implementation is **Verified on device/browser** for
 Chrome 158 on Windows 11, and **Not tested** everywhere else.
+
+---
+
+## M4 — Extensions — 2026-12-01
+
+```
+Built:      flutter analyze (workspace)                           -> "No issues found!"
+            dart format --output=none --set-exit-if-changed .     -> 74 files, 0 changed
+            Android example, debug (Gradle, as part of flutter drive) -> built
+            Web example, debug (as part of flutter drive)         -> built
+            ktlint 1.8.0 on the Kotlin sources                    -> no findings
+Tested:     Unit tests:
+              flutter test (video_normalizer)                     83 passed, 0 failed   (13 new: batches)
+              flutter test (video_normalizer_platform_interface) 256 passed, 0 failed   (target-size planner, presets: from M0)
+              flutter test (video_normalizer_web)                 30 passed, 0 failed
+              gradlew :video_normalizer_android:testDebugUnitTest 56 passed, 0 failed   (4 new: ErrorMapperTest)
+            Android emulator (API 34, software codecs), extensions_test.dart, 16 tests:
+              "All tests passed"; ffprobe on the host 15 of 15; codecs held afterwards 0;
+              total PSS median 272 MB, peak 324 MB
+              target size:  2 000 000 -> 1280x720, 2 632 796 bytes (132 %), target_size_exceeded reported
+                            1 200 000 -> 852x480 (one tier down), 1 575 352 bytes (131 %), reported
+                              300 000 -> target_size_unreachable, smallest achievable 677 587 bytes
+                            compliant source below the target: skipped; above it: re-encoded
+              Balanced:     1280x720 Main, 2 764 800 bit/s asked, 2 783 286 measured
+              High Quality: compliant 1080p source skipped; 4K60 source -> encoder_configuration_unsupported
+                            (no High profile encoder on the emulator); the same limits with the Main
+                            profile -> 1920x1080 Main L4.0, 8.79 Mbit/s
+              metadata:     device and location keys found; gone after a remux and after a transcode;
+                            preserve -> the compliant source is skipped untouched
+              batch:        [transcoded, skipped, invalid_input, remuxed] in order, one request at a
+                            time; cancel() stopped the batch in 114 ms; the next job ran normally
+Verified:   Chrome 158.0.8127.37, headless, Windows 11, extensions_test.dart, 16 tests:
+              "All tests passed"; ffprobe on the host 15 of 15
+              target size:  2 000 000 -> 1 901 479 bytes (95 %); 1 200 000 -> 852x480, 1 134 523 bytes (95 %);
+                            300 000 -> target_size_unreachable, smallest achievable 676 153 bytes
+              Balanced:     1280x720 Main, 2 764 800 bit/s asked, 2 691 476 measured
+              High Quality: 4K60 HEVC -> 1920x1080 High L4.0 at 30 fps, 8 708 946 bit/s asked,
+                            8 308 692 measured; compliant 1080p source skipped
+              metadata:     as on Android
+              batch:        as on Android; cancel() stopped the batch in 7 ms
+Not tested: The High Quality preset (High profile) on Android; target-size accuracy with an Android
+              hardware encoder; everything in this milestone on iOS; batches of long recordings on a
+              phone                                   -> handoff/ANDROID_DEVICES.md T10, IOS.md, BROWSERS.md
+            MetadataPolicy.preserve through a remux (only a skip and a transcode were run)
+Blocked:    Nothing new.
+Decisions:  D-066 .. D-071:
+              D-066  a batch is strictly sequential, whatever the concurrency setting
+              D-067  the progress of a batch never goes backwards
+              D-068  preserve means "metadata is no reason to process a file", nothing more
+              D-069  a non-MP4 container is transcoded, not remuxed (the brief's precedence)
+              D-070  an I/O failure while the index is moved is muxing_failed
+              D-071  the 480p tier is 852x480 for 16:9
+Next:       M5 - Release preparation: CHANGELOGs, pub.dev metadata, dart pub publish --dry-run for
+            every package, dependency and licence audit, final documentation pass, final report.
+```
+
+Findings of this milestone:
+
+* **A software encoder does not hit a target size.** On the emulator the
+  outputs were 31 % above both targets, because that encoder does not go
+  below about 2 Mbit/s for this picture. The plugin reports it
+  (`target_size_exceeded`) and returns a valid video. Chrome's hardware
+  encoder landed at 95 % of the target. What a phone's hardware encoder does
+  is the first thing to measure on a device.
+* **The batch's progress went backwards** in the first emulator run, when a
+  request entered a stage without a fraction. Fixed, with a unit test.
+* **`preserve` does not carry metadata through a transcode** on Android or on
+  the web. The documentation now says exactly what the option does.
+* **Two expectations of the new tests were wrong, not the code:** a MOV with
+  compliant streams is transcoded (the brief's precedence), and the tier
+  below 720p is 852x480 for a 16:9 picture.

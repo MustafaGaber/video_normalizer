@@ -13,7 +13,8 @@ provided) · **Blocked** (attempted and stopped by something outside this
 project).
 
 This document is updated at the end of every milestone. It currently reflects
-**M3: web, on top of M2 (iOS written) and M1 (Dart core + Android)**. Raw output of every
+**M4: extensions, on top of M3 (web), M2 (iOS written) and M1 (Dart core +
+Android)**. Raw output of every
 command is under `docs/logs/`.
 
 ## 1. Platforms
@@ -29,7 +30,7 @@ command is under `docs/logs/`.
 | Component | Version used | Status |
 |---|---|---|
 | Flutter | 3.50.1, channel stable. Also the floor: `flutter: ">=3.50.0"` | **Built**, **Integration tested** |
-| Dart | 3.14.0 (`sdk: ^3.14.0`) | **Unit tested** (256 + 70 + 30 tests) |
+| Dart | 3.14.0 (`sdk: ^3.14.0`) | **Unit tested** (256 + 83 + 30 tests) |
 | Older Flutter or Dart | – | **Unsupported** (D-004): nothing older was installed or tried |
 | JDK | JetBrains Runtime 21.0.8 runs Gradle; the plugin compiles at Java 17 source and target level | **Built** |
 | Pigeon | 30.0.4, development dependency of the platform interface only | **Built** |
@@ -183,9 +184,13 @@ every output to its end with ExoPlayer (`video_player`).
 | Storage pre-check (1.5 × estimate) | **Implemented**, **Not tested** on a full disk | handoff T4 |
 | HDR: detection; typed failure when the device cannot tone-map; explicit pass-through | **Integration tested** | suite, `hdr_test.dart` |
 | HDR to SDR tone mapping | **Blocked** on this machine | section 10; handoff T2 |
-| `MetadataPolicy.stripLocation` (default) and `preserve` | **Integration tested** | suite |
+| `MetadataPolicy.stripLocation` (default) and `preserve`: location boxes and keys, device keys | **Integration tested**: remux and transcode remove them; `preserve` skips a compliant source | suite; `extensions_test.dart`, "metadata privacy"; [`PRESETS.md`](PRESETS.md) |
 | Fast-start for recordings of any length | **Unit tested**, **Integration tested** | `FastStartRelocatorTest`; suite, "long recordings" |
-| Target file size | **Unit tested** (Dart planner); emulator run is part of M4 | `target_size_planner_test.dart` |
+| Target file size: bitrate lowered, one tier down, unreachable, source already small enough | **Unit tested** (Dart planner), **Integration tested**. The emulator's software encoder overshoots (131 % of the target) and the result says so with `target_size_exceeded` | `target_size_planner_test.dart`; `extensions_test.dart`, "target file size" |
+| Balanced preset | **Integration tested** | `extensions_test.dart`, "presets" |
+| High Quality preset | 1920x1080 with the Main profile: **Integration tested**. The preset itself (High profile): **Not tested**, the emulator has no High profile encoder and answers `encoder_configuration_unsupported` | same; handoff T1 |
+| Batch: `normalizeAll()`, in order, one at a time, a bad file does not stop it, cancellation | **Unit tested** (13 tests), **Integration tested**: cancelled in 114 ms | `batch_test.dart`; `extensions_test.dart`, "batch" |
+| An I/O failure while the index is moved is `muxing_failed`, a full disk `insufficient_storage` | **Unit tested** (Kotlin) | `ErrorMapperTest` |
 | Timeout per request | **Unit tested** (Dart) | `video_normalizer_test.dart` |
 | Typed errors: 22 stable codes; every Media3 `ExportException` code mapped | **Unit tested** (Dart mapping), **Integration tested** for `invalid_input`, `hdr_conversion_unsupported`, `transcoding_failed`, `cancelled` | `errors_test.dart`; suite. The other codes are **Implemented**, **Not tested** |
 
@@ -252,11 +257,14 @@ The measurements behind this table are in [`WEB_BROWSERS.md`](WEB_BROWSERS.md).
 | Rejected inputs | empty, not a video, cut short (two layouts): `invalid_input` with a reason | **Verified on device/browser** |
 | `inspect()` | The same fields and tokens as Android, from a port of the Android box scanner and codec-record parser. Bit depth of VP9 is also reported | **Verified on device/browser** against the fixtures |
 | Output | MP4 `[ftyp moov mdat]`; H.264 Main up to Level 3.1 at up to 1280x720 and 30 fps, 8-bit, BT.709; AAC-LC 44.1 or 48 kHz, mono or stereo, or no audio; upright without rotation metadata; duration within 24 ms of the source | **Verified on device/browser** (ffprobe) |
-| Balanced and High Quality presets | Chrome reports High and Level 4 as encodable | **Not tested** (M4) |
+| Balanced preset | 1280x720 Main at 2.76 Mbit/s | **Verified on device/browser** |
+| High Quality preset | 4K60 HEVC to 1920x1080 High Level 4.0 at 30 fps, 8.7 Mbit/s; a compliant 1080p source is skipped | **Verified on device/browser** |
+| Target file size | 95 % of the target at 720p and, one tier down, at 480p; unreachable targets fail with the smallest achievable size | **Verified on device/browser** |
+| Batch: `normalizeAll()` | in order, one at a time; a bad file does not stop it; cancelled in 7 ms | **Verified on device/browser** |
 | Skip, remux, transcode, `analyzeOnly`, `alwaysTranscode` | As on Android | **Verified on device/browser** |
 | Frame-rate reduction | 60 to 30 fps by decimation; variable frame rate kept | **Verified on device/browser**; capping by timestamp: **Unit tested** |
 | HDR to SDR | Through the canvas; 8-bit BT.709 output | **Verified on device/browser**; how it looks: **Not tested** |
-| Location and device metadata | Never written; a source with a location atom is remuxed without it | **Verified on device/browser** |
+| Location and device metadata | Never written; sources with a location box or with device and location keys come out without them, remuxed or transcoded | **Verified on device/browser** |
 | Progress | Real fractions from the worker, at most four events per second | **Verified on device/browser** |
 | Cancellation | The worker is asked to stop and then terminated; 4 to 7 ms | **Verified on device/browser** |
 | Queue | One job at a time by default, two on request; submission order kept | **Verified on device/browser** |
@@ -278,10 +286,17 @@ The measurements behind this table are in [`WEB_BROWSERS.md`](WEB_BROWSERS.md).
   `hdr_conversion_unsupported` failure, and `HdrFallback.passThrough` on the
   VP9 fixture. Status of the brief's criterion "the HDR fixture comes out
   SDR": **Blocked**. First item of the device handoff.
-* **Only software encoders were exercised.** The emulator offers
+* **Only software encoders were exercised on Android.** The emulator offers
   `c2.android.avc.encoder` and `OMX.google.h264.encoder`, Baseline and Main
-  profile. It has no High profile, so the High Quality preset is expected to
-  fail there with `encoder_configuration_unsupported` (to be confirmed in M4).
+  profile. It has no High profile, so the High Quality preset fails there
+  with `encoder_configuration_unsupported`, as it should (confirmed in M4).
+  The preset's limits were run with the Main profile instead, and the preset
+  itself in Chrome. On Android hardware it is **Not tested**.
+* **A target file size is only as good as the encoder's rate control.** The
+  emulator's software encoder produced 131 % of the target; Chrome's hardware
+  encoder 95 %. An overshoot is reported, never hidden.
+* **`MetadataPolicy.preserve` does not carry metadata through processing.**
+  It only keeps a compliant file from being processed for its metadata.
 * **Encoder rate control is the encoder's.** The emulator's software encoder
   does not go below roughly 2.1 Mbps for the 720p test pattern, or 0.3 Mbps
   for the 240p one, whatever bitrate it is given. Outputs of already small

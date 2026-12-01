@@ -121,6 +121,8 @@ internal class NormalizationJob(
                         )
                     }
                     handler.post(this)
+                } catch (e: IOException) {
+                    fail(ErrorMapper.fromRelocation(e))
                 } catch (throwable: Throwable) {
                     fail(throwable)
                 }

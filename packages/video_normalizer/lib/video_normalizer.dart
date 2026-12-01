@@ -69,4 +69,6 @@ export 'package:video_normalizer_platform_interface/video_normalizer_platform_in
         WorkerInitFailed,
         videoOutputMimeType;
 
+export 'src/batch.dart'
+    show VideoBatchItem, VideoBatchProgress, VideoNormalizationBatch;
 export 'src/video_normalizer.dart' show VideoNormalizer;

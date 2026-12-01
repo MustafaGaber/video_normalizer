@@ -1,0 +1,25 @@
+﻿--- extensions run started: VideoCapabilities(android 34, media3-transformer 1.11.1, h264: true, aac: true, max 2048x2048, hdrToSdr: false, missing: []) ---
+target_2000k: transcoded in 10.138 s, 7116940 -> 2632796 bytes, warnings [target_size_exceeded]
+target_2000k: target 2000000, output 2632796 bytes (131.6 % of the target), video bitrate asked 1504203, 1280x720, warnings [target_size_exceeded]
+target_1200k: transcoded in 6.402 s, 7116940 -> 1575352 bytes, warnings [downscaled_for_target_size, target_size_exceeded]
+target_1200k: target 1200000, output 1575352 bytes (131.3 % of the target), video bitrate asked 891111, 852x480, warnings [downscaled_for_target_size, target_size_exceeded]
+target_300k: target_size_unreachable (null): A target of 300000 bytes cannot be reached at an acceptable quality. The smallest achievable size is about 677587 bytes (852Ã—480 at 490752 bit/s).
+target_300k: unreachable; smallest achievable 677587 bytes
+target_above_source: skipped in 0.184 s, 3879483 -> 3879483 bytes, warnings []
+target_below_compliant: transcoded in 6.98 s, 3879483 -> 2667360 bytes, warnings [target_size_exceeded]
+target_below_compliant: target 2500000, output 2667360 bytes (106.7 % of the target), video bitrate asked 1887385, 1280x720, warnings [target_size_exceeded]
+balanced_1080p: transcoded in 8.065 s, 7116940 -> 3514105 bytes, warnings []
+balanced_1080p: asked 2764800 bit/s, output 3514105 bytes, measured 2783286 bit/s
+high_quality_skip: skipped in 0.181 s, 7116940 -> 7116940 bytes, warnings []
+high_quality_4k60: encoder_configuration_unsupported (null): No H.264 encoder on this device supports the high profile.
+high_quality_4k60: NOT VERIFIED here, no High profile encoder: No H.264 encoder on this device supports the high profile.
+main_1080p_4k60: transcoded in 29.873 s, 20052191 -> 11025824 bytes, warnings []
+main_1080p_4k60: asked 8708946 bit/s, output 11025824 bytes, measured 8792660 bit/s, warnings []
+metadata_remux: remuxed in 0.943 s, 3879934 -> 3879886 bytes, warnings []
+metadata_transcode: transcoded in 6.875 s, 3879934 -> 2845924 bytes, warnings []
+metadata_preserve_skip: skipped in 0.2 s, 3879934 -> 3879934 bytes, warnings []
+metadata_preserve_transcode: output has location metadata: false, device metadata: false
+batch: [transcoded, skipped, invalid_input, remuxed], 44 progress events, at most 1 active request
+batch cancel: stopped in 114 ms; [cancelled, cancelled]
+after_batch_cancel: remuxed in 1.146 s, 3879513 -> 3879886 bytes, warnings []
+--- extensions run finished ---

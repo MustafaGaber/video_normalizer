@@ -533,3 +533,42 @@ Tested:     A fresh app outside this repository, depending on video_normalizer ^
 Not tested: The package pages' scores (pub.dev's own analysis runs after upload and was not read).
 ```
 
+---
+
+## 0.1.1 — lower SDK floor — 2026-12-02
+
+```
+Built:      With Flutter 3.47.6 / Dart 3.13.5 (a second SDK, fetched for this and removed afterwards):
+              flutter pub get, sdk ^3.13.0 and flutter >=3.47.6   -> resolves, no dependency changed
+              flutter analyze                                     -> "No issues found!"
+              dart format --output=none --set-exit-if-changed .   -> 74 files, 0 changed
+              flutter build web (release) of the example          -> built
+            With Flutter 3.50.1: flutter analyze clean; dart format 0 changed
+            dart pub publish --dry-run, 0.1.1, each of the five packages -> 0 warnings, exit code 0
+Tested:     Unit tests with Flutter 3.47.6:  256 + 83 + 30 passed, 0 failed
+            Unit tests with Flutter 3.50.1:  256 + 83 + 30 passed, 0 failed
+            Android, API 34 emulator, a fresh app created by Flutter 3.47.6 (AGP 9.1.0, Gradle 9.3.1,
+              Kotlin Gradle Plugin 2.4.0, built-in Kotlin off), debug build, smoke suite:
+              5 of 5 tests; ffprobe 3 of 3
+Verified:   Chrome 158, smoke suite built with Flutter 3.47.6:
+              release build (dart2js)  5 of 5 tests; ffprobe 3 of 3
+              debug build (DDC)        5 of 5 tests; ffprobe 3 of 3
+            Published: version 0.1.1 of all five packages is on pub.dev (2026-12-02).
+            Consumer check with Flutter 3.47.6: a fresh app, `flutter pub add video_normalizer`
+              -> all five packages at 0.1.1; flutter analyze clean; flutter build web built, worker
+              script byte-identical to the repository's
+              flutter build apk --debug of that app -> built (it was built, not run)
+Not tested: With Flutter 3.47.6: the full suite, the extensions suite, the HDR suite, the release (R8)
+              check, the 16 KB check. Flutter 3.47.7 to 3.49.x: nothing. iOS: nothing, as before.
+Blocked:    The repository's example app on Android with Flutter 3.47.6: its Gradle project (AGP 9.5.3,
+              new DSL, made by Flutter 3.50.1) is rejected by that Flutter's Gradle plugin. The plugin
+              was tested from an app made by Flutter 3.47.6 instead.
+            flutter drive -d chrome of Flutter 3.47.6 with Chrome 158: builds, no test starts. The
+              built apps were opened in Chrome through the DevTools protocol instead.
+Decisions:  D-072 (supersedes D-004): the floor is the version that was run, Flutter 3.47.6 / Dart 3.13.
+Next:       Unchanged: the three handoff plans.
+```
+
+Flutter 3.47.6 ships Dart 3.13.5, not 3.13.15; the Dart constraint is
+`^3.13.0`. No source file changed between 0.1.0 and 0.1.1: only the SDK
+constraints, the version numbers and the documentation.

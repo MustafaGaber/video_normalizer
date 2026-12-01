@@ -1,0 +1,28 @@
+dart pub publish --dry-run, version 0.1.1, clean tree at 1e9b9cf, Dart 3.14.0
+
+=== packages/video_normalizer_platform_interface   exit code 0
+│   │   ├── errors.dart (18 KB)
+    ├── errors_test.dart (10 KB)
+Total compressed archive size: 69 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_android   exit code 0
+│       │                   ├── ErrorMapper.kt (9 KB)
+│                           ├── ErrorMapperTest.kt (1 KB)
+Total compressed archive size: 64 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_ios   exit code 0
+│   │           ├── ErrorMapper.swift (6 KB)
+│   │           ├── NormalizerError.swift (2 KB)
+Total compressed archive size: 48 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_web   exit code 0
+    │   ├── errors.ts (2 KB)
+Total compressed archive size: 218 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer   exit code 0
+Total compressed archive size: 148 KB.
+Package has 0 warnings.

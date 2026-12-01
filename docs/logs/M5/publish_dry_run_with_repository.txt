@@ -1,0 +1,22 @@
+dart pub publish --dry-run, clean tree at 3a232d2, Dart 3.14.0
+repository: https://github.com/MustafaGaber/video_normalizer/tree/main/packages/<package> in every pubspec
+
+=== packages/video_normalizer_platform_interface   exit code 0
+Total compressed archive size: 69 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_android   exit code 0
+Total compressed archive size: 65 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_ios   exit code 0
+Total compressed archive size: 48 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer_web   exit code 0
+Total compressed archive size: 218 KB.
+Package has 0 warnings.
+
+=== packages/video_normalizer   exit code 0
+Total compressed archive size: 148 KB.
+Package has 0 warnings.

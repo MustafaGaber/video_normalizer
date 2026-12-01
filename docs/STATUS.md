@@ -497,3 +497,19 @@ its version and a licence read from its own files), and
 The acceptance criterion "dart pub publish --dry-run passes for every package"
 is **not met as the tree stands** (one warning each, exit code 65) and is met
 as soon as the real repository URL is filled in.
+
+### M5 addendum — repository URL supplied — 2026-12-01
+
+```
+Built:      The owner supplied https://github.com/MustafaGaber/video_normalizer. Every pubspec now has
+              repository:    .../tree/main/packages/<package>
+              issue_tracker: .../issues
+            dart pub publish --dry-run, clean tree, each of the five packages:
+              "Package has 0 warnings.", exit code 0      (docs/logs/M5/publish_dry_run_with_repository.txt)
+            flutter analyze                               -> "No issues found!"
+Not tested: That the links resolve: nothing has been pushed, and they assume the branch "main".
+```
+
+The acceptance criterion "dart pub publish --dry-run passes for every package"
+is now **met**.
+

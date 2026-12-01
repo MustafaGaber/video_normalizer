@@ -361,26 +361,28 @@ the development machine only, for fixtures and for checking outputs.
 
 ## 14. Publishing
 
-`dart pub publish --dry-run` (`docs/logs/M5/publish_dry_run.txt`):
+`dart pub publish --dry-run` on a clean tree
+(`docs/logs/M5/publish_dry_run_with_repository.txt`):
 
 | Package | Archive | Result |
 |---|---|---|
-| `video_normalizer_platform_interface` | 69 KB | 1 warning |
-| `video_normalizer_android` | 64 KB | 1 warning |
-| `video_normalizer_ios` | 48 KB | 1 warning |
-| `video_normalizer_web` | 218 KB | 1 warning |
-| `video_normalizer` | 148 KB | 1 warning |
+| `video_normalizer_platform_interface` | 69 KB | 0 warnings, exit code 0 |
+| `video_normalizer_android` | 65 KB | 0 warnings, exit code 0 |
+| `video_normalizer_ios` | 48 KB | 0 warnings, exit code 0 |
+| `video_normalizer_web` | 218 KB | 0 warnings, exit code 0 |
+| `video_normalizer` | 148 KB | 0 warnings, exit code 0 |
 
-The one warning is the same in all five: the pubspecs have no `repository`
-(or `homepage`) field. That address is the owner's to give; it was not
-invented. With a placeholder URL on a throwaway branch, all five dry runs
-ended with "Package has 0 warnings" and exit code 0, so nothing else stands
-in the way. Status: **Built**; the acceptance criterion "passes for every
-package" is met once the real URL is in the five pubspecs.
+Status: **Built**. The acceptance criterion "passes for every package" is
+met. Every pubspec names
+`https://github.com/MustafaGaber/video_normalizer/tree/main/packages/<package>`
+as its repository, which assumes the code is on the `main` branch of that
+repository when the packages are published. Before the owner supplied the
+address, the dry run ended with one warning per package for the missing
+field (`docs/logs/M5/publish_dry_run.txt`).
 
-Order of publishing: platform interface, then the three implementations,
-then `video_normalizer`. The five package names were free on pub.dev on
-2026-11-29.
+Nothing has been published and nothing has been pushed. Order of publishing:
+platform interface, then the three implementations, then `video_normalizer`.
+The five package names were free on pub.dev on 2026-11-29.
 
 ## 15. What remains
 
@@ -394,7 +396,8 @@ In order of what it would change most:
    encoder), on a low-end phone and on one that records HDR.
 3. **Run the browser plan** ([`handoff/BROWSERS.md`](handoff/BROWSERS.md)):
    Chrome on macOS, Linux and Android; Safari.
-4. Put the repository URL into the five pubspecs and repeat the dry run.
+4. Push the branch to `https://github.com/MustafaGaber/video_normalizer` and merge it
+   to `main`, so that the repository links in the pubspecs resolve.
 5. Long recordings: the 30-minute and 2 GB fixtures (`make_fixtures.py
    --large`) on every platform; they were never generated here for lack of
    disk space.

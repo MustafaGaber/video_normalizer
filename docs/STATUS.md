@@ -260,3 +260,23 @@ Next:       M3 - Web (Chromium): capability detection, a dedicated worker with W
 
 The status of the iOS implementation is **Implemented, Not tested**, and stays
 that until someone has executed `docs/handoff/IOS.md` on a Mac.
+
+### M2 addendum — Swift compiler front end — 2026-12-01
+
+```
+Verified:   swiftc -frontend -parse (Swift 6.4.3, Windows host) accepts all 21 Swift files:
+              the plugin sources including the generated Messages.g.swift (19), Package.swift
+              and RunnerTests.swift.
+              0 diagnostics. Log: docs/logs/M2/swiftc_parse.txt
+              This is the real Swift parser, so it supersedes the tree-sitter scan for syntax.
+              It still checks no types, no API names and no availability.
+Blocked:    swiftc -typecheck of the two standard-library-only files (Mp4BoxScanner.swift,
+              CodecConfigParser.swift): the standard library module needs the C headers of
+              Visual Studio / the Windows SDK, which are not installed here.
+              Log: docs/logs/M2/swiftc_typecheck.txt
+Not tested: Everything else iOS, unchanged -> docs/handoff/IOS.md
+```
+
+The toolchain was installed only for this check and removed again afterwards.
+The iOS status stays **Implemented, Not tested**.
+

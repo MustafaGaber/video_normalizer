@@ -1,0 +1,22 @@
+$ swiftc -frontend -parse <file>  (Swift 6.4.3, Windows host; syntax only)
+[0] packages/video_normalizer/example/ios/RunnerTests/RunnerTests.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Package.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/AssetTranscoder.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/CapabilityProbe.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/CodecConfigParser.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/EncoderSettings.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/ErrorMapper.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/FileByteSource.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/HostApiImpl.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/InputSource.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/JobRegistry.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/MediaAnalyzer.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/Messages.g.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/Mp4BoxScanner.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/NormalizationJob.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/NormalizerError.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/OutputValidator.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/PassthroughRemuxer.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/ProgressEmitter.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/TempFileManager.swift
+[0] packages/video_normalizer_ios/ios/video_normalizer_ios/Sources/video_normalizer_ios/VideoNormalizerPlugin.swift

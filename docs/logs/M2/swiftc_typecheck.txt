@@ -1,0 +1,11 @@
+$ swiftc -frontend -typecheck -sdk <Windows.sdk> Mp4BoxScanner.swift CodecConfigParser.swift
+(Swift 6.4.3, x86_64-unknown-windows-msvc; trimmed)
+
+mm_malloc.h:13:10: error: 'stdlib.h' file not found
+intrin.h:22:10: error: could not build module '_Builtin_intrinsics'
+<unknown>:0: error: could not build C module 'SwiftShims'
+exit=1
+
+The Swift standard library module cannot be loaded without the C headers of
+Visual Studio / the Windows SDK, which are not installed on this machine.
+No type checking took place. Result: Blocked (not a finding about the code).

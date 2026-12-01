@@ -7,9 +7,9 @@ What "works" means for each platform is in
 [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md); the short version is at the
 end of each entry.
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2026-12-01
 
-First development version. Nothing has been published.
+First version. Published to pub.dev on 2026-12-01: all five packages.
 
 ### Added
 

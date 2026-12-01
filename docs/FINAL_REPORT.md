@@ -173,9 +173,8 @@ Chrome; High Quality **Verified on device/browser** in Chrome only.
 Every public member has a doc comment; the lint `public_member_api_docs` is
 on and `flutter analyze` is clean. `dart doc --dry-run` reports "0 warnings
 and 0 errors" for all five packages (`docs/logs/M5/dart_doc_dry_run.txt`).
-**Built.** There is no hosted documentation because nothing is published;
-after publishing it will be at `https://pub.dev/documentation/video_normalizer/latest/`.
-Until then: `dart doc` in `packages/video_normalizer`.
+**Built.** Since 0.1.0 was published, pub.dev hosts the API documentation at
+<https://pub.dev/documentation/video_normalizer/latest/>.
 
 ## 8. Installing and using
 
@@ -380,9 +379,24 @@ repository when the packages are published. Before the owner supplied the
 address, the dry run ended with one warning per package for the missing
 field (`docs/logs/M5/publish_dry_run.txt`).
 
-Nothing has been published and nothing has been pushed. Order of publishing:
-platform interface, then the three implementations, then `video_normalizer`.
-The five package names were free on pub.dev on 2026-11-29.
+**Published on 2026-12-01**, at the owner's request and as a normal release
+(not a pre-release), version 0.1.0 of all five packages, from commit
+`e704159` on `main`:
+
+* <https://pub.dev/packages/video_normalizer>
+* <https://pub.dev/packages/video_normalizer_platform_interface>
+* <https://pub.dev/packages/video_normalizer_android>
+* <https://pub.dev/packages/video_normalizer_ios>
+* <https://pub.dev/packages/video_normalizer_web>
+
+pub.dev lists Android, iOS and the web as supported platforms. The iOS
+package has never been compiled; its README and changelog say so. A published
+version cannot be removed, only retracted.
+
+Checked from the consumer's side on the same day: a fresh `flutter create` app outside this
+repository, with `video_normalizer: ^0.1.0` from pub.dev, resolves all five packages at
+0.1.0, builds for the web (the worker script in the build is byte-identical to the one in
+this repository) and builds a debug APK for Android. **Built.** The app was not run.
 
 ## 15. What remains
 

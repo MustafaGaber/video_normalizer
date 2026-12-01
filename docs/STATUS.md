@@ -513,3 +513,23 @@ Not tested: That the links resolve: nothing has been pushed, and they assume the
 The acceptance criterion "dart pub publish --dry-run passes for every package"
 is now **met**.
 
+### Published — 2026-12-01
+
+```
+Built:      dart pub publish --force, from commit e704159 on main, signed in as the owner:
+              video_normalizer_platform_interface 0.1.0   uploaded 18:48 UTC
+              video_normalizer_android 0.1.0              uploaded 18:48 UTC
+              video_normalizer_ios 0.1.0                  uploaded 18:49 UTC
+              video_normalizer_web 0.1.0                  uploaded 18:49 UTC
+              video_normalizer 0.1.0                      uploaded after pub.dev's rate limit on
+                                                          new packages (four at a time) had cleared
+            A normal release, not a pre-release: the owner's choice. pub.dev lists Android, iOS
+            and the web; the iOS package has never been compiled.
+Tested:     A fresh app outside this repository, depending on video_normalizer ^0.1.0 from pub.dev:
+              flutter pub add          -> all five packages resolved at 0.1.0
+              flutter build web        -> built; worker script byte-identical to the repository's
+              flutter build apk --debug -> built
+            The app was built, not run.
+Not tested: The package pages' scores (pub.dev's own analysis runs after upload and was not read).
+```
+

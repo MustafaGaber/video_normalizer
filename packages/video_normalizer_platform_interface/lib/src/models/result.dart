@@ -20,6 +20,12 @@ class VideoNormalizationWarning {
   /// supported level below it was used.
   static const String encoderLevelLowered = 'encoder_level_lowered';
 
+  /// Web: the browser's encoder declared a higher H.264 level than was asked
+  /// for. The stream was checked against the limits of the requested level
+  /// and its declaration set to that level.
+  static const String levelDeclarationCorrected =
+      'h264_level_declaration_corrected';
+
   /// The encoder rejected the upright portrait size; the video was encoded
   /// in landscape with rotation metadata instead. It still plays upright.
   static const String rotationMetadataUsed = 'rotation_metadata_used';

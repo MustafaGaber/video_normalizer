@@ -24,6 +24,10 @@ dev_dependencies:
     sdk: flutter
 
 flutter:
+  # The Web Worker that does all media work. Built from worker/ by
+  # `npm run build`; see README.md.
+  assets:
+    - assets/video_normalizer_worker.js
   plugin:
     implements: video_normalizer
     platforms:

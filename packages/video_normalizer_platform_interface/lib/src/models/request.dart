@@ -16,7 +16,9 @@ int _sequence = 0;
 String generateRequestId() {
   final int timestamp = DateTime.now().millisecondsSinceEpoch;
   _sequence = (_sequence + 1) & 0xFFFFFF;
-  final int random = _random.nextInt(1 << 32);
+  // Written as a literal: on the web `1 << 32` is 0, because JavaScript
+  // shifts are 32-bit.
+  final int random = _random.nextInt(0x100000000);
   return 'vn-${timestamp.toRadixString(36)}'
       '-${_sequence.toRadixString(36)}'
       '-${random.toRadixString(36)}';

@@ -613,6 +613,8 @@ Not tested: Failure 2 on a phone. The emulator's encoder has no High profile: it
               phone's HEVC decoder cannot decode 10-bit video at all, the recording still
               fails, now with unsupported_video_codec and the reason.
             ktlint (the jar was not on this machine).
+Verified:   dart pub publish --dry-run, each of the five packages -> 0 warnings
+            Published: version 0.1.2 of all five packages is on pub.dev (2026-12-02), from commit c70e41b.
 Decisions:  D-073, D-074, D-075.
 Next:       The owner runs both videos again with 0.1.2. Then the three handoff plans.
 ```

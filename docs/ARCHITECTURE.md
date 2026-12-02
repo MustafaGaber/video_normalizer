@@ -143,9 +143,13 @@ initializing ─► analyzing ─► preparing ─► transcoding │ remuxing �
   for channel replies and event delivery.
 * Input through `MediaItem.fromUri` for both `file://` and `content://`; a
   content URI is never copied to a temp file to obtain a path.
-* `DefaultEncoderFactory` with fallback **disabled** and explicit
-  `VideoEncoderSettings` (bitrate, profile, level, I-frame interval,
-  `maxBFrames`). Profile and level are checked against `MediaCodecList` first.
+* Profile and level are checked against `MediaCodecList` first. The video
+  encoder is then created by `VerifiedVideoEncoderFactory` with exactly those
+  values (bitrate, profile, level, I-frame interval, `maxBFrames`): Media3's
+  `DefaultEncoderFactory` replaces the profile with High where the encoder
+  offers it (D-073). It still encodes the audio, with fallback **disabled**.
+* Decoders through `SourceDecoderFactory`, which hands a Dolby Vision stream
+  to an HEVC or H.264 decoder as plain HEVC or H.264 (D-074).
 * Resolution through `Presentation`; frame-rate reduction through
   `FrameDropEffect`; HDR input through
   `Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL`.

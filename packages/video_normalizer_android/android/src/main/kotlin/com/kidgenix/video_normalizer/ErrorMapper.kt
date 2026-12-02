@@ -83,10 +83,14 @@ internal object ErrorMapper {
      *
      * @param sourceIsHdr whether the source is HDR, which decides how a
      *   decoder or frame-processing failure is classified.
+     * @param sourceInfo the analysis of the source, when there is one. A
+     *   video decoder that fails on a source it never declared support for
+     *   is then reported as `unsupported_video_codec`.
      */
     fun fromExportException(
         exception: ExportException,
         sourceIsHdr: Boolean,
+        sourceInfo: PlatformVideoInfo? = null,
     ): NormalizerException {
         val codecInfo = exception.codecInfo
         val isAudio = codecInfo != null && !codecInfo.isVideo
@@ -129,6 +133,21 @@ internal object ErrorMapper {
                 details,
                 exception,
             )
+        }
+
+        if (exception.errorCode == ExportException.ERROR_CODE_DECODING_FAILED &&
+            codecInfo != null && codecInfo.isVideo && codecInfo.isDecoder && sourceInfo != null
+        ) {
+            val reason = codecInfo.name?.let { DecoderSupport.unsupportedReason(it, sourceInfo) }
+            if (reason != null) {
+                details["reason"] = reason
+                return NormalizerException(
+                    ErrorCodes.UNSUPPORTED_VIDEO_CODEC,
+                    "This device cannot decode the source video: $reason. ${exception.errorCodeName}: $text",
+                    details,
+                    exception,
+                )
+            }
         }
 
         val mentionsHdr =

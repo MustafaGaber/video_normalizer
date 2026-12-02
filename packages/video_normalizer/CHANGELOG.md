@@ -1,3 +1,18 @@
+## 0.1.2
+
+Android fixes, in `video_normalizer_android` 0.1.2:
+
+* Fixed: `output_validation_failed` ("videoProfile expected main, was high")
+  for every transcode on phones whose H.264 encoder offers the High profile.
+* Changed: Dolby Vision recordings on devices without a Dolby Vision decoder
+  are decoded as plain HEVC or H.264. Meant to fix `transcoding_failed` for
+  such recordings on some phones; not confirmed on an affected phone.
+* Changed: a source that the device's decoder does not support now fails
+  with `unsupported_video_codec` and a reason, instead of
+  `transcoding_failed`.
+
+Tested on an emulator only; no phone was attached.
+
 ## 0.1.1
 
 * Lower minimum SDK: Flutter 3.47.6 and Dart 3.13 (was Flutter 3.50 and

@@ -2,6 +2,7 @@
 // by hdr_test.dart, which runs only these: on a phone that records HDR that is
 // the quickest way to check tone mapping (docs/handoff/ANDROID_DEVICES.md, T2).
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:video_normalizer/video_normalizer.dart';
 
@@ -210,4 +211,69 @@ void _recordUndecodable(
     '${source.name}: HDR $what NOT VERIFIED on this device: ${error.code}: '
     '${error.message}',
   );
+}
+
+/// Declares the Dolby Vision test (Android only).
+///
+/// The fixture is an HEVC stream tagged as Dolby Vision profile 8. A device
+/// without a Dolby Vision decoder must decode it through its HEVC decoder,
+/// which is given the stream as HEVC, not with Dolby Vision profile numbers.
+/// The stream is 8-bit and SDR so that every HEVC decoder can decode it; the
+/// test is about the decoder, and whichever HDR path the device offers is
+/// taken to get there.
+void declareDolbyVisionTest(
+  Harness harness,
+  VideoCapabilities Function() capabilities, {
+  Timeout timeout = const Timeout(Duration(minutes: 20)),
+}) {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+    return;
+  }
+  const String fixture = 'dolby_vision_p8_hevc.mp4';
+  const String name = 'dolby_vision_p8_hevc';
+  testWidgets('$name: decoded through the base layer', (
+    WidgetTester tester,
+  ) async {
+    final VideoInfo info = await harness.normalizer.inspect(
+      await io.loadFixture(fixtureServer, fixture),
+    );
+    expect(info.container, VideoContainer.mp4);
+    expect(info.hdrFormat, HdrFormat.dolbyVision);
+    expect((info.displayWidth, info.displayHeight), (1280, 720));
+
+    const Expectation expectation = Expectation(
+      action: VideoNormalizationAction.transcoded,
+      width: 1280,
+      height: 720,
+      frameRate: 30,
+      reasons: <NormalizationReason>[NormalizationReason.hdr],
+    );
+
+    if (capabilities().supportsHdrToSdrToneMapping ?? false) {
+      await harness.run(fixture, expectation);
+      await harness.log('$name: decoded and tone-mapped');
+      return;
+    }
+    final VideoNormalizationException error = await harness.runExpectingError(
+      fixture,
+      'hdr_conversion_unsupported',
+      label: '$name.default',
+    );
+    expect(error, isA<HdrConversionUnsupported>());
+
+    final VideoNormalizationResult result = await harness.run(
+      fixture,
+      expectation,
+      label: '$name.passthrough',
+      preset: VideoPreset.custom,
+      configuration: VideoNormalizationConfiguration.compatibility.copyWith(
+        hdrFallback: HdrFallback.passThrough,
+      ),
+    );
+    expect(
+      result.warnings.map((VideoNormalizationWarning w) => w.code),
+      contains(VideoNormalizationWarning.hdrNotToneMapped),
+    );
+    await harness.log('$name: decoded through the base layer');
+  }, timeout: timeout);
 }

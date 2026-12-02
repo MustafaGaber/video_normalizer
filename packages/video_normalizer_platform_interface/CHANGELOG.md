@@ -1,3 +1,8 @@
+## 0.1.2
+
+* No change. Versioned together with `video_normalizer_android` 0.1.2, which
+  fixes two failures on Android phones.
+
 ## 0.1.1
 
 * Lower minimum SDK: Flutter 3.47.6 and Dart 3.13 (was Flutter 3.50 and

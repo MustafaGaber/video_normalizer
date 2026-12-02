@@ -142,6 +142,9 @@ void main() {
     // iphone_hevc_hdr_portrait and vp9_hlg_10bit: HDR to SDR.
     declareHdrTests(harness, () => capabilities, timeout: _long);
 
+    // dolby_vision_p8_hevc: the base layer goes to an HEVC decoder (Android).
+    declareDolbyVisionTest(harness, () => capabilities, timeout: _long);
+
     testWidgets('h264_720p30_aac_compliant: Smart Skip skips', (
       WidgetTester tester,
     ) async {

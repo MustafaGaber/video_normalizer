@@ -1,3 +1,24 @@
+## 0.1.2
+
+* Fixed: every transcode failed with `output_validation_failed` ("videoProfile
+  expected main, was high") on phones whose H.264 encoder offers the High
+  profile. Media3's encoder factory replaced the requested profile with High.
+  The plugin now configures the video encoder itself, with exactly the
+  profile and level it verified.
+* Changed: a Dolby Vision recording on a device without a Dolby Vision
+  decoder is handed to the HEVC or H.264 decoder as plain HEVC or H.264.
+  Media3 passed the Dolby Vision profile and level numbers to that decoder,
+  which mean something else there. This is meant to fix
+  `transcoding_failed` (`ERROR_CODE_DECODING_FAILED`) for such recordings on
+  phones with a MediaTek decoder; it could not be confirmed on such a phone.
+* Changed: when a video decoder fails on a source that its declared
+  capabilities do not cover (10-bit HEVC, the frame size, the frame rate),
+  the error is `unsupported_video_codec` with the reason in
+  `details['reason']`, instead of `transcoding_failed`.
+* Tested on the API 34 emulator only. No phone was attached: that a hardware
+  encoder now writes Main, and that the Dolby Vision recording now decodes,
+  are not tested.
+
 ## 0.1.1
 
 * Lower minimum SDK: Flutter 3.47.6 and Dart 3.13 (was Flutter 3.50 and

@@ -265,6 +265,92 @@ def inject_location(source: Path, destination: Path, iso6709: str = "+37.7749-12
                 out.write(chunk)
 
 
+def inject_dolby_vision(source: Path, destination: Path, profile: int = 8, level: int = 2, compatibility: int = 2) -> None:
+    """Writes a copy of `source` whose HEVC or H.264 video track is tagged as Dolby Vision.
+
+    A Dolby Vision configuration box (`dvvC` for profiles above 7, `dvcC`
+    otherwise) is appended to the video sample entry. Readers then report the
+    track as `video/dolby-vision` with the codec string `dvhe.08.02` (for the
+    defaults), while the samples stay the plain stream they were: the shape
+    of a profile 8 file, minus the per-frame metadata, which decoders for the
+    base layer ignore anyway.
+    """
+    payload = struct.pack(">BBHB", 1, 0, (profile << 9) | (level << 3) | 0b101, compatibility << 4) + bytes(19)
+    config = struct.pack(">I4s", 8 + len(payload), b"dvvC" if profile > 7 else b"dvcC") + payload
+
+    boxes = top_level_boxes(source)
+    moov_box = next((b for b in boxes if b.type == b"moov"), None)
+    mdat_box = next((b for b in boxes if b.type == b"mdat"), None)
+    if moov_box is None or mdat_box is None:
+        raise ValueError(f"{source}: not an MP4 with moov and mdat")
+    if moov_box.header_size != 8:
+        raise ValueError(f"{source}: 64-bit moov boxes are not supported")
+
+    def children(data: bytearray, start: int, end: int) -> Iterator[tuple[int, int, bytes]]:
+        position = start
+        while position + 8 <= end:
+            size, box_type = struct.unpack(">I4s", data[position : position + 8])
+            if size < 8:
+                return
+            yield position, size, box_type
+            position += size
+
+    def child(data: bytearray, start: int, end: int, wanted: bytes) -> tuple[int, int] | None:
+        return next(((at, size) for at, size, box_type in children(data, start, end) if box_type == wanted), None)
+
+    with source.open("rb") as f:
+        f.seek(moov_box.start)
+        moov = bytearray(f.read(moov_box.size))
+
+        # moov / trak (the video one) / mdia / minf / stbl / stsd / first entry
+        chain: list[int] | None = None
+        for trak_at, trak_size, box_type in children(moov, 8, len(moov)):
+            if box_type != b"trak":
+                continue
+            mdia = child(moov, trak_at + 8, trak_at + trak_size, b"mdia")
+            if mdia is None:
+                continue
+            hdlr = child(moov, mdia[0] + 8, mdia[0] + mdia[1], b"hdlr")
+            if hdlr is None or bytes(moov[hdlr[0] + 16 : hdlr[0] + 20]) != b"vide":
+                continue
+            minf = child(moov, mdia[0] + 8, mdia[0] + mdia[1], b"minf")
+            stbl = minf and child(moov, minf[0] + 8, minf[0] + minf[1], b"stbl")
+            stsd = stbl and child(moov, stbl[0] + 8, stbl[0] + stbl[1], b"stsd")
+            if not stsd:
+                continue
+            entry_at = stsd[0] + 16  # box header, version and flags, entry count
+            chain = [0, trak_at, mdia[0], minf[0], stbl[0], stsd[0], entry_at]
+            break
+        if chain is None:
+            raise ValueError(f"{source}: no video track with a sample description")
+
+        entry_at = chain[-1]
+        entry_size, entry_type = struct.unpack(">I4s", moov[entry_at : entry_at + 8])
+        if entry_type not in (b"hvc1", b"hev1", b"avc1", b"avc3"):
+            raise ValueError(f"{source}: the video sample entry is {entry_type!r}, not HEVC or H.264")
+        insert_at = entry_at + entry_size
+        moov[insert_at:insert_at] = config
+        for at in chain:
+            size = struct.unpack(">I", moov[at : at + 4])[0]
+            moov[at : at + 4] = struct.pack(">I", size + len(config))
+
+        # Media data moves only when moov sits in front of it.
+        if moov_box.start < mdat_box.start:
+            if _patch_chunk_offsets(moov, len(config)) == 0:
+                raise ValueError(f"{source}: no chunk offset tables found")
+
+        with destination.open("wb") as out:
+            f.seek(0)
+            out.write(f.read(moov_box.start))
+            out.write(moov)
+            f.seek(moov_box.end)
+            while True:
+                chunk = f.read(1 << 20)
+                if not chunk:
+                    break
+                out.write(chunk)
+
+
 def _main(argv: list[str]) -> int:
     if len(argv) < 2:
         print("usage: mp4_atoms.py <file> [more files]", file=sys.stderr)

@@ -112,6 +112,11 @@ in `test_outputs/android/manifest.json`:
 * An `output_validation_failed` error naming `videoLevel` or `videoProfile` —
   the encoder wrote something other than what it was configured with. **This
   is a finding.** Send the manifest.
+  Up to 0.1.1 every phone whose encoder offers High reported
+  `videoProfile expected main, was high`: Media3 replaced the profile, not
+  the phone (DECISIONS.md, D-073). Since 0.1.2 the plugin configures the
+  encoder itself. That a hardware encoder then writes Main has not been seen
+  on a phone yet, so this run is its first check.
 
 ## T2 — HDR tone mapping (D3, and any device where capabilities say it is supported)
 

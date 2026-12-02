@@ -572,3 +572,47 @@ Next:       Unchanged: the three handoff plans.
 Flutter 3.47.6 ships Dart 3.13.5, not 3.13.15; the Dart constraint is
 `^3.13.0`. No source file changed between 0.1.0 and 0.1.1: only the SDK
 constraints, the version numbers and the documentation.
+
+---
+
+## 0.1.2 — two failures from a phone — 2026-12-02
+
+Reported by the owner from a phone with a MediaTek chipset, running an app
+that uses 0.1.1 from pub.dev:
+
+1. a Dolby Vision recording (`dvhe.08.02`, 720x1280, HLG, 60 fps):
+   `transcoding_failed`, `ERROR_CODE_DECODING_FAILED` from `c2.mtk.hevc.decoder`;
+2. an ordinary video: `output_validation_failed`, "videoProfile expected main, was high".
+
+```
+Implemented: VerifiedVideoEncoderFactory: the plugin builds the H.264 encoder's format itself.
+              Media3 1.11.1 replaces the requested profile with High where the encoder offers
+              High (read from its bytecode); cause of failure 2                       (D-073)
+            SourceDecoderFactory: a Dolby Vision stream goes to an HEVC or H.264 decoder as
+              plain HEVC or H.264, not with Dolby Vision profile numbers; the suspected cause
+              of failure 1                                                            (D-074)
+            DecoderSupport: a decoder failing on a source it never declared support for is
+              unsupported_video_codec with a reason                                   (D-075)
+            Fixture dolby_vision_p8_hevc.mp4 (tool/mp4_atoms.py inject_dolby_vision) and its test
+Built:      flutter analyze -> "No issues found!"; dart format -> 74 files, 0 changed
+Tested:     Kotlin unit tests: 65 passed, 0 failed (9 new)
+            Dart unit tests: 256 + 83 + 30 passed, 0 failed
+            API 34 emulator, debug build                               (docs/logs/0.1.2/)
+              hdr_test.dart        all passed; ffprobe 6 of 6; 0 codecs held
+                iphone_hevc_hdr_portrait pass-through now fails with unsupported_video_codec:
+                "c2.goldfish.hevc.decoder does not declare support for 10-bit HEVC (Main 10)"
+                dolby_vision_p8_hevc: decoded through the HEVC decoder, 1280x720 Main@3.1
+              normalize_test.dart  all passed; ffprobe 35 of 35; 0 codecs held
+            API 34 emulator, release build (R8): release check 11 of 11 steps; ffprobe 6 of 6;
+              no load failure or crash; 16 KB static check passes
+Not tested: Failure 2 on a phone. The emulator's encoder has no High profile: it never showed
+              the failure and cannot show that it is gone. The fix removes the code that
+              replaced the profile; that a hardware encoder then writes Main is expected,
+              not seen.
+            Failure 1 on a phone, and with the recording that failed (not available). If that
+              phone's HEVC decoder cannot decode 10-bit video at all, the recording still
+              fails, now with unsupported_video_codec and the reason.
+            ktlint (the jar was not on this machine).
+Decisions:  D-073, D-074, D-075.
+Next:       The owner runs both videos again with 0.1.2. Then the three handoff plans.
+```

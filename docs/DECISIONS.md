@@ -1187,3 +1187,74 @@ they are admitted by the constraint on the strength of both ends working.
 Flutter 3.47.6, because its Gradle project was created by Flutter 3.50.1
 (AGP 9.5.3, new DSL). The plugin was therefore tested from an app created by
 Flutter 3.47.6 itself, which is also what a user of that Flutter has.
+
+### D-073 — The plugin configures the H.264 encoder itself (0.1.2)
+
+**Finding.** On a phone with a MediaTek chipset, every transcode failed with
+`output_validation_failed: videoProfile expected main, was high`. The cause
+is in Media3 1.11.1, not in the phone: `DefaultEncoderFactory` writes the
+requested profile and level into the encoder's format and then calls
+`adjustMediaFormatForH264EncoderSettings`, which replaces the profile with
+High whenever the encoder offers High (API 26 and up). The requested level
+survives; the profile does not. It was read from the library's bytecode.
+
+The emulator never showed it, because its software encoder has no High
+profile and the replacement is skipped there. Every phone with a hardware
+encoder is affected.
+
+**Decision.** `VerifiedVideoEncoderFactory` builds the encoder's
+`MediaFormat` and creates Media3's `DefaultCodec` with it directly. Profile
+and level are the verified ones. Everything else is set as Media3 sets it
+(VBR, surface input, key frame interval, best-effort priority, operating
+rate with Media3's chipset exceptions, `max-bframes`), so speed and rate
+control are unchanged. Media3's factory still encodes the audio.
+
+**Rejected.** Accepting High when Main was asked for. Output validation did
+what it is for: Main is asked for because of what the file must play on.
+
+**Not carried over.** On API 26 to 28 Media3 also set `latency = 1` together
+with the High profile; it belonged to that replacement and is gone with it.
+
+**Status.** The format is unit tested and the factory integration tested on
+the emulator, where the result is the same as before. That a hardware
+encoder now writes Main was **not tested**: no phone was attached.
+`handoff/ANDROID_DEVICES.md`, T1, is the check.
+
+### D-074 — A Dolby Vision stream goes to a base-layer decoder as its base layer (0.1.2)
+
+**Finding.** A 720x1280 Dolby Vision recording (`dvhe.08.02`, HLG) failed on
+the same phone with `ERROR_CODE_DECODING_FAILED` from `c2.mtk.hevc.decoder`.
+The phone has no Dolby Vision decoder, so Media3 falls back to the HEVC
+decoder, which is correct for profile 8. But it describes the stream to that
+decoder with the Dolby Vision numbers: `profile=256, level=2` under
+`mime=video/hevc`, as the error's format dump shows. For HEVC, 256 is not a
+profile at all.
+
+**Decision.** `SourceDecoderFactory` wraps Media3's decoder factory. When
+the decoder Media3 would choose for a Dolby Vision stream is not a Dolby
+Vision decoder, the format is rewritten to the base layer's MIME type with
+no codec string, so no profile or level key is sent and the decoder reads
+them from the stream, as for any HEVC file. With a Dolby Vision decoder
+present, nothing changes.
+
+**Status: the cause is not confirmed.** The wrong numbers are a fact; that
+they are why this decoder failed is an inference. The other possibility is
+that the phone's HEVC decoder cannot decode 10-bit video at all, in which
+case no software fix exists (Android's software HEVC decoder is 8-bit) and
+D-075 applies. The new path is integration tested on the emulator with an
+8-bit stream tagged as Dolby Vision; the recording that failed was not
+available.
+
+### D-075 — A decoder that fails on a source it never declared is `unsupported_video_codec` (0.1.2)
+
+**Decision.** When a video decoder fails part-way
+(`ERROR_CODE_DECODING_FAILED`), its declared capabilities are compared with
+the source: 10-bit HEVC, the frame size, the size at the source's frame
+rate. If the source is outside them, the error is `unsupported_video_codec`
+with `details['reason']` naming what is missing, instead of
+`transcoding_failed`.
+
+**Why.** `transcoding_failed` is marked recoverable; an app would offer to
+try again, and it would fail again. Decoders are still tried on sources they
+do not declare, because many decode more than they declare; only the
+classification of a failure changes.

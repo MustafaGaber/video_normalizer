@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 group = "com.kidgenix.video_normalizer"
-version = "0.1.1"
+version = "0.1.2"
 
 plugins {
     id("com.android.library")

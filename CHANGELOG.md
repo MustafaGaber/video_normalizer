@@ -7,6 +7,40 @@ What "works" means for each platform is in
 [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md); the short version is at the
 end of each entry.
 
+## 0.1.2 — 2026-12-02
+
+Two failures reported from a phone with a MediaTek chipset. Both are in the
+Android package; the other four packages are unchanged and versioned along.
+
+### Fixed
+
+- Android: every transcode failed with `output_validation_failed`
+  ("videoProfile expected main, was high") on phones whose H.264 encoder
+  offers the High profile. Media3's encoder factory replaced the requested
+  profile with High. The plugin now configures the video encoder itself
+  (D-073).
+
+### Changed
+
+- Android: a Dolby Vision recording on a device without a Dolby Vision
+  decoder is handed to the HEVC or H.264 decoder as plain HEVC or H.264,
+  without the Dolby Vision profile numbers Media3 passed along (D-074). This
+  is meant to fix `transcoding_failed` (`ERROR_CODE_DECODING_FAILED`) for
+  such recordings; it is not confirmed on an affected phone.
+- Android: a video decoder that fails on a source outside its declared
+  capabilities is reported as `unsupported_video_codec` with a reason,
+  instead of `transcoding_failed` (D-075).
+
+### Tested
+
+- Kotlin unit tests: 65 passed (9 new). Dart: 256 + 83 + 30 passed.
+- API 34 emulator, debug build: the full suite, with a new Dolby Vision
+  fixture, all passed; ffprobe 35 of 35; no codec held afterwards. HDR suite:
+  ffprobe 6 of 6. Release build (R8): release check 11 of 11 steps.
+- Not tested: any phone. The emulator's encoder has no High profile, so it
+  never showed the first failure and cannot show that it is gone; and the
+  recording that failed to decode was not available. ktlint was not run.
+
 ## 0.1.1 — 2026-12-02
 
 ### Changed

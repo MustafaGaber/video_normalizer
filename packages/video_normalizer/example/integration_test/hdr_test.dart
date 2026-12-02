@@ -36,4 +36,5 @@ void main() {
   });
 
   declareHdrTests(harness, () => capabilities);
+  declareDolbyVisionTest(harness, () => capabilities);
 }

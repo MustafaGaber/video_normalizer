@@ -1,0 +1,52 @@
+﻿--- run started: 2026-12-02T06:36:08.330576 ---
+capabilities: VideoCapabilities(android 34, media3-transformer 1.11.1, h264: true, aac: true, max 2048x2048, hdrToSdr: false, missing: [])
+h264_1080p30_aac: transcoded in 8.053 s, 7116940 -> 2810503 bytes, warnings []
+android_hevc_4k60: transcoded in 25.363 s, 20052191 -> 2836968 bytes, warnings []
+iphone_hevc_hdr_portrait: source hevc main10 10-bit hlg
+iphone_hevc_hdr_portrait: tone mapping unavailable here: The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.
+iphone_hevc_hdr_portrait.default: hdr_conversion_unsupported (The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.): The source is HDR (hlg) and this device cannot tone-map it to SDR. The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.
+iphone_hevc_hdr_portrait.passthrough: FAILED unsupported_video_codec: This device cannot decode the source video: c2.goldfish.hevc.decoder does not declare support for 10-bit HEVC (Main 10). ERROR_CODE_DECODING_FAILED: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc, profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}, name=c2.goldfish.hevc.decoder} | IllegalStateException: Invalid to call at Released state; only valid in executing state
+ {nativeErrorCode: 3002, nativeErrorName: ERROR_CODE_DECODING_FAILED, nativeMessage: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc, profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}, name=c2.goldfish.hevc.decoder} | IllegalStateException: Invalid to call at Released state; only valid in executing state
+, codec: c2.goldfish.hevc.decoder, codecIsVideo: true, codecIsDecoder: true, codecFormat: {exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc, profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}, reason: c2.goldfish.hevc.decoder does not declare support for 10-bit HEVC (Main 10)}
+iphone_hevc_hdr_portrait: HDR pass-through NOT VERIFIED on this device: unsupported_video_codec: This device cannot decode the source video: c2.goldfish.hevc.decoder does not declare support for 10-bit HEVC (Main 10). ERROR_CODE_DECODING_FAILED: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, track-id=1, is-forced-subtitle=0, allow-frame-drop=0, level=1024, mime=video/hevc, profile=2, bitrate=4832130, codecs-string=hvc1.2.4.L120.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=1920, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=56696, rotation-degrees=90, height=1080, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2427 cap=2427]}, name=c2.goldfish.hevc.decoder} | IllegalStateException: Invalid to call at Released state; only valid in executing state
+vp9_hlg_10bit: source vp9 null null-bit hlg
+vp9_hlg_10bit: tone mapping unavailable here: The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.
+vp9_hlg_10bit.default: hdr_conversion_unsupported (The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.): The source is HDR (hlg) and this device cannot tone-map it to SDR. The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.
+vp9_hlg_10bit.passthrough: transcoded in 7.811 s, 2300545 -> 2810352 bytes, warnings [hdr_not_tone_mapped, output_larger_than_source]
+vp9_hlg_10bit: passed through without tone mapping, as requested
+dolby_vision_p8_hevc.default: hdr_conversion_unsupported (The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.): The source is HDR (dolby_vision) and this device cannot tone-map it to SDR. The GPU driver does not offer GL_EXT_YUV_target, which OpenGL tone mapping requires.
+dolby_vision_p8_hevc.passthrough: transcoded in 6.188 s, 2304954 -> 2652727 bytes, warnings [hdr_not_tone_mapped, output_larger_than_source]
+dolby_vision_p8_hevc: decoded through the base layer
+h264_720p30_aac_compliant: skipped in 0.121 s, 3879483 -> 3879483 bytes, warnings []
+h264_720p30_aac_gps: remuxed in 0.906 s, 3879513 -> 3879886 bytes, warnings []
+h264_720p30_aac_gps.preserve: skipped in 0.138 s, 3879513 -> 3879513 bytes, warnings []
+vp9_1080p: transcoded in 8.064 s, 2606562 -> 2798711 bytes, warnings [output_larger_than_source]
+vp8_720p: transcoded in 8.235 s, 1904295 -> 2796956 bytes, warnings [output_larger_than_source]
+h264_720p_no_audio: transcoded in 5.926 s, 3480656 -> 2807438 bytes, warnings []
+h264_720p_pcm_audio: transcoded in 10.385 s, 5406555 -> 2973274 bytes, warnings []
+h264_720p_mono_44k1: transcoded in 7.59 s, 3510217 -> 2834896 bytes, warnings []
+h264_720p_aac51: transcoded in 8.509 s, 3577805 -> 2973627 bytes, warnings []
+h264_vfr: transcoded in 5.076 s, 2998404 -> 2144856 bytes, warnings []
+h264_4x3: transcoded in 6.346 s, 5432832 -> 2113799 bytes, warnings []
+h264_21x9: transcoded in 7.736 s, 9346781 -> 2134334 bytes, warnings []
+h264_1080p_rotate90: transcoded in 7.861 s, 7116940 -> 2804322 bytes, warnings []
+h264_1080p_rotate180: transcoded in 7.078 s, 7116940 -> 2804228 bytes, warnings []
+h264_720p30_aac_nofaststart: remuxed in 0.742 s, 3879483 -> 3879886 bytes, warnings []
+extra tracks: video 1, audio 2, other 2
+h264_720p_extra_tracks: transcoded in 6.131 s, 4042815 -> 2981779 bytes, warnings []
+h264_240p_8min: remuxed in 16.054 s, 10464525 -> 10493128 bytes, warnings []
+h264_240p_8min.transcode: transcoded in 81.046 s, 10464525 -> 20065372 bytes, warnings [output_larger_than_source]
+empty: invalid_input (empty): The file is empty: /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/empty.mp4
+notavideo: invalid_input (not_a_video): The file is not a readable video: /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/notavideo.mp4 (Failed to instantiate extractor.)
+truncated: invalid_input (truncated): The file is incomplete (it ends before its declared size): /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/truncated.mp4
+truncated_faststart: invalid_input (truncated): The file is incomplete (it ends before its declared size): /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/truncated_faststart.mp4
+does_not_exist: invalid_input (not_found): The file does not exist: /data/local/tmp/video_normalizer/does_not_exist.mp4
+destination_is_source: invalid_input (destination_is_source): The destination is the source file; the source is never overwritten: /data/user/0/com.kidgenix.video_normalizer_example/code_cache/vn_fixtures/h264_1080p30_aac.mp4
+h264_720p30_aac_compliant.always: transcoded in 6.023 s, 3879483 -> 2845924 bytes, warnings []
+h264_1080p30_aac.content_uri: transcoded in 6.959 s, 7116940 -> 2810503 bytes, warnings []
+cancellation: cancel() returned true after 70 ms at 0.04
+after_cancellation: transcoded in 6.876 s, 3480656 -> 2807438 bytes, warnings []
+concurrent: both jobs overlapped and reported their own progress
+fifo order: [start fifo-0, end fifo-0, start fifo-1, end fifo-1, start fifo-2, end fifo-2]
+20 sequential transcodes, ms each: [6261, 6979, 6808, 7065, 7171, 6809, 6581, 6392, 6454, 6571, 6432, 6330, 6524, 6514, 6390, 6623, 6838, 6993, 6728, 6432]
+--- run finished: 35 records ---

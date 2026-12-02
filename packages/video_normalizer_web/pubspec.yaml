@@ -2,7 +2,7 @@ name: video_normalizer_web
 description: >-
   Web implementation of the video_normalizer plugin for Chromium-based
   browsers, built on WebCodecs inside a dedicated Web Worker.
-version: 0.1.1
+version: 0.1.2
 repository: https://github.com/MustafaGaber/video_normalizer/tree/main/packages/video_normalizer_web
 issue_tracker: https://github.com/MustafaGaber/video_normalizer/issues
 
@@ -23,7 +23,7 @@ dependencies:
     sdk: flutter
   flutter_web_plugins:
     sdk: flutter
-  video_normalizer_platform_interface: ^0.1.1
+  video_normalizer_platform_interface: ^0.1.2
   web: ^1.1.0
 
 dev_dependencies:

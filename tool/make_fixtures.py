@@ -138,6 +138,25 @@ def android_hevc_4k60(out: Path) -> None:
     )
 
 
+def dolby_vision_p8_hevc(out: Path) -> None:
+    # The container shape of a Dolby Vision profile 8 recording: an HEVC
+    # stream whose sample entry carries a Dolby Vision configuration, so that
+    # readers report video/dolby-vision (dvh1.08.02). The stream itself is
+    # 8-bit, so that decoders without Main10 (the emulator) can decode it: the
+    # fixture is about how the base layer is handed to an HEVC decoder.
+    temp = out.with_name(out.stem + ".tmp.mp4")
+    encode(
+        temp,
+        video_source("1280x720", 30) + audio_source(),
+        ["-c:v", "libx265", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-profile:v", "main",
+         "-tag:v", "hvc1", "-crf", "28", "-x265-params", "log-level=error", *BT709, *aac(), *FASTSTART],
+    )
+    try:
+        mp4_atoms.inject_dolby_vision(temp, out)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def h264_1080p30_aac(out: Path) -> None:
     encode(out, video_source("1920x1080", 30) + audio_source(), [*x264("high", "4.0"), *aac(), *FASTSTART])
 
@@ -386,6 +405,7 @@ FIXTURES = [
     Fixture("vp9_1080p.webm", "P1", "Non-MP4 container, VP9 + Opus", vp9_1080p),
     Fixture("vp8_720p.webm", "P1", "Non-MP4 container, VP8 + Vorbis", vp8_720p),
     Fixture("vp9_hlg_10bit.webm", "P1", "VP9 Profile 2, 10-bit HLG BT.2020: an HDR source that software decoders handle", vp9_hlg_10bit),
+    Fixture("dolby_vision_p8_hevc.mp4", "P1", "HEVC tagged as Dolby Vision profile 8: decoded through its base layer", dolby_vision_p8_hevc),
     Fixture("h264_720p_no_audio.mp4", "P1", "No audio track", h264_720p_no_audio),
     Fixture("h264_720p_pcm_audio.mov", "P1", "PCM audio in QuickTime", h264_720p_pcm_audio),
     Fixture("h264_720p_mono_44k1.mp4", "P1", "Mono 44.1 kHz AAC", h264_720p_mono_44k1),

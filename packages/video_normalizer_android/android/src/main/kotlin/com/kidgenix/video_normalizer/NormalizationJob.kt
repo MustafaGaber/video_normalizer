@@ -329,8 +329,8 @@ internal class NormalizationJob(
     private fun onExportFailed(exception: ExportException) {
         if (state != State.RUNNING) return
         transformer = null // Media3 has already released the failed export.
-        val sourceIsHdr = isHdr(sourceAnalysis?.info)
-        fail(ErrorMapper.fromExportException(exception, sourceIsHdr))
+        val sourceInfo = sourceAnalysis?.info
+        fail(ErrorMapper.fromExportException(exception, isHdr(sourceInfo), sourceInfo))
     }
 
     private fun fail(throwable: Throwable) {

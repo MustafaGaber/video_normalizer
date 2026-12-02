@@ -85,7 +85,7 @@ Every exception carries:
 | `IO_NO_PERMISSION` | `permission_denied` |
 | `IO_NETWORK_*`, `IO_BAD_HTTP_STATUS`, `IO_INVALID_HTTP_CONTENT_TYPE`, `IO_CLEARTEXT_NOT_PERMITTED` | `uri_access_failed` |
 | `DECODER_INIT_FAILED` | `decoder_init_failed` |
-| `DECODING_FAILED` | `transcoding_failed`, or `audio_processing_failed` for an audio codec |
+| `DECODING_FAILED` | `transcoding_failed`, or `audio_processing_failed` for an audio codec. For a video decoder whose declared capabilities do not cover the source (10-bit HEVC, the frame size, the size at the source's frame rate): `unsupported_video_codec`, with what is missing in `details['reason']` |
 | `DECODING_FORMAT_UNSUPPORTED` | `unsupported_video_codec`, `unsupported_audio_codec`, or `hdr_conversion_unsupported` for an HDR source whose error text names HDR or tone mapping |
 | `ENCODER_INIT_FAILED` | `encoder_init_failed` |
 | `ENCODING_FAILED` | `transcoding_failed`, or `audio_processing_failed` for an audio codec |

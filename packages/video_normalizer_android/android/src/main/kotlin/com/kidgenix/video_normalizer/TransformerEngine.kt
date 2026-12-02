@@ -2,21 +2,21 @@ package com.kidgenix.video_normalizer
 
 import android.content.Context
 import android.media.MediaCodecInfo
-import android.media.metrics.LogSessionId
 import android.os.Looper
 import androidx.media3.common.Effect
-import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.ChannelMixingAudioProcessor
 import androidx.media3.common.audio.ChannelMixingMatrix
 import androidx.media3.common.audio.SonicAudioProcessor
+import androidx.media3.common.util.Clock
 import androidx.media3.effect.FrameDropEffect
 import androidx.media3.effect.Presentation
+import androidx.media3.transformer.AssetLoader
 import androidx.media3.transformer.AudioEncoderSettings
-import androidx.media3.transformer.Codec
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultAssetLoaderFactory
 import androidx.media3.transformer.DefaultEncoderFactory
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.EditedMediaItemSequence
@@ -60,15 +60,20 @@ internal class TransformerEngine(
         looper: Looper,
         listener: Transformer.Listener,
     ): Transformer {
+        val keyframeIntervalSeconds = (spec.keyframeIntervalSeconds ?: DEFAULT_KEYFRAME_INTERVAL_SECONDS).toFloat()
+        val maxBFrames = spec.maxBFrames?.toInt()
         val videoSettings =
             VideoEncoderSettings
                 .Builder()
                 .setBitrate(video.bitrate)
                 .setBitrateMode(MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR)
                 .setEncodingProfileLevel(video.profile, video.level)
-                .setiFrameIntervalSeconds((spec.keyframeIntervalSeconds ?: DEFAULT_KEYFRAME_INTERVAL_SECONDS).toFloat())
-        spec.maxBFrames?.let { videoSettings.setMaxBFrames(it.toInt()) }
+                .setiFrameIntervalSeconds(keyframeIntervalSeconds)
+        maxBFrames?.let { videoSettings.setMaxBFrames(it) }
 
+        // Media3's factory encodes the audio and answers questions about the
+        // video format. The video encoder itself is created by
+        // VerifiedVideoEncoderFactory, because Media3's replaces the profile.
         val encoderFactory =
             DefaultEncoderFactory
                 .Builder(context)
@@ -96,8 +101,17 @@ internal class TransformerEngine(
             .setLooper(looper)
             .setVideoMimeType(MimeTypes.VIDEO_H264)
             .setAudioMimeType(MimeTypes.AUDIO_AAC)
-            .setEncoderFactory(OutputFrameRateEncoderFactory(encoderFactory.build(), outputFrameRate(spec, sourceInfo)))
-            .setMuxerFactory(muxerFactory(spec))
+            .setAssetLoaderFactory(assetLoaderFactory())
+            .setEncoderFactory(
+                VerifiedVideoEncoderFactory(
+                    context,
+                    encoderFactory.build(),
+                    video,
+                    outputFrameRate(spec, sourceInfo),
+                    keyframeIntervalSeconds,
+                    maxBFrames,
+                ),
+            ).setMuxerFactory(muxerFactory(spec))
             .setPortraitEncodingEnabled(video.portraitEncoding)
             .addListener(listener)
             .build()
@@ -226,6 +240,13 @@ internal class TransformerEngine(
     }
 
     /**
+     * Media3's own asset loader, with this plugin's decoder factory in place
+     * of the default one (see [SourceDecoderFactory]).
+     */
+    private fun assetLoaderFactory(): AssetLoader.Factory =
+        DefaultAssetLoaderFactory(context, SourceDecoderFactory(context), Clock.DEFAULT, null)
+
+    /**
      * Media3's own MP4 muxer. Its metadata hook is where location and device
      * entries are dropped.
      *
@@ -317,35 +338,4 @@ internal class TransformerEngine(
             return ChannelMixingMatrix(inputChannels, outputChannels, coefficients)
         }
     }
-}
-
-/**
- * Tells the video encoder the frame rate it will really be fed.
- *
- * Media3 configures the encoder with the frame rate of the *source*. When
- * frames are dropped on the way (60 fps in, 30 fps out) the encoder is then
- * told 60 fps: it budgets bits for twice as many frames as arrive, and it
- * derives the H.264 level from a macroblock rate that is twice the real one,
- * so a 1280x720 stream gets stamped Level 3.2 instead of 3.1. Overriding the
- * frame rate of the requested format puts both right.
- */
-private class OutputFrameRateEncoderFactory(
-    private val delegate: Codec.EncoderFactory,
-    private val frameRate: Float,
-) : Codec.EncoderFactory {
-    override fun createForAudioEncoding(
-        format: Format,
-        logSessionId: LogSessionId?,
-    ): Codec = delegate.createForAudioEncoding(format, logSessionId)
-
-    override fun createForVideoEncoding(
-        format: Format,
-        logSessionId: LogSessionId?,
-    ): Codec = delegate.createForVideoEncoding(format.buildUpon().setFrameRate(frameRate).build(), logSessionId)
-
-    override fun audioNeedsEncoding(): Boolean = delegate.audioNeedsEncoding()
-
-    override fun videoNeedsEncoding(): Boolean = delegate.videoNeedsEncoding()
-
-    override fun isVideoFormatSupported(format: Format): Boolean = delegate.isVideoFormatSupported(format)
 }
